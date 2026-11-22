@@ -78,7 +78,7 @@ export function Hero({ videos, stats, cats }: { videos: VideoEntry[]; stats: [st
         <div className="hero-reel rise" style={d(3)}>
           {videos.length > 0 && (
             <Showreel
-              items={videos.map((v) => ({ id: v.id, title: v.title, meta: `${v.tool} ・ ${v.client}`, url: v.url, duration: v.duration }))}
+              items={videos.map((v) => ({ id: v.id, title: v.title, meta: `${v.tool} ・ ${v.client}`, url: v.url, blurUrl: !!v.blurUrl, duration: v.duration }))}
               chips={cats}
             />
           )}

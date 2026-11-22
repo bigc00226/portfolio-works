@@ -159,7 +159,8 @@ async function serializeInPage(opts) {
       let text = '', base = doc.baseURI;
       if (isLink) {
         base = e.href;
-        try { text = await inlineImports(await (await fetch(e.href)).text(), e.href, 0); } catch (er) { text = ''; }
+        // an error page in place of the stylesheet (a 404 from a CDN) is not CSS: the browser ignores it, so does the capture
+        try { const r = await fetch(e.href); text = r.ok && !/html/i.test(r.headers.get('content-type') || '') ? await inlineImports(await r.text(), e.href, 0) : ''; } catch (er) { text = ''; }
       } else {
         try { text = e.sheet && e.sheet.cssRules.length && !e.textContent.trim() ? [...e.sheet.cssRules].map((r) => r.cssText).join('\n') : e.textContent; } catch (er) { text = e.textContent; }
       }

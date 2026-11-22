@@ -10,7 +10,7 @@ import { paths, fmtTime } from '@/lib/paths';
 import { Next, PlayGlyph, Prev } from './icons';
 
 const HOLD = 5200;
-type Item = { id: string; title: string; meta: string; url: string; duration: number };
+type Item = { id: string; title: string; meta: string; url: string; blurUrl?: boolean; duration: number };
 
 export function Showreel({ items, chips }: { items: Item[]; chips: { label: string; color: string; n: number }[] }) {
   const [cur, setCur] = useState(0);
@@ -81,7 +81,7 @@ export function Showreel({ items, chips }: { items: Item[]; chips: { label: stri
       <div className="reel" ref={reel}>
         <span className="reel-glow" aria-hidden="true" />
         <div className="reel-frame">
-          <div className="reel-bar" aria-hidden="true"><i /><i /><i /><span>{v.url}</span></div>
+          <div className="reel-bar" aria-hidden="true"><i /><i /><i /><span className={v.blurUrl ? 'blur-url' : undefined}>{v.url}</span></div>
           <a className="reel-screen" href={paths.watch(v.id)} aria-label={`${v.title} を再生`}>
             {items.map((it, i) => (
               <Image key={it.id} src={paths.thumb(it.id)} alt="" fill sizes="(max-width: 1100px) 92vw, 640px" priority={i === 0} className={i === cur ? 'on' : ''} />

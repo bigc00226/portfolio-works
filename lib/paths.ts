@@ -28,3 +28,7 @@ export const jdate = (d: string | null | undefined) => {
 
 /** the address shown on the cards: without https:// and the trailing / (or /index.html — the games of this site) */
 export const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, '');
+
+/** a site address that is not shown (Video.blurUrl): same length and shape, every letter / digit an x — the real one
+ *  never reaches the page, and the list page shows this one blurred */
+export const maskUrl = (u: string) => u.replace(/[a-z0-9]/gi, 'x');

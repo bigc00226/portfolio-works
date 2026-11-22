@@ -1,0 +1,10 @@
+/* wp-mizubeso-groups: the real WordPress screens fill the browser page (shared/wordpress/wp.css) */
+.br-page[data-page="wp"] { background: #f0f0f1; }
+
+/* personal data (participants, teachers, representatives) and the site's address: blurred */
+.vs-term .pii, .vs-lines .pii { filter: blur(5px); }
+.vs-term .w2 { display: inline-block; width: 2ch; }
+/* the address bar while an address of the site is typed: blurred as a whole (the domain is blurred afterwards too) */
+#brOmni.mz-blur #brUrl { filter: blur(5px); }
+/* a look-alike box of a captured form that holds personal data */
+.demo-pii { filter: blur(5px); }

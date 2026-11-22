@@ -1,0 +1,54 @@
+/* wp-kanucha-lp: the real WordPress screens fill the browser page (shared/wordpress/wp.css) */
+.br-page[data-page="wp"] { background: #f0f0f1; }
+/* the live sites' addresses in the address bar are blurred ({{…}} → .pii, shared/win11.css) */
+#brUrl .pii { filter: blur(5px); }
+
+/* LINE Official Account Manager › クーポン (reconstructed: js/apps.js LineOA) */
+.br-page[data-page="line"] { background: #f5f6f7; }
+.loa { position: absolute; inset: 0; display: flex; flex-direction: column; font: 14px/1.6 "Hiragino Sans", "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; color: #111; }
+.loa-top { flex: none; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #fff; border-bottom: 1px solid #e5e5e5; }
+.loa-top img { width: 26px; height: 26px; }
+.loa-top b { font-size: 15px; }
+.loa-acc { display: flex; align-items: center; gap: 8px; margin-left: 28px; padding: 6px 12px; border-radius: 6px; background: #f2f3f5; font-weight: 600; }
+.loa-acc i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #0f6a7a, #1a8f8a); }
+.loa-me { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: #d9dde2; }
+.loa-wrap { flex: 1; min-height: 0; display: flex; }
+.loa-nav { width: 220px; flex: none; padding: 14px 0; background: #fff; border-right: 1px solid #e5e5e5; }
+.loa-nav span { display: block; padding: 10px 24px; color: #333; }
+.loa-nav span.on { background: #e8f9ee; color: #06c755; font-weight: 700; border-right: 3px solid #06c755; }
+.loa-main { flex: 1; min-width: 0; padding: 26px 34px; overflow: auto; }
+.loa-h { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.loa-h h1 { margin: 0 auto 0 0; font-size: 22px; }
+.loa-btn { display: inline-flex; align-items: center; height: 36px; padding: 0 18px; border-radius: 6px; border: 1px solid #ccc; background: #fff; font-weight: 600; }
+.loa-btn.pri { background: #06c755; border-color: #06c755; color: #fff; }
+.loa-tabs { display: flex; gap: 24px; border-bottom: 1px solid #e5e5e5; margin-bottom: 14px; }
+.loa-tabs span { padding: 8px 2px; color: #666; }
+.loa-tabs span.on { color: #111; font-weight: 700; border-bottom: 2px solid #111; }
+.loa-tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e5e5; }
+.loa-tbl th { text-align: left; padding: 10px 16px; font-size: 12.5px; color: #666; background: #fafafa; border-bottom: 1px solid #e5e5e5; }
+.loa-tbl td { padding: 14px 16px; border-bottom: 1px solid #eee; vertical-align: top; }
+.loa-tbl td small { display: block; color: #777; font-size: 12px; }
+.loa-tbl tr.is-hover td { background: #f7fdf9; }
+.loa-tag { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.loa-tag.sch { background: #e8f9ee; color: #06a046; }
+.loa-tag.end { background: #eee; color: #777; }
+.loa-grid { display: flex; gap: 34px; align-items: flex-start; }
+.loa-form { flex: 1; border-collapse: collapse; background: #fff; border: 1px solid #e5e5e5; }
+.loa-form th { width: 190px; text-align: left; padding: 16px 18px; font-size: 13px; color: #444; background: #fafafa; border-bottom: 1px solid #eee; vertical-align: top; }
+.loa-form td { padding: 16px 18px; border-bottom: 1px solid #eee; }
+.loa-prev { flex: none; }
+.loa-phone { width: 300px; height: 520px; padding: 18px; border-radius: 34px; background: #2b2f33; }
+.loa-cp { height: 100%; border-radius: 20px; background: linear-gradient(170deg, #fff 55%, #e8f9ee); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.loa-cp span { font-size: 13px; color: #555; }
+.loa-cp b { font-size: 54px; line-height: 1; color: #06c755; }
+.loa-cp p { margin: 0; font-weight: 700; }
+.loa-cp small { color: #777; }
+.loa-note { margin-top: 20px; padding: 14px 18px; background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; display: flex; align-items: center; gap: 10px; }
+.loa-sw { margin-left: auto; width: 40px; height: 22px; border-radius: 11px; background: #ccc; position: relative; }
+.loa-sw.on { background: #06c755; }
+.loa-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.loa-sw.on::after { left: 21px; }
+
+/* DevTools › Network: the chat request's payload / preview */
+.kc-json { margin: 10px 12px; padding: 10px 12px; border-radius: 6px; background: #1f1f1f; color: #d4d4d4; font: 12.5px/1.7 Consolas, monospace; white-space: pre-wrap; }
+.kc-json .pii { filter: blur(4px); }

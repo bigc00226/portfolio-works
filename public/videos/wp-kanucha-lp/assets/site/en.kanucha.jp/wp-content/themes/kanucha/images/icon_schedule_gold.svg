@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18" height="18" viewBox="0 0 18 18">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="長方形_783" data-name="長方形 783" width="18" height="18" transform="translate(-557 542)" fill="none" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+  </defs>
+  <g id="reserve_icon_share" transform="translate(557 -542)" clip-path="url(#clip-path)">
+    <g id="グループ_1872" data-name="グループ 1872" transform="translate(-556.919 542.213)">
+      <path id="合体_25" data-name="合体 25" d="M559.919-525.594a3,3,0,0,1-3-3v-9.661h.023a3,3,0,0,1,2.977-2.629h1.4c0-.6,0-1.1-.015-1.237l1-.094c.017.18.02.732.018,1.33h7.145c0-.6,0-1.1-.014-1.237l1-.094c.017.18.021.732.019,1.33h1.37a3,3,0,0,1,2.977,2.629h.023v9.661a3,3,0,0,1-3,3Zm0-1h11.919a2,2,0,0,0,2-2v-8.661H557.919v8.661A2,2,0,0,0,559.919-526.594Zm13.884-11.66a2,2,0,0,0-1.965-1.629h-1.377c0,.435-.009.783-.01.879l-1-.014c0-.256.007-.555.01-.865h-7.145c0,.435-.009.783-.01.879l-1-.014c0-.256.007-.555.01-.865h-1.4a2,2,0,0,0-1.965,1.629Zm-12.811,9.637v-1H570.3v1Zm0-2.8v-1H570.3v1Zm0-2.8v-1H570.3v1Z" transform="translate(-556.919 542.167)" fill="#cba86b"/>
+    </g>
+  </g>
+</svg>

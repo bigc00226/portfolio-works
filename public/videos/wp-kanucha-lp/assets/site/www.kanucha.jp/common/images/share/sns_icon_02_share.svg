@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="長方形_791" data-name="長方形 791" width="24" height="24" transform="translate(-260 716)" fill="none" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+  </defs>
+  <g id="sns_icon_02_share" transform="translate(260 -716)" clip-path="url(#clip-path)">
+    <path id="iconmonstr-facebook-1" d="M8.454,6.544H6V9.817H8.454v9.817h4.09V9.817h2.979l.293-3.272H12.544V5.181c0-.781.157-1.09.912-1.09h2.36V0H12.7C9.76,0,8.454,1.295,8.454,3.775Z" transform="translate(-259 718)" fill="#1f8a83"/>
+  </g>
+</svg>

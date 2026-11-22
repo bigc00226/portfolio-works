@@ -204,7 +204,7 @@ function Detail({ v, cat }: { v: VideoEntry; cat: Cat }) {
           {ch.length > 0 && <><span className="sep" /><span>{ch.length} 工程</span></>}
         </div>
         <h4 id="vd-title">{v.title}</h4>
-        <p className="client">{v.client} ／ {v.url}</p>
+        <p className="client">{v.client} ／ {v.blurUrl ? <span className="blur-url" aria-label="（サイトのアドレスは非公開）">{v.url}</span> : v.url}</p>
         <p className="sum">{v.summary}</p>
         {v.tags.length > 0 && <div className="tags">{v.tags.map((x) => <span key={x}>{x}</span>)}</div>}
         {ch.length > 0 && (

@@ -1,0 +1,29 @@
+{
+  "airtable": {
+    "page": "https://airtable.com/",
+    "icon": "https://www.airtable.com/favicon.ico",
+    "file": "airtable.ico",
+    "bytes": 1505,
+    "status": 200
+  },
+  "make": {
+    "icon": "https://eu1.make.com/favicon.ico",
+    "file": "make.ico",
+    "bytes": 15086,
+    "status": 200
+  },
+  "tally": {
+    "page": "https://tally.so/",
+    "icon": "https://tally.so/favicon.svg",
+    "file": "tally.svg",
+    "bytes": 1024,
+    "status": 200
+  },
+  "stripe": {
+    "page": "https://stripe.com/jp",
+    "icon": "https://images.stripeassets.com/fzn2n1nzq965/1hgcBNd12BfT9VLgbId7By/01d91920114b124fb4cf6d448f9f06eb/favicon.svg",
+    "file": "stripe.svg",
+    "bytes": 412,
+    "status": 200
+  }
+}

@@ -23,6 +23,9 @@ export interface Video {
   thumbAt: number;
   /** chapter names, in the order of the scenes of the video's script */
   chapters: string[];
+  /** blurs `url` on the list page (the details beside the cards, the showreel's address bar), as the video itself
+   *  blurs the site's address — for clients who asked not to show their site's link */
+  blurUrl?: boolean;
 }
 
 /** a site card of the 一般 / デモ / ゲーム tabs — content/sites.ts */

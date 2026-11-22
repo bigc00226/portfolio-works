@@ -1,5 +1,5 @@
 import { videos, sites, tabs, captureRange } from '@/lib/registry';
-import { paths, jdate } from '@/lib/paths';
+import { paths, jdate, maskUrl } from '@/lib/paths';
 import { webpSize } from '@/lib/image-size';
 import { Header } from '@/components/home/Header';
 import { Hero } from '@/components/home/Hero';
@@ -34,6 +34,8 @@ const card = (s: (typeof sites)['general'][number]): SiteCard => {
 };
 
 export default function Home() {
+  // a video whose client's address is not shown (blurUrl): the page only ever gets a masked one (lib/paths.ts maskUrl)
+  const shown = videos.map((v) => (v.blurUrl ? { ...v, url: maskUrl(v.url) } : v));
   const totalMin = Math.round(videos.reduce((s, v) => s + v.duration, 0) / 60000);
   const range = captureRange();
   const from = range && jdate(range[0]), to = range && jdate(range[1]);
@@ -44,7 +46,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero
-          videos={videos}
+          videos={shown}
           cats={[...cats].filter((c) => c.key !== 'other').sort((a, b) => b.n - a.n)}
           stats={[
             ['制作動画', videos.length, '本'],
@@ -58,7 +60,7 @@ export default function Home() {
         <Flow />
         <Library
           tabs={tabs}
-          videos={videos}
+          videos={shown}
           cats={cats}
           catOf={catOf}
           sites={{ general: sites.general.map(card), demo: sites.demo.map(card), game: sites.game.map(card) }}
