@@ -1,7 +1,8 @@
 'use client';
 /* WORKS: the tabbed library (特別 = every video, 一般 / デモ / ゲーム = the sites of content/sites.ts) and the live preview.
    The selected tab is kept in the URL hash (#special, #general …); links with data-go="<tab>" anywhere on the page pick a tab.
-   特別: platform filter (Shopify / WordPress / EC-CUBE / その他) and the grid of video cards, whose details open beside
+   特別: filter by platform or kind (Shopify / WordPress / EC-CUBE / … / モバイルアプリ / AI / システム開発 / その他:
+   lib/platforms.ts) and the grid of video cards, whose details open beside
    it when the pointer rests on one (VideoStage.tsx). ゲーム: a grid of game cards; 一般 / デモ: the large site cards. */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SiteEntry, VideoEntry } from '@/lib/registry';
@@ -139,7 +140,7 @@ export function Library({ tabs, videos, sites, cats, catOf }: { tabs: Tab[]; vid
                 </div>
               ) : t.key === 'special' ? (
                 <>
-                  <div className="vfilter" role="group" aria-label="プラットフォームで絞り込み">
+                  <div className="vfilter" role="group" aria-label="種類で絞り込み">
                     {[{ key: 'all', label: 'すべて', color: 'var(--text)', n: videos.length }, ...cats].map((c) => (
                       <button key={c.key} type="button" aria-pressed={cat === c.key} style={{ '--c': c.color } as React.CSSProperties}
                         onClick={() => { setCat(c.key); const p = panels.current.special; if (p) { p.classList.remove('anim'); void p.offsetWidth; p.classList.add('anim'); } }}>

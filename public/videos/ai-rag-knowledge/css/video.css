@@ -1,0 +1,35 @@
+/* ai-rag-knowledge: the chat page (the project's own public/index.html + app.css, drawn in a frame: js/apps.js) */
+.br-page[data-page="app"] { background: #f3f5f8; }
+.br-page[data-page="app"] iframe { background: #f3f5f8; }
+
+/* a taller terminal for the evaluation runs (31 questions): VS Code's panel dragged up */
+#win-code .vs-panel.xl.show { height: 640px; }
+
+/* DevTools › Network with the Fetch/XHR filter, and the details of a request (ペイロード / プレビュー) */
+.kd-net { display: flex; height: 100%; font: 12px "Segoe UI", "Yu Gothic UI", sans-serif; color: #202124; }
+.kd-net-l { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.kd-net-f { flex: none; display: flex; align-items: center; gap: 2px; padding: 3px 8px; border-bottom: 1px solid #dadce0; color: #5f6368; }
+.kd-net-f .box { width: 150px; height: 20px; margin-right: 10px; border: 1px solid #dadce0; border-radius: 3px; padding: 0 6px; line-height: 18px; color: #9aa0a6; }
+.kd-net-f span.t { padding: 1px 8px; border-radius: 10px; }
+.kd-net-f span.t.on { background: #d3e3fd; color: #041e49; }
+.kd-net-tb { flex: 1; min-height: 0; overflow: hidden; }
+.kd-net table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.kd-net th { text-align: left; font-weight: 400; color: #5f6368; background: #f1f3f4; padding: 3px 8px; border-right: 1px solid #dadce0; border-bottom: 1px solid #dadce0; white-space: nowrap; }
+.kd-net td { padding: 2px 8px; border-right: 1px solid #eee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kd-net tr:nth-child(even) td { background: #f5f8fd; }
+.kd-net tr.sel td { background: #d3e3fd !important; }
+.kd-net tr.new td { animation: kdNew 1.2s ease; }
+@keyframes kdNew { from { background: #fff4c2; } }
+.kd-net col.c-name { width: 34%; } .kd-net col.c-st { width: 9%; } .kd-net col.c-ty { width: 9%; } .kd-net col.c-in { width: 26%; } .kd-net col.c-sz { width: 11%; } .kd-net col.c-tm { width: 11%; }
+.kd-net-foot { flex: none; padding: 3px 8px; border-top: 1px solid #dadce0; color: #5f6368; background: #fff; }
+.kd-net-d { width: 46%; flex: none; border-left: 1px solid #dadce0; display: flex; flex-direction: column; }
+.kd-net-d .tabs { flex: none; display: flex; gap: 14px; padding: 4px 10px 0; border-bottom: 1px solid #dadce0; color: #5f6368; }
+.kd-net-d .tabs span { padding: 3px 2px 5px; }
+.kd-net-d .tabs span.on { color: #1a73e8; border-bottom: 2px solid #1a73e8; }
+.kd-net-d pre { flex: 1; margin: 0; padding: 8px 12px; overflow: hidden; font: 12px/1.6 Consolas, "Yu Gothic", monospace; white-space: pre-wrap; word-break: break-all; color: #202124; }
+.kd-net-d pre b { color: #881391; font-weight: 400; }
+.kd-net-d pre i { color: #c41a16; font-style: normal; }
+.kd-net-d pre u { color: #1c00cf; text-decoration: none; }
+
+/* DevTools docked a little higher (the newest request rows stay above the caption band) */
+#devtools.dt.show { height: 340px; }

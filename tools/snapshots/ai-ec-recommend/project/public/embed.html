@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>embed worker</title>
+<!-- 埋め込みのスクリプトが、ヘッドレス Chrome で開くページ（window.embed を使う） -->
+<script type="module">
+  import { embed, load, MODEL } from './embed.js';
+  window.embed = embed;
+  window.MODEL = MODEL;
+  load().then(() => { window.ready = true; }, (e) => { window.loadError = String(e && e.stack || e); });
+</script>
+</html>

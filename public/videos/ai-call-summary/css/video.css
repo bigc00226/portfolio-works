@@ -1,0 +1,10 @@
+/* ai-call-summary: the dashboard 通話レビュー (the project's own public/index.html + app.css + render.js, drawn in a frame: js/apps.js) */
+.br-page[data-page="app"] { background: #f4f6f9; }
+.br-page[data-page="app"] iframe { background: #f4f6f9; }
+
+/* a taller terminal for the long outputs (transcripts, the model comparison): VS Code's panel dragged up */
+#win-code .vs-panel.xl.show { height: 640px; }
+
+/* the speaker of a transcript line in the terminal */
+.cr-op { color: #8ab4f8; }
+.cr-cu { color: #4ec9b0; }

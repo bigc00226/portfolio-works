@@ -1,0 +1,12 @@
+/* ai-demand-forecast: the captured dashboard fills the browser page (shared/wordpress/wp.css) */
+.br-page[data-page="wp"] { background: #f7f5f2; }
+#wpPage { background: #f7f5f2; }
+
+/* the terminal: the colours Node's test runner uses in a terminal (spec reporter), a taller panel for long output */
+.vs-panel.xl.show { height: 620px; }
+.vs-term .tg { color: #23d18b; }
+.vs-term .tr { color: #f14c4c; }
+.vs-term .tc { color: #3b8eea; }
+.vs-term .tdim { color: #7f7f7f; }
+
+#win-code .vs-side { width: 300px; }

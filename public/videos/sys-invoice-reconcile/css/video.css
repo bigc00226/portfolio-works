@@ -1,0 +1,27 @@
+/* sys-invoice-reconcile: the review page in its own frame, VS Code's terminal list, the blurred header record */
+
+/* terminal: ANSI blue (the kit has the other colours) */
+.tbl { color: #3b8eea; }
+
+/* the app (localhost:3000) — the page at 1920 px wide, scaled to the browser (like the kit's store frame) */
+.ap-box { background: #f7f3ef; }
+
+/* Chrome's view of a JSON response: the raw text, the "pretty print" box above it */
+.cj { position: absolute; inset: 0; background: #fff; color: #000; overflow: hidden; }
+.cj-bar { height: 34px; display: flex; align-items: center; padding: 0 10px; font: 13px "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; color: #1f1f1f; }
+.cj-bar label { display: inline-flex; align-items: center; gap: 6px; }
+.cj-box { width: 13px; height: 13px; border: 1px solid #767676; border-radius: 2px; background: #fff; }
+.cj pre { margin: 0; padding: 0 8px; font: 13px/1.45 Consolas, "Courier New", monospace; white-space: pre-wrap; word-break: break-all; }
+
+/* VS Code: the list of terminals at the right of the panel (shown with two or more terminals) */
+#vsPanel { position: relative; }
+.tt-list { position: absolute; right: 0; top: 35px; bottom: 0; width: 168px; border-left: 1px solid #2b2b2b; padding-top: 2px; display: none; font: 13px "Segoe UI", "Yu Gothic UI", sans-serif; color: #cccccc; }
+#vsPanel.tt-multi .tt-list { display: block; }
+#vsPanel.tt-multi .vs-term { margin-right: 168px; }
+.tt-i { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
+.tt-i .ci { font-size: 14px; color: #cccccc; }
+.tt-i.on { background: #37373d; color: #ffffff; }
+.tt-i.is-hover:not(.on) { background: #2a2d2e; }
+
+/* the bank file: the header record (our own account) blurred */
+.vs-line.pii-line .lx { filter: blur(5px); }

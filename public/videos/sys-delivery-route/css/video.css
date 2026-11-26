@@ -1,0 +1,5 @@
+/* sys-delivery-route */
+/* ANSI blue in the terminal (node:test's ℹ lines) */
+.vs-term .tblu { color: #3b8eea; }
+/* a full-width character takes two cells, as in a real terminal (the tables of npm run plan line up) */
+.vs-term .w2 { display: inline-block; width: 2ch; }

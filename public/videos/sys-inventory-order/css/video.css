@@ -1,0 +1,10 @@
+/* sys-inventory-order */
+/* Chrome's PDF viewer: a capture of the real viewer showing the app's PDF (assets/pdf), with the spots the pointer and the frames use */
+.br-page[data-page="pdf"] { background: #282828; }
+.pv { position: absolute; inset: 0; background: #282828; overflow: hidden; }
+#pvImg { position: absolute; left: 0; top: 0; width: 1920px; height: 947px; display: block; }
+.pv-spot { position: absolute; pointer-events: none; }
+/* ANSI blue in the terminal (node:test's ℹ lines) */
+.vs-term .tblu { color: #3b8eea; }
+/* a full-width character takes two cells, as in a real terminal (the tables of npm run sql line up) */
+.vs-term .w2 { display: inline-block; width: 2ch; }

@@ -1,0 +1,24 @@
+{
+  "name": "care-attendance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "勤怠・給与計算（介護事業所）",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "db:reset": "node scripts/seed.ts",
+    "sql": "node scripts/sql.ts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  }
+}

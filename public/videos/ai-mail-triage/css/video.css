@@ -1,0 +1,9 @@
+/* ai-mail-triage: the inbox page (the project's own public/index.html + app.css, drawn in a frame: js/apps.js) */
+.br-page[data-page="app"] { background: #f6f7fb; }
+.br-page[data-page="app"] iframe { background: #f6f7fb; }
+
+/* a taller terminal for the evaluation (confusion matrix, per-class table, the errors, the threshold table) */
+#win-code .vs-panel.xl.show { height: 640px; }
+
+/* blur added in editing: the sender's line of a sample mail opened in the editor (fictional, but looks personal) */
+#vsLines .vs-line.pii-line .lx { filter: blur(5px); }

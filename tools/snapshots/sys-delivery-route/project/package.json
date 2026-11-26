@@ -1,0 +1,25 @@
+{
+  "name": "route-planner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "配車計画（ネットスーパーの夕方便・時間指定つき）",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "db:reset": "node scripts/seed.ts",
+    "sql": "node scripts/sql.ts",
+    "plan": "node scripts/plan.ts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  }
+}

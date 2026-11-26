@@ -1,0 +1,17 @@
+/* ai-receipt-ocr: the captured review screen fills the browser page (shared/wordpress/wp.css) */
+.br-page[data-page="wp"] { background: #f5f6f8; }
+#wpPage { background: #f5f6f8; }
+
+/* an image opened in Chrome (file:///…): Chrome's image view — dark background, the image fitted and centred */
+.rj-iv { position: absolute; inset: 0; background: #0e0e0e; display: grid; place-items: center; overflow: hidden; }
+.rj-iv img { display: block; max-width: calc(100% - 40px); max-height: calc(100% - 40px); background: #fff; }
+
+/* the terminal: the colours Node's test runner uses in a terminal (spec reporter), a taller panel for long output */
+.vs-panel.xl.show { height: 620px; }
+.vs-term .tg { color: #23d18b; }
+.vs-term .tr { color: #f14c4c; }
+.vs-term .tc { color: #3b8eea; }
+.vs-term .tdim { color: #7f7f7f; }
+
+/* the explorer a little wider: test/fixtures/invoice-hinata-1031.txt */
+#win-code .vs-side { width: 330px; }

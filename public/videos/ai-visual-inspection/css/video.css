@@ -1,0 +1,6 @@
+/* ai-visual-inspection: the station page (the project's own public/index.html + app.css, drawn in a frame: js/apps.js) */
+.br-page[data-page="app"] { background: #0f1419; }
+.br-page[data-page="app"] iframe { background: #0f1419; }
+
+/* a taller terminal for the evaluation (two confusion matrices and the error list) */
+#win-code .vs-panel.xl.show { height: 600px; }

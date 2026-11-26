@@ -1,0 +1,27 @@
+{
+  "name": "plant-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "工場設備の IoT モニタリング（異常検知）",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "simulate": "node scripts/simulate.ts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "aedes": "^1.2.0",
+    "mqtt": "^5.16.1",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/ws": "^8.18.2",
+    "typescript": "^6.0.3"
+  }
+}

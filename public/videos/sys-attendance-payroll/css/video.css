@@ -1,0 +1,7 @@
+/* sys-attendance-payroll */
+/* ANSI blue in the terminal (node:test's ℹ lines) */
+.vs-term .tblu { color: #3b8eea; }
+/* a full-width character takes two cells, as in a real terminal (the tables of npm run sql line up) */
+.vs-term .w2 { display: inline-block; width: 2ch; }
+/* the payroll CSV in VS Code: the staff's names (column 3) blurred, the header row left as is */
+body.csv-blur #vsLines .vs-line:not([data-l="0"]) .lx > span:nth-child(5) { filter: blur(5px); }

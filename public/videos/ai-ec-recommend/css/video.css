@@ -1,0 +1,17 @@
+/* ai-ec-recommend: the shop's pages in a frame of their own, VS Code's terminal list */
+
+/* terminal: ANSI blue (the kit has the other colours) */
+.tbl { color: #3b8eea; }
+
+/* the shop (localhost:4642) — the page at 1920 px wide, scaled to the browser (like the kit's store frame) */
+.ap-box { background: #faf7f3; }
+
+/* VS Code: the list of terminals at the right of the panel (shown with two or more terminals) */
+#vsPanel { position: relative; }
+.tt-list { position: absolute; right: 0; top: 35px; bottom: 0; width: 168px; border-left: 1px solid #2b2b2b; padding-top: 2px; display: none; font: 13px "Segoe UI", "Yu Gothic UI", sans-serif; color: #cccccc; }
+#vsPanel.tt-multi .tt-list { display: block; }
+#vsPanel.tt-multi .vs-term { margin-right: 168px; }
+.tt-i { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
+.tt-i .ci { font-size: 14px; color: #cccccc; }
+.tt-i.on { background: #37373d; color: #ffffff; }
+.tt-i.is-hover:not(.on) { background: #2a2d2e; }

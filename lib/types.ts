@@ -11,7 +11,8 @@ export interface Video {
   id: string;
   title: string;
   client: string;
-  /** the site the video is about (shown on the card, without https://) */
+  /** the site the video is about (shown on the card, without https://); '' for a self-developed project with no
+   *  public site (the details show only the client line, the showreel's address bar shows localhost) */
   url: string;
   /** main tools, shown above the title (also feeds the TOOLS strip) */
   tool: string;

@@ -1,0 +1,85 @@
+/*
+ * public/videos/sys-invoice-reconcile/js/files.js — what VS Code shows and types in the video, made from the real
+ * project (project/ + stages.js), so the code on screen is the code that ran (capture-app.js).
+ *
+ *   node tools/snapshots/sys-invoice-reconcile/build-files.js
+ *
+ * The video starts at stage 0 with four places still to write (a "TODO" line where the video types the code): the
+ * record loop and the field cutting of the bank file (src/zengin.ts), the name normalisation (src/kana.ts) and the
+ * search for invoice combinations (src/reconcile.ts). `want` holds the real file at the stage each edit ends in.
+ * The bank file is shown as VS Code shows it: first read as UTF-8 (the half-width kana bytes are not UTF-8), then
+ * reopened as Shift JIS — both from its real bytes.
+ */
+const fs = require('fs');
+const path = require('path');
+const iconv = require(path.join('C:/Users/Administrator/Documents/movie-work/sys-invoice-reconcile/_deps/node_modules/iconv-lite'));
+const ST = require('./stages');
+const ROOT = path.resolve(__dirname, '../../..');
+const OUT = path.join(ROOT, 'public/videos/sys-invoice-reconcile/js/files.js');
+const SAMPLE = 'samples/nyukin_20261105.txt';
+
+const split = (s) => s.split('\n');
+/** the lines from the one containing `from` to the one containing `to` (inclusive) → typed; replaced by `todo` */
+function hole(text, from, to, todo) {
+  const L = split(text);
+  const a = L.findIndex((l) => l.includes(from));
+  const b = L.findIndex((l, i) => i >= a && l.includes(to));
+  if (a < 0 || b < 0) throw new Error(`hole: ${from} / ${to}`);
+  return { typed: L.slice(a, b + 1), text: [...L.slice(0, a), todo, ...L.slice(b + 1)].join('\n') };
+}
+
+const files = {};
+for (const p of ST.files()) if (!/\.txt$/.test(p)) files[p] = ST.text(p, 0);
+
+// src/zengin.ts: the record loop and the field cutting (as first written: one byte late)
+const zParse = hole(files['src/zengin.ts'], 'const bytes = Buffer.from(', 'return { deposits, total };', '  // TODO: 200 バイトずつ読んで、データ（2）とトレーラ（8）を取り出す');
+const zFields = hole(zParse.text, 'const out: Record<string, string> = {};', 'return out;', '  // TODO');
+files['src/zengin.ts'] = zFields.text;
+// src/kana.ts: normalizePayer
+const kBody = hole(files['src/kana.ts'], 'return toFullKana(name)', ".replace(/[\\s.,・]/g, '');", '  // TODO');
+files['src/kana.ts'] = kBody.text;
+// src/reconcile.ts: the combinations
+const rBody = hole(files['src/reconcile.ts'], 'const found: OpenInvoice[][] = [];', 'return found;', '  // TODO');
+files['src/reconcile.ts'] = rBody.text;
+
+const bytes = fs.readFileSync(path.join(ST.PROJECT, SAMPLE));
+const sample = { utf8: bytes.toString('utf8').replace(/\r\n/g, '\n'), sjis: iconv.decode(bytes, 'Shift_JIS').replace(/\r\n/g, '\n') };
+files[SAMPLE] = sample.utf8;
+
+const want = {
+  'src/zengin.ts': [ST.text('src/zengin.ts', 0), ST.text('src/zengin.ts', 1)],
+  'src/kana.ts': [ST.text('src/kana.ts', 0), ST.text('src/kana.ts', 3)],
+  'src/reconcile.ts': [ST.text('src/reconcile.ts', 0), ST.text('src/reconcile.ts', 4)],
+  'tests/kana.test.ts': ST.text('tests/kana.test.ts', 2),
+  'tests/reconcile.test.ts': ST.text('tests/reconcile.test.ts', 4),
+};
+const lines = (s) => s.split('\n');
+const typed = {
+  parse: zParse.typed,
+  fields: zFields.typed,
+  kana: kBody.typed,
+  combos: rBody.typed,
+  kanaFix: lines(ST.KANA_OK),
+  kanaBad: lines(ST.KANA_BAD),
+  dakuTest: lines(ST.DAKU_TEST).slice(1),          // after the last "});": a blank line, then the test
+  fees: lines(ST.FEES).slice(0, -1),                // after "export type Plan …": a blank line, the comment, FEES
+  feeBlock: lines(ST.FEE_BLOCK).slice(0, -1),       // after the exact match: a blank line and the three lines
+  feeTest: lines(ST.FEE_TEST).slice(1),
+};
+
+const tree = [
+  ['db', 'dir', 1], ['db/migrations', 'dir', 1], ['db/migrations/001_init.sql'], ['db/seed.sql'],
+  ['docs', 'dir', 1], ['docs/requirements.md'],
+  ['node_modules', 'dir', 0],
+  ['samples', 'dir', 1], [SAMPLE],
+  ['scripts', 'dir', 0], ['scripts/db-reset.ts'], ['scripts/export.ts'], ['scripts/import.ts'], ['scripts/make-sample.ts'], ['scripts/reconcile.ts'],
+  ['src', 'dir', 1], ['src/db.ts'], ['src/journal.ts'], ['src/kana.ts'], ['src/ledger.ts'], ['src/match.ts'], ['src/migrate.ts'], ['src/reconcile.ts'], ['src/server.ts'], ['src/text.ts'], ['src/views.ts'], ['src/zengin.ts'],
+  ['tests', 'dir', 1], ['tests/journal.test.ts'], ['tests/kana.test.ts'], ['tests/reconcile.test.ts'], ['tests/zengin.test.ts'],
+  ['.gitignore'], ['package.json'], ['README.md'], ['tsconfig.json'],
+];
+for (const [p, kind] of tree) if (kind !== 'dir' && files[p] == null) throw new Error('tree: no file ' + p);
+for (const p of Object.keys(files)) if (!tree.some(([t]) => t === p)) throw new Error('tree: missing ' + p);
+
+const data = { files, tree, typed, want, sample, SLICE_OK: ST.SLICE_OK, SLICE_BAD: ST.SLICE_BAD };
+fs.writeFileSync(OUT, `/* Auto-generated by tools/snapshots/sys-invoice-reconcile/build-files.js from the real project (project/ + stages.js) — do not edit by hand */\nwindow.FILES = ${JSON.stringify(data, null, 1)};\n`);
+console.log('files.js', Object.keys(files).length, 'files', (fs.statSync(OUT).size / 1024).toFixed(1), 'KB');

@@ -63,16 +63,25 @@
   }
 
   /* ================================================================= highlighter */
-  const LANG = { liquid: 'liquid', twig: 'twig', html: 'html', php: 'php', css: 'css', scss: 'css', js: 'js', mjs: 'js', cjs: 'js', ts: 'js', jsx: 'js', tsx: 'js', json: 'json', csv: 'csv', tsv: 'csv', yml: 'yaml', yaml: 'yaml', toml: 'toml', md: 'md', env: 'env', graphql: 'gql', gql: 'gql', sh: 'sh', txt: 'txt' };
+  const LANG = { liquid: 'liquid', twig: 'twig', html: 'html', php: 'php', css: 'css', scss: 'css', js: 'js', mjs: 'js', cjs: 'js', ts: 'ts', mts: 'ts', cts: 'ts', jsx: 'js', tsx: 'ts', json: 'json', csv: 'csv', tsv: 'csv', yml: 'yaml', yaml: 'yaml', toml: 'toml', md: 'md', env: 'env', graphql: 'gql', gql: 'gql', sh: 'sh', sql: 'sql', txt: 'txt' };
   const langOf = (p) => { const n = p.split('/').pop(); if (n.startsWith('.env')) return 'env'; return LANG[n.split('.').pop()] || 'txt'; };
-  const LANG_NAME = { liquid: 'Liquid', twig: 'Twig', html: 'HTML', php: 'PHP', css: 'CSS', js: 'JavaScript', json: 'JSON', csv: 'CSV', yaml: 'YAML', toml: 'TOML', md: 'Markdown', env: 'Properties', gql: 'GraphQL', sh: 'Shell Script', txt: 'Plain Text' };
+  const LANG_NAME = { liquid: 'Liquid', twig: 'Twig', html: 'HTML', php: 'PHP', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', json: 'JSON', csv: 'CSV', yaml: 'YAML', toml: 'TOML', md: 'Markdown', env: 'Properties', gql: 'GraphQL', sh: 'Shell Script', sql: 'SQL', txt: 'Plain Text' };
   const JS_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|(`(?:[^`\\]|\\.)*`?|'(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?)|\b(import|from|export|default|return|if|else|for|of|in|while|await|try|catch|finally|throw|new|switch|case|break|continue)\b|\b(const|let|var|function|async|class|extends|this|typeof|instanceof)\b|\b(true|false|null|undefined|NaN)\b|\b(\d[\d_]*(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\s*\()|\b([A-Z][A-Za-z0-9_]*)\b|([A-Za-z_$][\w$]*)|(=>|[{}()[\];,.:?=<>!&|+*/%-])/g;
-  function jsTokens(s, out) {
+  // TypeScript (.ts / .tsx): the same tokens, plus its own words — `type` before a name, `as` / `satisfies`, the primitive types
+  const TS_KW = /^(interface|enum|declare|namespace|readonly|keyof|abstract|implements|private|protected|public|infer|asserts)$/;
+  const TS_PRIM = /^(string|number|boolean|unknown|never|void|any|bigint|object|symbol)$/;
+  function jsTokens(s, out, ts) {
     let last = 0, m;
     JS_RE.lastIndex = 0;
     while ((m = JS_RE.exec(s))) {
       if (m.index > last) out.push([s.slice(last, m.index), '']);
-      const cls = m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-ctl' : m[4] ? 't-kw' : m[5] ? 't-kw' : m[6] ? 't-num' : m[7] ? 't-fn' : m[8] ? 't-type' : m[9] ? 't-var' : '';
+      let cls = m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-ctl' : m[4] ? 't-kw' : m[5] ? 't-kw' : m[6] ? 't-num' : m[7] ? 't-fn' : m[8] ? 't-type' : m[9] ? 't-var' : '';
+      if (ts && m[9]) {
+        const rest = s.slice(JS_RE.lastIndex);
+        if (TS_PRIM.test(m[0])) cls = 't-type';
+        else if (TS_KW.test(m[0]) || (m[0] === 'type' && /^\s+[A-Za-z_${]/.test(rest))) cls = 't-kw';
+        else if ((m[0] === 'as' || m[0] === 'satisfies') && /^\s/.test(rest)) cls = 't-ctl';
+      }
       out.push([m[0], cls]);
       last = JS_RE.lastIndex;
       if (m[0] === '') JS_RE.lastIndex++;
@@ -301,6 +310,20 @@
     }
     if (last < s.length) out.push([s.slice(last), 't-var']);
   }
+  /** SQL (PostgreSQL): keywords and types blue, a name right before "(" a function */
+  const SQL_KW = /^(select|from|where|and|or|not|null|is|in|as|on|join|left|right|inner|outer|cross|using|group|by|order|asc|desc|limit|offset|having|distinct|union|all|insert|into|values|update|set|delete|create|table|index|unique|primary|key|references|foreign|check|default|constraint|drop|alter|add|column|if|exists|cascade|returning|with|case|when|then|else|end|begin|commit|rollback|true|false|between|like|ilike)$/i;
+  const SQL_TYPE = /^(text|integer|int|bigint|smallint|serial|bigserial|numeric|decimal|real|boolean|date|time|timestamp|timestamptz|interval|varchar|char|json|jsonb|uuid|bytea)$/i;
+  function sqlTokens(s, out) {
+    const re = /(--.*$)|('(?:[^']|'')*'?)|\b(\d+(?:\.\d+)?)\b|([A-Za-z_]\w*)(?=\()|([A-Za-z_]\w*)/g;
+    let last = 0, m;
+    while ((m = re.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      const w = m[4] || m[5];
+      out.push([m[0], m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-num' : SQL_KW.test(w) || SQL_TYPE.test(w) ? 't-kw' : m[4] ? 't-fn' : '']);
+      last = re.lastIndex;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+  }
   /** tokens for every line: [[text, cls], …][] */
   function highlight(lang, lines) {
     const res = [];
@@ -320,7 +343,8 @@
       else if (lang === 'html') htmlTokens(s, st, out, false);
       else if (lang === 'php') phpTokens(s, st, out);
       else if (lang === 'css') cssTokens(s, out);
-      else if (lang === 'js') jsTokens(s, out);
+      else if (lang === 'js' || lang === 'ts') jsTokens(s, out, lang === 'ts');
+      else if (lang === 'sql') sqlTokens(s, out);
       else if (lang === 'json') jsonTokens(s, out);
       else if (lang === 'csv') csvTokens(s, out);
       else if (lang === 'yaml') yamlTokens(s, out);
