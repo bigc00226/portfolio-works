@@ -136,7 +136,12 @@ movie/
 | Wix のエディタ | ライト光機・Nagomi | 再現 | ログインが必要なため。ロゴ・タブのファビコン・ブランドの青（#116dff）は本物（`public/shared/wix/`）。キャンバスの中は各サイトを取り込んだ本物のページ |
 | Figma | Né・NOT A HOTEL | 再現 | デスクトップアプリでログインが必要なため。タスクバーのアイコンは本物 |
 | Google Analytics・Tag Manager・Tag Assistant・Gmail | Né・KANADEMONO・WordPress（お問い合わせ・予約） | 再現 | ログインが必要なため。タブのファビコンは本物 |
-| Windows 11・Chrome の枠（タブ・アドレスバー） | 全 28 本 | 再現 | アプリの画面のため取り込めません。アイコン・マウスポインター・ファビコンは本物（下表） |
+| 自主開発のアプリの画面・テスト・ターミナルの出力 | システム開発・AI の 14 本 | **本物** | 作業フォルダーで実際に動かしたアプリをヘッドレス Chrome で開いて取り込んだ画面（DOM・CSS）、テスト・サーバーのログ・SQL の結果・PDF・CSV（`tools/snapshots/<id>/`） |
+| モバイルアプリの画面 | モバイルアプリの 6 本 | **本物** | Expo（React Native）のコードを esbuild-wasm で react-native-web 用にビルドし、本物のサーバーにつないで実際に操作した画面（`tools/mobile/capture.js`）。受付・店舗・事務所の Web 画面も同じ |
+| エミュレーターの枠・Android の部品・Expo / Metro の出力 | モバイルアプリの 6 本 | 再現 | Android SDK・Metro はこの PC で使っていないため。Expo の QR コードは qrcode-terminal（Expo CLI が使うもの）で描いた本物 |
+| AI のモデルの出力 | AI の 7 本 | **本物** | 埋め込み（multilingual-e5-small）・分類器・OCR（tesseract.js）・音声認識（Whisper tiny / base / small）・感情分析・画像の特徴（DINOv2-small）・需要予測とレコメンドの計算を、この PC で実際に動かした結果（transformers.js はヘッドレス Chrome の WebAssembly）。通話の音声は架空の台本をこの PC で音声合成（Kokoro-82M）したテスト用、外観検査の製品画像はスクリプトで描いた合成画像 |
+| LLM の回答文 | RAG・メール分類・通話の要約 | 再現 | API キーがないため。LLM に送る内容（抜粋・質問）と呼び出すコードは本物 |
+| Windows 11・Chrome の枠（タブ・アドレスバー） | 全 60 本 | 再現 | アプリの画面のため取り込めません。アイコン・マウスポインター・ファビコンは本物（下表） |
 
 ログインが必要な画面（Shopify・makeshop の管理画面、STUDIO・Wix のエディタ、Figma、Google のツール）も、各サービスにご自身のアカウントでログインした状態であれば、同じ方法で本物を取り込めます。
 
@@ -162,46 +167,66 @@ movie/
 | --- | --- | --- | --- |
 | NOT A HOTEL ブランドデザインから WordPress 公開まで（`notahotel`） | `/watch/notahotel` | 5:26 | 2026/11/01 10:18〜 |
 | 株式会社吉武工務店 コーポレートサイト制作（`yoshitake-koumuten`） | `/watch/yoshitake-koumuten` | 5:31 | 2026/11/01 10:42〜 |
+| 美容室チェーン向け 予約・顧客管理システムの開発（予約枠の競合防止）（`sys-salon-booking`） | `/watch/sys-salon-booking` | 7:39 | 2026/11/01 13:00〜（途中でカット） |
 | Né（ネ）オーベルジュ Web サイト制作（`ne-auberge`） | `/watch/ne-auberge` | 5:50 | 2026/11/01 15:36〜 |
+| 食品卸の在庫・発注管理システムの開発（発注点・賞味期限の引当）（`sys-inventory-order`） | `/watch/sys-inventory-order` | 8:18 | 2026/11/01 17:00〜（途中でカット） |
 | 日清食品グループ オンラインストア makeshop から Shopify への移行（`nissin-store`） | `/watch/nissin-store` | 7:40 | 2026/11/02 10:12〜 |
 | Stand by Beauty Clinic 12-1月限定キャンペーンのランディングページ制作（`wp-stand-by-lp`） | `/watch/wp-stand-by-lp` | 6:17 | 2026/11/02 13:30〜（途中でカット） |
+| テイクアウト注文アプリの開発（React Native・注文のリアルタイム反映）（`app-takeout-order`） | `/watch/app-takeout-order` | 8:07 | 2026/11/02 16:00〜（途中でカット） |
 | あみだ池大黒オンラインショップ EC-CUBE 4 専用プラグイン開発（ギフトのし：外のし・内のし／表書き／名入れ）（`ec-daikoku-plugin`） | `/watch/ec-daikoku-plugin` | 10:08 | 2026/11/03 10:12〜 |
 | 旅するように和菓子と出逢う makeshop クリエイターモード移行（`tabisuruwagashi`） | `/watch/tabisuruwagashi` | 5:22 | 2026/11/03 13:18〜 |
+| 社内ナレッジ RAG チャットボットの開発（就業規則・業務マニュアル）（`ai-rag-knowledge`） | `/watch/ai-rag-knowledge` | 8:44 | 2026/11/03 15:00〜（途中でカット） |
+| 介護事業所の勤怠・給与計算システムの開発（時間外・深夜・36 協定）（`sys-attendance-payroll`） | `/watch/sys-attendance-payroll` | 7:48 | 2026/11/03 19:30〜（途中でカット） |
 | 仁秀 NINSHU WooCommerce による EC サイト構築（`wp-ninshu-woocommerce`） | `/watch/wp-ninshu-woocommerce` | 9:06 | 2026/11/04 10:05〜 |
 | GREEN BASE テーマ選定とメタフィールドによる商品ページのカスタマイズ（`green-base`） | `/watch/green-base` | 6:14 | 2026/11/04 13:40〜 |
 | maru earth WordPress マリンツアー予約・参加者管理システムの構築（`wp-maruearth-booking`） | `/watch/wp-maruearth-booking` | 7:30 | 2026/11/04 15:30〜（途中でカット） |
+| フィットネスジム会員アプリの開発（QR チェックイン・混雑度・オフライン同期）（`app-gym-member`） | `/watch/app-gym-member` | 7:24 | 2026/11/04 19:00〜（途中でカット） |
 | SANYO ONLINE STORE 既存ストアの機能改善（ブランド横断の絞り込み・店舗在庫 / OMO・表示速度）（`sanyo-online-store`） | `/watch/sanyo-online-store` | 7:28 | 2026/11/05 09:55〜 |
+| 領収書・請求書の OCR と会計仕訳の自動作成（`ai-receipt-ocr`） | `/watch/ai-receipt-ocr` | 8:07 | 2026/11/05 11:10〜（途中でカット） |
 | 京橋ウェルネスクリニック・かとう歯科 お問い合わせフォームの構築（`wp-clinic-contact-form`） | `/watch/wp-clinic-contact-form` | 6:12 | 2026/11/05 14:10〜（途中でカット） |
+| BtoB 請求・入金消込システムの開発（全銀フォーマットの取込と自動消込）（`sys-invoice-reconcile`） | `/watch/sys-invoice-reconcile` | 8:26 | 2026/11/05 16:30〜（途中でカット） |
 | 小山弓具 公式オンラインショップ EC-CUBE 4 既存 EC サイトの機能改修（受注生産・在庫の表示と送料無料の条件）（`ec-koyama-kyugu`） | `/watch/ec-koyama-kyugu` | 7:50 | 2026/11/06 10:14〜 |
 | クックパッド株式会社 WordPress おしらせ（ブログ・オウンドメディア）の構築（`wp-cookpad-media`） | `/watch/wp-cookpad-media` | 7:16 | 2026/11/06 13:12〜（途中でカット） |
+| 商店街の共通ポイントカードアプリの開発（ポイント台帳・同時利用・月末精算）（`app-point-card`） | `/watch/app-point-card` | 7:44 | 2026/11/06 15:00〜（途中でカット） |
+| コールセンター通話の文字起こし・要約・感情分析の開発（`ai-call-summary`） | `/watch/ai-call-summary` | 8:11 | 2026/11/06 19:30〜（途中でカット） |
 | kachaka Online Store EC-CUBE 4 デザインリニューアル（Twig テンプレート）（`ec-kachaka-store`） | `/watch/ec-kachaka-store` | 7:46 | 2026/11/07 10:06〜 |
 | クルーズ株式会社 WordPress コーポレートサイトの新規制作（`wp-crooz`） | `/watch/wp-crooz` | 6:22 | 2026/11/07 10:39〜 |
 | Hanahiro ONLINE SHOP makeshop EC サイトの新規構築（`makeshop-hanahiro`） | `/watch/makeshop-hanahiro` | 5:09 | 2026/11/07 13:10〜（途中でカット） |
 | Soup Stock Tokyo 公式オンラインショップ 倉庫・店舗の在庫連携（`soup-stock-tokyo`） | `/watch/soup-stock-tokyo` | 5:42 | 2026/11/07 15:41〜（途中で 16:01 へカット） |
+| 配送ルート最適化システムの開発（時間指定・積載量・一方通行）（`sys-delivery-route`） | `/watch/sys-delivery-route` | 8:33 | 2026/11/07 17:30〜（途中でカット） |
 | KANADEMONO for BUSINESS 法人向け見積もり・お問い合わせ機能の開発（`kanademono-business`） | `/watch/kanademono-business` | 8:57 | 2026/11/08 10:30〜 |
 | 整体りびるど 既存 WordPress サイトのリニューアル（`wp-ribuild-renewal`） | `/watch/wp-ribuild-renewal` | 7:43 | 2026/11/08 13:32〜 |
 | 水辺荘 WordPress 教育旅行・団体予約・体験プログラムの構築（`wp-mizubeso-groups`） | `/watch/wp-mizubeso-groups` | 6:02 | 2026/11/08 15:20〜（途中でカット） |
+| 建設現場の日報・写真アプリの開発（写真の向き・小黒板の合成・改ざん検知・PDF）（`app-site-report`） | `/watch/app-site-report` | 8:27 | 2026/11/08 18:30〜（途中でカット） |
 | ライフミール EC-CUBE 4 決済システムの構築（トークン方式のカード決済・後払いの条件・支払方法ごとのルール）（`ec-l-meal-payment`） | `/watch/ec-l-meal-payment` | 10:02 | 2026/11/09 10:12〜 |
 | カイロライン三鷹整体院 WordPress サイトの SEO 対策・検索順位改善（`wp-chiroline-seo`） | `/watch/wp-chiroline-seo` | 5:07 | 2026/11/09 13:20〜 |
 | Lafayette 公式通販サイト makeshop アパレル EC サイトの構築・カスタマイズ（`makeshop-lafayette`） | `/watch/makeshop-lafayette` | 4:59 | 2026/11/09 15:40〜（途中でカット） |
+| EC サイトのレコメンドの開発（協調フィルタリング＋埋め込み）（`ai-ec-recommend`） | `/watch/ai-ec-recommend` | 8:05 | 2026/11/09 18:30〜（途中でカット） |
 | 呉竹 BtoBオンライン注文サイト EC-CUBE 4 BtoB 機能の構築（承認制の会員登録・掛率の卸価格・発注単位・掛け払い）（`ec-kuretake-btob`） | `/watch/ec-kuretake-btob` | 10:20 | 2026/11/10 10:04〜 |
 | Garage（ガラージ）EC-CUBE 2 帳票・PDF・CSV のカスタマイズ（納品書・出荷 CSV・商品一括登録）（`ec-garage-forms`） | `/watch/ec-garage-forms` | 8:25 | 2026/11/10 10:20〜 |
 | 株式会社ライト光機製作所 Wix 企業ホームページの新規制作（`wix-light-op`） | `/watch/wix-light-op` | 5:13 | 2026/11/10 14:05〜 |
+| 稟議・承認ワークフローの開発（承認ルートの自動組み立て・同時承認の防止）（`sys-approval-workflow`） | `/watch/sys-approval-workflow` | 7:35 | 2026/11/10 16:00〜（途中でカット） |
 | GMOアリーナさいたま WordPress マルチサイトのサーバー移転・新ドメイン移行準備（`wp-saitama-arena-migration`） | `/watch/wp-saitama-arena-migration` | 7:08 | 2026/11/10 22:04〜（途中でカット） |
 | CAGIANA《カジーナ》 EC-CUBE 3 から EC-CUBE 4.3 へのデータ移行（商品・会員・受注・画像・テーマ・旧 URL・本番切り替え）（`ec-cagiana-migration`） | `/watch/ec-cagiana-migration` | 8:46 | 2026/11/11 10:05〜（途中で 21:02 へカット） |
 | 福岡正信自然農園 WordPress 会員制サイト・ログイン機能（`wp-f-masanobu-members`） | `/watch/wp-f-masanobu-members` | 5:47 | 2026/11/11 13:20〜 |
+| クリニックの順番待ち・呼び出しアプリの開発（待ち時間の目安・不在・つながり直し）（`app-clinic-queue`） | `/watch/app-clinic-queue` | 7:13 | 2026/11/11 15:00〜（途中でカット） |
 | アジアンリトリート WordPress 予約システムの導入（`wp-asianretreat-booking`） | `/watch/wp-asianretreat-booking` | 5:31 | 2026/11/12 10:12〜（途中でカット） |
 | Kanro POCKeT Shopify と業務システムの連携（`kanro-pocket`） | `/watch/kanro-pocket` | 6:47 | 2026/11/12 11:20〜 |
 | Nagomi Nature Connections Wix サービス紹介サイト・予約導線の制作（`wix-nagomi`） | `/watch/wix-nagomi` | 5:01 | 2026/11/12 14:20〜 |
+| 製造ラインの外観検査（画像の異常検知）の開発（`ai-visual-inspection`） | `/watch/ai-visual-inspection` | 7:39 | 2026/11/12 16:00〜（途中でカット） |
+| 工場設備の IoT モニタリングの開発（MQTT・異常検知・制御室のダッシュボード）（`sys-iot-monitor`） | `/watch/sys-iot-monitor` | 7:33 | 2026/11/12 19:30〜（途中でカット） |
 | GMOアリーナさいたま WordPress 独自プラグイン開発（催事管理システムとのイベント連携）（`wp-saitama-arena-plugin`） | `/watch/wp-saitama-arena-plugin` | 8:09 | 2026/11/13 10:31〜（途中でカット） |
 | はらいろ整骨院・へいわじま整骨院 WordPress 既存ページの修正（`wp-seikotsuin-fixes`） | `/watch/wp-seikotsuin-fixes` | 5:31 | 2026/11/13 14:06〜（途中でカット） |
+| 飲食店の来客数・仕込み量の需要予測（`ai-demand-forecast`） | `/watch/ai-demand-forecast` | 8:37 | 2026/11/13 16:00〜（途中でカット） |
 | ＠ベリーネット（タックルベリー）EC-CUBE 4 店舗システムとの連携（Web API・GraphQL・WebHook）（`ec-tackleberry-api`） | `/watch/ec-tackleberry-api` | 9:47 | 2026/11/14 10:06〜（途中でカット） |
 | ワイエス建装 STUDIO コーポレートサイト制作（`studio-ysk`） | `/watch/studio-ysk` | 5:25 | 2026/11/14 14:00〜 |
 | カヌチャリゾート WordPress 観光 LP・多言語 AI コンシェルジュ・予約導線の構築（`wp-kanucha-lp`） | `/watch/wp-kanucha-lp` | 8:09 | 2026/11/14 15:30〜（途中でカット） |
+| 習い事スクールの出欠・連絡・月謝アプリの開発（振替の空き・入会月の日割り・既読）（`app-school-manager`） | `/watch/app-school-manager` | 8:48 | 2026/11/14 17:30〜（途中でカット） |
 | 販促品直ナビ EC-CUBE 4 サーバー・セキュリティ・保守（健康診断・管理画面の防御・バックアップ・セキュリティパッチ）（`ec-chokunavi-maintenance`） | `/watch/ec-chokunavi-maintenance` | 9:36 | 2026/11/15 10:02〜 |
 | 有限会社長谷川興業 STUDIO 企業サイトの制作・リニューアル（`studio-ponpuya`） | `/watch/studio-ponpuya` | 5:03 | 2026/11/15 13:30〜 |
+| 問い合わせメールの自動分類・返信下書きの開発（`ai-mail-triage`） | `/watch/ai-mail-triage` | 7:32 | 2026/11/15 15:00〜（途中でカット） |
 
-合計 40 本・約 280 分（一覧ページの「総収録時間」）。長さとチャプター時刻は `generated/timeline.json`（`npm run timeline`）。
+合計 60 本・約 441 分（一覧ページの「総収録時間」）。長さとチャプター時刻は `generated/timeline.json`（`npm run timeline`）。
 
 ### Shopify の動画（6 本）
 
@@ -289,6 +314,39 @@ movie/
 - WordPress の管理画面は WordPress Playground で動画のプラグインを実際に動かして取り込んだ本物、公開サイトは 2026/11/22 に取り込んだ本物です（動画の日付より後のお知らせは外しています）。
 - 実在のサイト・予約サービス（RESERVA・asoview・カヌチャの予約サイト）で予約・送信・ログインは一切していません。
 - いずれも実在の企業・サイトのため、ローカルのファイルとしてだけ使ってください。
+
+### システム開発・モバイルアプリ・AI の動画（20 本・2026-11-26 追加）
+
+システム開発 7 本・モバイルアプリ 6 本・AI 7 本の **自主開発** のプロジェクトです（依頼主・公開サイトはありません）。どの動画も 7〜9 分で、プロジェクトの **核心の部分を実際に開発して動かすところ**（コードを書く → テスト → アプリを動かして確認 → 見つかった問題を直す）を収録しています。一覧ページでは取引先の欄に「自主開発（○○向け）」とだけ表示し、サイトのアドレスはありません（`content/videos.ts` の `url: ''`。ショーリールのアドレス欄は `localhost`）。
+
+| 区分：業務 | 動画（id） | 開発して動かしたもの | 本物と再現 |
+| --- | --- | --- | --- |
+| システム開発：美容室チェーンの予約・顧客管理 | SALON DEMO（`sys-salon-booking`） | 予約ルールとテーブル設計・空き枠の計算と単体テスト・予約 API（トランザクション）と予約画面・スタッフ画面・同時予約のテストと排他制約（23P01 → 409） | 店・お客様は架空（お客様の名前・電話番号と PC のアドレスはぼかし）。コード・ターミナルの出力・アプリの画面はすべて実際に動かしたもの。同時予約の重複は PGlite を pglite-server 経由で使い、実際に起きたもの |
+| システム開発：食品卸の在庫・発注 | stock-order（`sys-inventory-order`） | 出荷実績（直近 8 週の営業日）から安全在庫と発注点・賞味期限の早いロットから引き当て（FEFO・最低残存日数）・発注提案の画面・仕入先ごとの発注書 PDF（pdf-lib＋subset-font）・node:test 14 件と型チェック | 会社・商品・数字は架空（サンプル食材卸ほか）。コード・テスト・SQL・ターミナルの出力・画面・PDF は Node.js 22 / PGlite で実際に動かしたもの。アプリの日付は環境変数で動画の日に固定 |
+| システム開発：介護事業所の勤怠・給与 | care-attendance（`sys-attendance-payroll`） | 打刻から労働時間（法定の休憩）・時間外（1 日 8 時間・週 40 時間）・深夜・法定休日、割増（25%・月 60 時間超 50%・深夜 25%・休日 35%）、日をまたぐ夜勤は始業日の勤務、端数は月の合計だけ、36 協定の上限チェック、月次の勤怠画面、給与ソフト用 CSV・node:test 15 件 | 事業所・職員・打刻は架空（職員の氏名はぼかし）。コード・テスト・ターミナルの出力・画面・CSV は実際に動かしたもの。1 か月単位の変形労働時間制・有給休暇・基本給は対象外（docs に明記） |
+| システム開発：BtoB の請求・入金消込 | invoice-reconcile（`sys-invoice-reconcile`） | 全銀協フォーマットの振込入金通知の取り込み（固定長 200 バイト・Shift_JIS）・振込名義の正規化と名寄せ・請求との自動消込（一致・振込手数料の差引・まとめ払い・一部入金・過入金）・確認画面・仕訳 CSV・node:test | コード・ターミナルの出力・確認画面・CSV はすべて実際に動かしたもの。入金ファイルは全銀協フォーマットで作ったサンプル（銀行・会社・金額は架空）。ネットバンキングの画面は出していない。架空の口座番号を含むヘッダー行はぼかし |
+| システム開発：配送ルートの最適化 | route-planner（`sys-delivery-route`） | 架空の町の道路網（川と橋・一方通行）からダイクストラ法で 73 × 73 の走行時間・距離の表、時間指定・積載量・戻る時刻を守る時刻表、挿入法の初期解と 2-opt・移動の局所探索、地図（SVG）と車ごとの順番の配車画面、node:test 8 件 | 町・注文・数字は架空。コード・テスト・計算結果・ターミナルの出力・画面は Node.js 22 / PGlite で実際に動かしたもの。improve.test.ts の入力場面は省略（カットの後に表示） |
+| システム開発：稟議・承認ワークフロー | RINGI DEMO（`sys-approval-workflow`） | 稟議規程どおりの承認ルートの組み立て（金額・種類・申請者・不在の代理・合議）と単体テスト、申請／承認／差し戻し／却下の API（トランザクション・監査ログ・通知の記録）、承認ルートが出る申請画面と承認画面、同時承認のテストと楽観的ロック（version・409） | 会社・社員・申請は架空（サンプル精工）。コード・ターミナルの出力・アプリの画面はすべて実際に動かしたもの。アプリの時計は開発用の設定で動画の時刻に合わせた。メール・Teams の配信は出していない。PC のアドレスはぼかし |
+| システム開発：工場設備の IoT 監視 | plant-monitor（`sys-iot-monitor`） | MQTT ブローカー（aedes）で 6 台 × 振動・温度・電流を 1 秒ごとに受信、PostgreSQL（PGlite）へまとめて保存、指数移動平均の z スコア・ヒステリシス・クールダウン・正常時の基準からのずれで異常検知、最小〜最大の帯のグラフ、制御室のダッシュボード（WebSocket）と設備ごとのグラフ、node:test 5 件 | 工場・設備・値は架空。センサーはシミュレーター（作りものの値）だが、ブローカー・保存・検知・画面は実際に動かしたもの。判定の書き換えとテストの追加はカットの後に表示、出力の速さは演出 |
+| モバイル：テイクアウト注文 | もちかえり（`app-takeout-order`） | Expo（React Native）の注文アプリ（メニュー・オプション・カート・受け取り枠・注文の状況）、Node.js の注文 API（node:sqlite・枠の残りをトランザクションで確認）と WebSocket、店舗の注文ボード、共有のカート計算（税込・軽減税率 8%）と node:test | 店名と注文は架空（ボードのお客様の名前・電話番号はぼかし）。アプリとボードの画面は react-native-web で実際に描画・操作したもの。Expo/Metro の出力・エミュレーターの枠・プッシュ通知の配信は再現 |
+| モバイル：フィットネスジムの会員アプリ | FIT DEMO（`app-gym-member`） | Expo（React Native）の会員アプリ（サンプルジム 北町店）：30 秒ごとに変わる署名つき会員証 QR（受付端末からサーバーが署名・期限・使い回しを確認）、館内の人数と時間ごとの混雑、推定 1RM のグラフ、電波がないときの記録の同期（端末の id とサーバーの upsert で二重登録なし）。Node.js（node:sqlite・SSE）・受付端末の Web 画面・node:test | ジムと会員は架空（名前はサンプル名、受付端末の会員名はぼかし）。アプリと受付端末の画面は react-native-web で実際に描画・操作したもの。受付のカメラ・機内モード・Expo/Metro の出力・エミュレーターの枠は再現 |
+| モバイル：商店街の共通ポイントカード | ひだまりポイント（`app-point-card`） | Expo（React Native）の会員アプリ（残高・会員 QR・失効予定・履歴）、加盟店のレジ（Web）、Node.js の API とポイント台帳（PGlite：付与・利用・失効の行と期限つきロット・期限の近い順に利用・同時利用はトランザクション＋FOR UPDATE）、事務局の月末精算、node:test | 商店街・店・会員は架空。コード・テスト・サーバーと race の出力・アプリ（react-native-web）とレジ・精算の画面は本物。Expo/Metro の出力・エミュレーターの枠・QR 読み取り機の入力は再現 |
+| モバイル：建設現場の日報・写真 | 現場日報（`app-site-report`） | Expo（React Native）の日報アプリ（天候・作業員・作業内容・写真ごとの小黒板・圏外は端末に保存して後で送信）、サーバーでの写真の加工（jpeg-js・EXIF の向きの補正・1600 px に縮小・小黒板を resvg（WebAssembly）で描いて合成・piexifjs・SHA-256 の改ざん検知）、事務所の画面、pdf-lib＋subset-font の日報 PDF、node:test | 会社・現場・写真（描いたもの）は架空。コード・テスト・サーバーと reprocess の出力・写真の加工・アプリ（react-native-web）と事務所の画面・PDF は本物。改ざん検知は独自の簡易な方式（国交省・J-COMSIA の仕様への準拠はうたっていない）。Expo/Metro の出力・エミュレーターの枠・写真の選択画面・機内モードは再現 |
+| モバイル：クリニックの順番待ち | ヨンダラ（`app-clinic-queue`） | Expo（React Native）の順番待ちアプリ（診療科を選んで受付・前の人数と待ち時間の目安・順番・呼出・電波が戻ったら追いつく）、Node.js の API（node:sqlite・状態の移り方・WebSocket の seq と hello/since・「あと 3 人」の通知）、受付・スタッフの画面と待合室の表示（受付番号だけ）、共有パッケージ（目安・不在の戻し位置）と node:test | クリニックと患者さんは架空（スタッフ画面の患者さんの名前はぼかし）。アプリと受付・待合室の画面は react-native-web／実際のページで描画・操作したもの。Expo/Metro の出力・エミュレーターの枠・機内モード・通知の配信は再現 |
+| モバイル：習い事スクールの出欠・連絡・月謝 | かよいノート（`app-school-manager`） | Expo（React Native）の保護者アプリ（子どもごとの予定・欠席連絡 → 期限つきの振替券・空きのあるクラスへの振替・連絡帳・月謝の明細）、Node.js の API（node:sqlite・空きを確かめてから予約）、受付の画面（1 週間の出欠と空き・保護者ごとの既読・月謝と会計ソフト用 CSV）、共有ルール（入会月の日割り・兄弟姉妹割引・内消費税・振替の期限と空き）と node:test | スクールと家庭は架空（受付の画面の家庭・保護者の名前はぼかし）。アプリと受付の画面は react-native-web／実際のページで描画・操作したもの、CSV はサーバーの出力。Expo/Metro の出力・エミュレーターの枠・CSV を開く操作は再現 |
+| AI：社内ナレッジ RAG | 社内ナレッジ RAG（`ai-rag-knowledge`） | 規程（就業規則・経費精算規程・IT 利用ガイド）のチャンク分割、ブラウザー内の埋め込み（multilingual-e5-small・transformers.js / WebAssembly）とベクトル検索、よくある質問 31 問の評価（Hit@3・MRR）と改善、根拠の抜粋だけを使う回答、根拠つきのチャット画面と規程にない質問の判定 | 規程・質問は架空。コード・評価・検索結果と類似度・チャット画面・DevTools のネットワーク（answer の行を除く）は本物。LLM の回答文は再現（API キーがないため。送る内容とコードは本物） |
+| AI：領収書の OCR と仕訳 | receipt-journal（`ai-receipt-ocr`） | tesseract.js（日本語・WebAssembly）の OCR、写真の前処理（切り出し・傾き補正・二値化）、取引先・日付（和暦も）・合計・税率ごとの金額と消費税・登録番号（検査用数字）の抽出、勘定科目の候補と仕訳・CSV、確認画面 | 店・会社・登録番号・金額は架空（登録番号は実在しない番号、住所は実在しない市）。サンプル画像は描いたものを実際に OCR した結果。コード・OCR とテストの出力・確認画面は本物 |
+| AI：通話の文字起こし・要約・感情分析 | 通話レビュー（`ai-call-summary`） | 通話録音（8 kHz・ステレオ・μ-law）→ Whisper の文字起こし（transformers.js をヘッドレス Chrome の WebAssembly で・発話の区間ごと）、モデルの大きさの比較（文字誤り率と処理時間）、くり返しの対策、個人情報のマスク、発話ごとの感情とエスカレーションの判定、要約（LLM）、品質管理の画面 | 通話は架空の台本をこの PC で音声合成（Kokoro-82M）したテスト用の録音（名前・電話番号などはぼかし）。コード・文字起こし・評価・テスト・画面は実際に動かしたもの。LLM の要約文は再現。感情モデルの弱さ・聞き違いも docs に明記 |
+| AI：EC サイトのレコメンド | サンプル雑貨店のレコメンド（`ai-ec-recommend`） | 商品どうしの協調フィルタリング（同じセッションで一緒に見られた・買われた回数・コサイン類似度）、商品説明の埋め込み（multilingual-e5-small・transformers.js をヘッドレス Chrome の WebAssembly で）で新商品と足りない枠を埋めるハイブリッド、最後の 2 週間でのオフライン評価（Recall@10・NDCG@10・カバレッジ・人気上位の割合を人気順と比較）、商品ページの 2 つの枠と表示のルール（在庫切れ・購入済みの道具）・node:test | 店・商品・会員・ログは架空（商品画像は仮の SVG）。コード・データ・テスト・評価・埋め込み・商品ページはすべて実際に動かしたもの |
+| AI：製造ラインの外観検査（画像の異常検知） | 外観検査ステーション（`ai-visual-inspection`） | アルミキャップ上面の合成画像（学習用の良品・ラインのカメラの良品・検証用・テスト用）、DINOv2-small（transformers.js・WebAssembly）で 16×16 マスの特徴、位置合わせ（赤い印・外を塗りつぶし）、PatchCore の考え方で同じ位置の良品のマスとの距離（異常度・ヒートマップ）、検証用で決めたしきい値とテスト用での評価、ブラウザーの中で判定する検査ステーションの画面、node:test | 工場と製品は架空、製品の画像はスクリプトが描いた合成画像。コード・テスト・特徴と評価の出力・ステーションの判定は実際に動かしたもの。ラインのカメラはシミュレーター（画像を 3 秒ごとに送る） |
+| AI：飲食店の需要予測 | prep-forecast（`ai-demand-forecast`） | 2 年分の POS の日報（架空）から曜日・祝日（@holiday-jp/holiday_jp）・天気・イベント・給料日の特徴量、品目ごとのリッジ回帰と同じ曜日のベースライン、13 回のローリング評価（WAPE）、仕込み量と発注の提案・ダッシュボード | 店・メニュー・天気・イベントは架空。コード・評価・予測・ダッシュボードの画面は本物。モデルの限界（架空のデータ・天気予報への依存・新メニューなど）を動画と docs に明記 |
+| AI：問い合わせメールの分類 | 問い合わせメールの自動分類（`ai-mail-triage`） | 受信メール（.eml）の読み込み、埋め込み（multilingual-e5-small）と JavaScript で学習した分類器、混同行列と確からしさのしきい値（0.55 未満は人が確認）、期限・注文番号の抽出と優先度、受信箱の仕分け画面と返信の下書き | メール・差出人・注文は架空（差出人の名前とアドレスはぼかし）。学習・評価・分類の結果・受信箱の画面は本物。返信の下書きの文面（LLM）は再現。メールサーバーにはつないでいない |
+
+- コードはプロジェクトの外の作業フォルダー（`../movie-work/<id>/`。動画の中では `C:\dev\<名前>` と表示）で実際に書いて動かしたもので、動画で入力するコードは実際に動いたファイルと同じです（`npm run verify` が照合）。テスト・ターミナルの出力・サーバーのログ・SQL の結果・アプリの画面（DOM と CSS）・PDF・CSV は、実際に動かした結果を記録して再生しています（`tools/snapshots/<id>/`）。
+- 使ったのは Node.js 22・Chrome・このリポジトリにもともとある sharp と、そのまま動く JavaScript / WebAssembly のライブラリだけです（PGlite・node:sqlite・transformers.js・tesseract.js・pdf-lib・esbuild-wasm・react-native-web など。新しいネイティブのバイナリ・Android SDK・Python は入れていません）。AI のモデル（埋め込み・OCR・分類・音声認識・画像の特徴）もこの PC で実際に動かした結果です。
+- 再現のもの：LLM の回答文（API キーがないため。送る内容とコードは本物）、エミュレーターの枠と Android の部品・Expo / Metro の出力、プッシュ通知の配信・カメラ・機内モードなど端末側の操作、ウィンドウの枠・時計・出力の速さ。ログインが必要なクラウドの管理画面は出していません。アプリの「今日」は開発用の設定で動画の日付に合わせています（各 docs に明記）。
+- 会社・店・人・データはすべて架空です。店名・アプリ名は Web で検索して同じ名前の実在の店・サービスがないことを確かめ、似た名前の実在の店が見つかったものは「SALON DEMO」「FIT DEMO」のようなサンプル名にしました。架空でも人の名前・電話番号など個人情報に見えるものはぼかしています。
+- 画面上の日付は 2026/11/01〜11/15 で、同じ日のほかの動画と時間が重ならないようにしています。どこまでが本物かは各動画の `docs/videos/<id>.md` にあります。
 
 ### 掲載中のサイト（一般・デモ）
 
@@ -444,6 +502,32 @@ EC-CUBE の管理画面・ショップの画面は、この PC の上で動か�
 - EC-CUBE 3（データ移行の動画）：自分で用意したコピーを、`runtime.js` が PHP 7.4・`html/` を公開フォルダとして動かします（`capture.js` の `dir`・`merge`）
 - コードエディター（`Kit.Code`）は Twig（拡張子 .twig）も色分けします
 - そのほかは WordPress の動画と同じです（公開中のサイトは `npm run snapshot -- <id>`、確認は `verify` / `check` / `pointer` / `timeline`）
+
+### 自主開発の動画を増やすとき（システム開発・モバイルアプリ・AI）
+
+コード・出力・画面はすべて、実際に作って動かしたプロジェクトから取り込みます。
+
+1. プロジェクトの外に作業フォルダー（`../movie-work/<id>/`）を作り、npm のインストールもそこだけで行う（このリポジトリの `package.json` には足さない。ネイティブのバイナリを含むパッケージは使わない：TypeScript は 6.x、React Native のライブラリは `--legacy-peer-deps` かスタブ）
+2. `tools/snapshots/<id>/` に取り込みのスクリプトを書く：コードの段階ごとにプロジェクトを実際に動かし、テスト・ターミナルの出力・サーバーのログを記録し、アプリの画面を DOM と CSS で取り込む → `public/videos/<id>/js/` の生成ファイル（例：`sys-inventory-order`・`sys-salon-booking`・`ai-rag-knowledge`）。AI のモデルは transformers.js をヘッドレス Chrome で動かす（WebAssembly）
+3. `js/config.js` の `project.path` は `'C:\\dev\\<名前>'`（JavaScript の文字列なので `\` を 2 つ）、`start` は画面の日付と時刻
+4. 台本（`js/scenario.js`）・`content/videos.ts` のエントリー（`client: '自主開発（○○向け）'`・`url: ''`・タグの先頭に「自主開発」）・`docs/videos/<id>.md`（本物と再現の区別）を書き、`timeline` / `verify` / `check` / `pointer`
+
+- コードエディター（`Kit.Code`）は TypeScript（.ts・.tsx）と SQL（.sql）も色分けします（`public/shared/kit/kit.js`）
+- 一覧ページの絞り込み（モバイルアプリ・AI・システム開発）は `tool` の行から決まります（`lib/platforms.ts`。最初に当てはまったもの）
+
+#### モバイルアプリの動画（`public/shared/mobile/`・`tools/mobile/capture.js`）
+
+アプリの画面は本物：React Native（Expo）のコードを作業フォルダーで esbuild-wasm により react-native-web 用にビルドし、ヘッドレス Chrome でスマホの大きさに開いて実際に操作した画面を DOM＋CSS で取り込みます（WordPress の画面と同じ形式）。Android SDK・Xcode・Metro は使いません。エミュレーターの枠と OS の部品は再現です。
+
+| 部品 | 内容 |
+| --- | --- |
+| `tools/mobile/capture.js` | `start({ id, global, file, assets })` → `page({ width, height, now })` → `tap`・`scroll`・`capture(page, key, { inputs, url })` → `finish()` → `npm run webp -- <id>`。同じサーバーの Web 画面（受付・店舗ボード・管理画面）も別の `global` で取り込める。ひな形は `../movie-work/app-takeout-order/harness/` |
+| `Mobile.Phone` | エミュレーターの窓（`android`：Pixel 風＋ツールバー／`ios`）。`mount`・`preload`・`show(key, { anim })`・`tap('文字' \| 'css:…')`・`drag(dy)`・`splash`・`devbar`・`dialog` / `tapDialog`・`notify`・`airplane(on)`（機内モードのアイコン）。時計は動画の時計 |
+| `Mobile.Snap` | 取り込んだ画面をエミュレーターの中やブラウザーのページに表示（`show`・`el`・`byText`・`typeInto`・`scroll`） |
+| `Mobile.TermTabs` / `Mobile.Expo` | VS Code の複数ターミナル（右の一覧）／ Expo CLI の出力（QR は qrcode-terminal の本物、`a` で Android、バンドルの進み具合） |
+| 配置 | `pins` に `../mobile/android.svg:emu`、VS Code / Chrome は `Win.open(app, 'dock-left')` |
+
+- 注意：react-native-web の `Alert.alert` は何も表示しないため、呼び出しを記録して `Phone.dialog` で同じ文面を描く。取り込みのブラウザーで 2 つのページを使うときは、クリックの前に `page.bringToFront()`（裏のタブでは puppeteer の `click()` が終わらない）
 
 ## 管理画面とアクセス解析（2026-11-20 追加）
 

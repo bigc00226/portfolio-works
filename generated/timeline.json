@@ -613,6 +613,18 @@
       413013
     ]
   },
+  "sys-salon-booking": {
+    "duration": 459086,
+    "starts": [
+      0,
+      5260,
+      56035,
+      150487,
+      248769,
+      297223,
+      390906
+    ]
+  },
   "sys-attendance-payroll": {
     "duration": 468289,
     "starts": [
@@ -662,7 +674,7 @@
     ]
   },
   "ai-call-summary": {
-    "duration": 491032,
+    "duration": 491035,
     "starts": [
       0,
       5620,
