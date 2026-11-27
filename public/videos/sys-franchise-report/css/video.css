@@ -1,0 +1,27 @@
+/* sys-approval-workflow: the app's screens in a frame of their own, VS Code's terminal list */
+
+/* terminal: ANSI blue (the kit has the other colours) */
+.tbl { color: #3b8eea; }
+
+/* the app (localhost:4640) — the page at 1920 px wide, scaled to the browser (like the kit's store frame) */
+.ap-box { background: #eef2f7; }
+
+/* VS Code: the list of terminals at the right of the panel (shown with two or more terminals) */
+#vsPanel { position: relative; }
+.tt-list { position: absolute; right: 0; top: 35px; bottom: 0; width: 168px; border-left: 1px solid #2b2b2b; padding-top: 2px; display: none; font: 13px "Segoe UI", "Yu Gothic UI", sans-serif; color: #cccccc; }
+#vsPanel.tt-multi .tt-list { display: block; }
+#vsPanel.tt-multi .vs-term { margin-right: 168px; }
+.tt-i { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
+.tt-i .ci { font-size: 14px; color: #cccccc; }
+.tt-i.on { background: #37373d; color: #ffffff; }
+.tt-i.is-hover:not(.on) { background: #2a2d2e; }
+
+/* terminal: ANSI backgrounds (Vitest's FAIL / PASS badges) */
+.tbr { background: #cd3131; color: #ffffff; }
+.tbg { background: #0dbc79; color: #1e1e1e; }
+.tby { background: #e5e510; color: #1e1e1e; }
+.tbb { background: #2472c8; color: #ffffff; }
+.tbc { background: #11a8cd; color: #1e1e1e; }
+
+/* the app (localhost:4750) */
+.ap-box { background: #f4f1ec; }

@@ -1,0 +1,38 @@
+{{template "head" .Title}}
+<body>
+{{template "top" .}}
+<main class="wrap">
+  <div class="ahead"><h1>運営画面 <span>{{.Event.Name}}</span></h1><span class="at">{{hms .Now}} 現在</span><a class="btn ghost" href="/admin">更新</a></div>
+  <section class="card">
+    <h2>販売の状況</h2>
+    <table class="grid sales">
+      <thead><tr><th>席種</th><th>在庫</th><th class="num">定員</th><th class="num">購入済み</th><th class="num">仮押さえ中</th><th class="num">残り</th><th class="num">発券</th><th class="w">売れ行き</th></tr></thead>
+      <tbody>{{range .Stats}}
+        <tr data-class="{{.Code}}"><td><b>{{.Name}}</b></td><td>{{kind .Kind}}</td><td class="num">{{.Capacity}}</td><td class="num">{{.PaidQty}}</td><td class="num">{{.HeldQty}}</td><td class="num">{{sub .Capacity .Taken}}</td><td class="num">{{.Tickets}}</td><td><div class="bar"><span class="paid" style="width:{{pct .PaidQty .Capacity}}%"></span><span class="held" style="width:{{pct .HeldQty .Capacity}}%"></span></div></td></tr>{{end}}
+      </tbody>
+      <tfoot><tr><td colspan="2">合計</td><td class="num">{{.Total.Capacity}}</td><td class="num">{{.Total.PaidQty}}</td><td class="num">{{.Total.HeldQty}}</td><td class="num">{{sub .Total.Capacity .Total.Taken}}</td><td class="num">{{.Total.Tickets}}</td><td></td></tr></tfoot>
+    </table>
+  </section>
+  <div class="cols">
+    <section class="card hooks">
+      <h2>支払いの通知（webhook）</h2>
+      <dl class="kv"><dt>受信</dt><dd>{{.Hooks.Received}} 回</dd><dt>確定・発券</dt><dd>{{.Hooks.Confirmed}} 件</dd><dt>送り直し（処理済みなので何もしない）</dt><dd>{{.Hooks.Duplicate}} 回</dd><dt>返金（期限切れ・二重の支払い）</dt><dd>{{.Hooks.Refund}} 件</dd><dt>署名のエラー</dt><dd>{{.Hooks.BadSignature}} 回</dd></dl>
+    </section>
+    <section class="card">
+      <h2>期限切れの解放（ワーカー）</h2>
+      <dl class="kv"><dt>間隔</dt><dd>5 秒ごと</dd><dt>最後に動いた時刻</dt><dd>{{hms .ExpiryLast}}</dd><dt>解放した仮押さえ</dt><dd>{{.ExpiryReleased}} 件</dd></dl>
+    </section>
+  </div>
+  <section class="card">
+    <h2>最近の申込</h2>
+    <table class="grid recent">
+      <thead><tr><th class="num">番号</th><th>買い手</th><th>席種</th><th class="num">枚数</th><th>席</th><th>状態</th><th>受付</th><th>期限</th></tr></thead>
+      <tbody>{{range .Recent}}
+        <tr><td class="num">{{.ID}}</td><td>{{mask .BuyerID}}</td><td>{{name .ClassID}}</td><td class="num">{{.Qty}}</td><td>{{join .Seats}}</td><td><span class="st {{.Status}}">{{status .Status}}</span></td><td>{{hms .CreatedAt}}</td><td>{{hm .ExpiresAt}}</td></tr>{{else}}
+        <tr><td colspan="8" class="empty">まだ申込はありません</td></tr>{{end}}
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

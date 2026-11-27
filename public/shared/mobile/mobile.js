@@ -27,6 +27,37 @@
  *   await P.notify({ app: 'もちかえり', title: '…', body: '…', icon: 'img.png', color: '#e8590c' });
  *   P.splash({ bg: '#e8590c', img: '…' }); P.devbar('Bundling 54.0%'); P.devbar(false); P.splash(false);
  *   P.airplane(true);                           the status bar's airplane-mode icon (the app's own offline state is its render)
+ *
+ * IMAGE SCREENS (canvas-rendered apps: Flutter web, Compose for Web/Wasm, Paparazzi / layoutlib / Compose Desktop
+ * renders) — added 2026-11-27, backward-compatible: a page of the snapshot that has `img` is a real screenshot of the
+ * running app instead of a DOM capture. tools/mobile/capture-image.js writes them (real taps / typing in headless
+ * Chrome, the tap regions from Flutter's semantics tree); any other tool may write the same format:
+ *
+ *   window.APP_SNAPSHOT = { pages: {
+ *     home: { img: 'assets/app/home.png',      the screenshot (any scale: shown at w × ih CSS px; `npm run webp` → .webp)
+ *             w: 412, h: 859,                  the app area in CSS px (= the capture's viewport), as for DOM pages
+ *             regions: { add: { r: [x, y, w, h], label: '作業を記録' }, … },   tap targets (CSS px of the screenshot)
+ *             inputs: { qty: { r: [x, y, w, h], font: '16px Roboto', color: '#1d1b20', bg: '#fff' } },   typed into
+ *             ih: 1460, fixed: [120, 80],      optional, a long screenshot: image height; the bands that stay put at
+ *                                              the top / bottom (app bar, navigation bar) — the rest scrolls
+ *             at: 0,                           optional, the long screenshot's first scroll position
+ *             edges: { top: '#f7fbf1', bottom: '#eef2e8' } },   the colours at the screenshot's top / bottom edge:
+ *                                              Phone.show() gives the status / navigation bar these (mount({ autoBars: false }): off)
+ *     …
+ *   } };
+ *
+ *   P.tap('add')                 a region by its name …            P.tap('作業を記録')   … or by its label (exact text)
+ *   P.tap(/^保存/)               a region whose label matches      P.tap({ x: 206, y: 640 })   a point of the screen
+ *   P.tap('css:[data-region="add"]')   the hotspot element (each region is an invisible <i class="mbi-r">)
+ *   P.find('add')                → that element: for Issue frames (screenRect), hover, clickUi — as with DOM pages
+ *   P.drag(400)                  scrolls a long screenshot (the band between `fixed`); Snap.scroll works too, and a
+ *                                tap on a region below the fold scrolls it into view first (Demo.reveal)
+ *   Demo.typeInto(P.snap.typeInto('qty'), '1000')   draws the typing over the screenshot's empty field (the next
+ *                                screenshot then shows what the app really rendered)
+ *   Mobile.Phone.mount({ …, touch: true })          every tap shows the touch mark (default: only with { touch: true })
+ *   ?regions=1 in the video's URL outlines the regions (to check where they are).
+ * DOM pages and image pages can be mixed in one snapshot; show(key, { anim }), preload, splash, dialogs, notify … are
+ * the same for both.
  */
 (function () {
   'use strict';
@@ -75,6 +106,55 @@
     document.addEventListener('click', (ev) => ev.preventDefault(), true);
     document.addEventListener('submit', (ev) => ev.preventDefault(), true);
   };
+  /* image screens (see the header): the screenshot, the invisible tap regions, the text boxes the video types into */
+  const IMG_CSS = `
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: transparent; }
+    .mbi { position: relative; overflow: hidden; }
+    .mbi-pane { position: absolute; left: 0; right: 0; overflow: hidden; }
+    .mbi-scroll { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+    .mbi-inner { position: relative; overflow: hidden; }
+    .mbi img { display: block; position: absolute; left: 0; max-width: none; user-select: none; -webkit-user-drag: none; }
+    .mbi-r { position: absolute; display: block; }
+    .mbi-in { position: absolute; display: flex; align-items: center; box-sizing: border-box; white-space: pre; overflow: hidden; }
+    .mbi-in:empty { background: transparent !important; }
+    .mbi-debug .mbi-r { outline: 2px solid rgba(255, 0, 64, .75); background: rgba(255, 0, 64, .12); }
+  `;
+  const px = (n) => `${Math.round(n * 100) / 100}px`;
+  function buildImage(page) {
+    const w = page.w, h = page.h, ih = Math.max(page.ih || h, h);
+    const [T, B] = ih > h ? (page.fixed || [0, 0]) : [0, 0];
+    const src = esc(page.img);
+    // the panes: [top band, body (scrolls when the screenshot is longer than the screen), bottom band]
+    const panes = ih > h
+      ? [{ cls: 'mbi-pane', style: `top:0;height:${px(T)}`, y0: 0, y1: T, off: 0 },
+        { cls: 'mbi-pane mbi-scroll', style: `top:${px(T)};bottom:${px(B)}`, y0: T, y1: ih - B, off: T, inner: ih - T - B },
+        { cls: 'mbi-pane', style: `bottom:0;height:${px(B)}`, y0: ih - B, y1: ih, off: ih - B }].filter((p) => p.y1 > p.y0)
+      : [{ cls: 'mbi-pane', style: 'top:0;bottom:0', y0: 0, y1: h, off: 0 }];
+    const paneOf = (y, hh) => panes.find((p) => y + hh / 2 >= p.y0 && y + hh / 2 < p.y1) || panes[panes.length - 1];
+    const items = panes.map(() => []);
+    for (const [name, rg] of Object.entries(page.regions || {})) {
+      const [x, y, rw, rh] = rg.r || rg;
+      const i = panes.indexOf(paneOf(y, rh));
+      items[i].push(`<i class="mbi-r" data-region="${esc(name)}" data-label="${esc(rg.label || '')}" style="left:${px(x)};top:${px(y - panes[i].off)};width:${px(rw)};height:${px(rh)}"></i>`);
+    }
+    for (const [name, f] of Object.entries(page.inputs || {})) {
+      const [x, y, fw, fh] = f.r;
+      const i = panes.indexOf(paneOf(y, fh));
+      const st = `left:${px(x)};top:${px(y - panes[i].off)};width:${px(fw)};height:${px(fh)};font:${f.font || '16px Roboto, "Noto Sans JP", sans-serif'};color:${f.color || '#1d1b20'};background:${f.bg || 'transparent'};padding:0 ${px((f.pad || [0, 0])[1] || 0)} 0 ${px((f.pad || [0, 0])[0] || 0)};${f.align ? `justify-content:${f.align};` : ''}${f.style || ''}`;
+      items[i].push(`<div class="mbi-in" data-demo-input="${esc(name)}" style="${st}"></div>`);
+    }
+    const body = panes.map((p, i) => {
+      const img = `<img src="${src}" alt="" style="top:${px(-p.off)};width:${px(w)};height:${px(ih)}">`;
+      const at = p.inner && page.at ? ` data-demo-scroll="0,${page.at}"` : '';
+      return p.inner
+        ? `<div class="${p.cls}" style="${p.style}"${at}><div class="mbi-inner" style="height:${px(p.inner)}">${img}${items[i].join('')}</div></div>`
+        : `<div class="${p.cls}" style="${p.style}">${img}${items[i].join('')}</div>`;
+    }).join('');
+    const dbg = /[?&]regions=1\b/.test(location.search) ? ' mbi-debug' : '';
+    return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(page.title || '')}</title><base href="${baseHref()}">` +
+      `<style id="demo-mb">${DEMO_CSS}${IMG_CSS}</style></head><body><div class="mbi${dbg}" style="width:${px(w)};height:${px(h)}">${body}</div>` +
+      `<script>(${RUNTIME.toString()})();<\/script></body></html>`;
+  }
   async function settle(doc) {
     try { await Promise.race([doc.fonts.ready, new Promise((r) => setTimeout(r, 6000))]); } catch (e) { /* no fonts API */ }
     const imgs = [...doc.images].filter((i) => !i.complete);
@@ -106,6 +186,7 @@
       return this.states[k];
     }
     build(page) {
+      if (page.img) return buildImage(page);
       const keys = [];
       let html = page.html.replace(/<link data-demo-css="([0-9a-f]+)"( media="[^"]*")?( data-demo-disabled="")?>/g, (m, k, media, dis) => {
         if (dis) return '';
@@ -179,11 +260,44 @@
       if (!hit || o.press === false) return hit;
       return hit.closest('[tabindex], [role="button"], button, a, label, input') || hit;
     }
-    /** a target: 'css:selector' | text | RegExp | element */
+    /** a target: 'css:selector' | text | RegExp | element — on an image screen: a region's name or label | RegExp | { x, y } */
     find(what, o = {}) {
       if (what && what.nodeType) return what;
       if (typeof what === 'string' && what.startsWith('css:')) return this.el(what.slice(4), o.key);
+      const p = this.page(o.key);
+      if (p && p.img) return what && typeof what === 'object' && !(what instanceof RegExp) ? this.point(what, o.key) : this.region(what, o);
       return this.byText(what, o);
+    }
+    /** image screens: the hotspot of a region (by name, else by label: exact text or RegExp; o.nth) */
+    region(what, o = {}) {
+      const d = this.doc(o.key);
+      if (!d) return null;
+      const all = [...d.querySelectorAll('.mbi-r[data-region]')];
+      if (typeof what === 'string') { const n = all.find((e) => e.dataset.region === what); if (n) return n; }
+      const hits = all.filter((e) => (what instanceof RegExp ? what.test(e.dataset.label) : e.dataset.label === what));
+      return hits[o.nth || 0] || null;
+    }
+    /** image screens: the region names → { label, r } of a screen */
+    regions(key) {
+      const p = this.page(key);
+      return p && p.regions ? Object.fromEntries(Object.entries(p.regions).map(([k, v]) => [k, { label: v.label || '', r: v.r || v }])) : {};
+    }
+    /** image screens: a hotspot at a point / box of the visible screen ({ x, y } its centre, or { x, y, w, h } a box) */
+    point(pt, key) {
+      const d = this.doc(key);
+      if (!d) return null;
+      const w = pt.w || 28, h = pt.h || 28;
+      const x = pt.w ? pt.x : pt.x - w / 2, y = pt.h ? pt.y : pt.y - h / 2;
+      const root = d.querySelector('.mbi') || d.body;
+      let e = root.querySelector(`.mbi-r[data-point="${x},${y},${w},${h}"]`);
+      if (!e) {
+        e = d.createElement('i');
+        e.className = 'mbi-r';
+        e.dataset.point = `${x},${y},${w},${h}`;
+        e.style.cssText = `left:${px(x)};top:${px(y)};width:${px(w)};height:${px(h)};z-index:5`;
+        root.appendChild(e);
+      }
+      return e;
     }
     focus(el, on) {
       if (!el.dataset.demoBlur) el.dataset.demoBlur = el.getAttribute('style') || '';
@@ -256,6 +370,7 @@
      *   snapshot  the captured screens (window.APP_SNAPSHOT);  screen: { w, h } the app area in CSS px
      *   status    { h, light, bg } status bar (Android 32 px / iOS 54 px);  nav: { h, light, bg } (24 / 34)
      *   scale     the device on screen (0.92 → a 412-wide screen is 379 px);  width: the window width (--mb-w)
+     *   touch     true: every tap() shows the touch mark (else only tap(…, { touch: true }))
      */
     mount(o = {}) {
       const skin = o.skin || 'android';
@@ -310,7 +425,14 @@
       return this;
     },
     preload(keys) { return this.snap.preload(keys); },
-    async show(key, o = {}) { const d = await this.snap.show(key, o); if (o.after) await wait(o.after); return d; },
+    async show(key, o = {}) {
+      // image screens: the status / navigation bar take the app's own colours at the screenshot's edges (edges: { top, bottom })
+      const p = this.snap.page(key);
+      if (p && p.img && p.edges && this.o.autoBars !== false) this.bars({ status: p.edges.top, nav: p.edges.bottom });
+      const d = await this.snap.show(key, o);
+      if (o.after) await wait(o.after);
+      return d;
+    },
     get key() { return this.snap.key; },
     doc(key) { return this.snap.doc(key); },
     find(what, o) { return this.snap.find(what, o); },
@@ -329,7 +451,7 @@
       const el = this.find(what, o);
       if (!el) { console.warn('[demo] click target missing', what); await wait(300); return null; }
       await clickUi(el, { kind: 'arrow', ...o, after: 0 });
-      if (o.touch) this.ripple();
+      if (o.touch != null ? o.touch : this.o.touch) this.ripple();
       await wait(o.after != null ? o.after : 160);
       return el;
     },

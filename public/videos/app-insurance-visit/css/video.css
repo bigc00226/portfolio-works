@@ -1,0 +1,3 @@
+/* app-insurance-visit: the shared kit and shared/mobile/mobile.css, plus the PDF viewer shot */
+.pdf-shot { position: absolute; inset: 0; background: #525659; }
+.pdf-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }

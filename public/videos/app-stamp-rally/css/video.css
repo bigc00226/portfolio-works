@@ -1,0 +1,49 @@
+/* app-stamp-rally: VS Code terminal list and ANSI colours (as sys-franchise-report); the LINE app chrome around the LIFF app (reconstructed) */
+
+/* terminal: ANSI blue (the kit has the other colours) */
+.tbl { color: #3b8eea; }
+
+/* the app (localhost:4640) — the page at 1920 px wide, scaled to the browser (like the kit's store frame) */
+.ap-box { background: #eef2f7; }
+
+/* VS Code: the list of terminals at the right of the panel (shown with two or more terminals) */
+#vsPanel { position: relative; }
+.tt-list { position: absolute; right: 0; top: 35px; bottom: 0; width: 168px; border-left: 1px solid #2b2b2b; padding-top: 2px; display: none; font: 13px "Segoe UI", "Yu Gothic UI", sans-serif; color: #cccccc; }
+#vsPanel.tt-multi .tt-list { display: block; }
+#vsPanel.tt-multi .vs-term { margin-right: 168px; }
+.tt-i { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
+.tt-i .ci { font-size: 14px; color: #cccccc; }
+.tt-i.on { background: #37373d; color: #ffffff; }
+.tt-i.is-hover:not(.on) { background: #2a2d2e; }
+
+/* terminal: ANSI backgrounds (Vitest's FAIL / PASS badges) */
+.tbr { background: #cd3131; color: #ffffff; }
+.tbg { background: #0dbc79; color: #1e1e1e; }
+.tby { background: #e5e510; color: #1e1e1e; }
+.tbb { background: #2472c8; color: #ffffff; }
+.tbc { background: #11a8cd; color: #1e1e1e; }
+
+/* the admin page in Chrome */
+.mb-page { background: #f6f2ec; }
+
+/* LINE: the mini app's header in the LINE app (reconstructed) */
+.ln-head { position: absolute; left: 0; right: 0; height: 48px; background: #fff; border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 14px; font: 700 15px/1 "Hiragino Sans", "Yu Gothic UI", sans-serif; color: #111; z-index: 3; }
+.ln-head img { width: 24px; height: 24px; border-radius: 6px; }
+.ln-head .t { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ln-head .cap { display: flex; align-items: center; border: 1px solid #dcdcdc; border-radius: 16px; height: 30px; }
+.ln-head .cap i { width: 34px; text-align: center; font-style: normal; font-size: 15px; color: #333; }
+.ln-head .cap i + i { border-left: 1px solid #dcdcdc; }
+/* LINE login: the permission sheet when the mini app is opened for the first time (reconstructed) */
+.ln-consent { position: absolute; left: 0; right: 0; top: 32px; bottom: 24px; background: #fff; z-index: 4; display: none; flex-direction: column; align-items: center; padding: 56px 28px 28px; font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif; color: #111; }
+.ln-consent.show { display: flex; }
+.ln-consent img { width: 76px; height: 76px; border-radius: 18px; }
+.ln-consent h3 { margin: 16px 0 4px; font-size: 18px; }
+.ln-consent p { margin: 6px 0 0; color: #666; font-size: 13px; text-align: center; line-height: 1.6; }
+.ln-consent ul { list-style: none; width: 100%; padding: 0; margin: 22px 0 0; border-top: 1px solid #eee; }
+.ln-consent li { display: flex; justify-content: space-between; align-items: center; padding: 13px 4px; border-bottom: 1px solid #eee; font-size: 14px; }
+.ln-consent li b { color: #06c755; font-size: 12px; }
+.ln-consent button { margin-top: auto; width: 100%; height: 50px; border: 0; border-radius: 10px; background: #06c755; color: #fff; font: 700 16px "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+/* LINE's QR camera (reconstructed) */
+.ln-scan { position: absolute; left: 0; right: 0; top: 80px; bottom: 24px; background: #1b1b1b; z-index: 4; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #fff; font: 14px "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+.ln-scan.show { display: flex; }
+.ln-scan .frame { width: 230px; height: 230px; border-radius: 18px; border: 3px solid #06c755; background: repeating-linear-gradient(45deg, #2a2a2a 0 12px, #242424 12px 24px); }

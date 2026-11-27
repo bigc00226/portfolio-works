@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %} — 解約予測ダッシュボード</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="mark">◆</span>解約予測ダッシュボード</a>
+  <span class="sub">まなびサンプル（架空のサブスク）・{{ day }} の時点で契約中の会員</span>
+  <span class="tag">データは合成（scripts/make_data.py）</span>
+</header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

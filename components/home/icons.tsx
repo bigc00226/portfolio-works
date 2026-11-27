@@ -33,5 +33,12 @@ export const Close = () => <I><path d="M6 6l12 12M18 6L6 18" /></I>;
 export const Prev = () => <I><path d="M15 18l-6-6 6-6" /></I>;
 export const Next = () => <I><path d="M9 18l6-6-6-6" /></I>;
 
+/** the fields of the videos (lib/categories.ts) and "all of them" */
+export const Globe = () => <I><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9" /></I>;
+export const Server = () => <I><rect x="4" y="4" width="16" height="7" rx="1.8" /><rect x="4" y="13" width="16" height="7" rx="1.8" /><path d="M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4" /></I>;
+export const Layers = () => <I><path d="M12 3.5l8.5 4.6L12 12.7 3.5 8.1z" /><path d="M3.5 12.2l8.5 4.6 8.5-4.6M3.5 16.1l8.5 4.6 8.5-4.6" /></I>;
+export const FieldIconOf = ({ field }: { field: string }) =>
+  field === 'web' ? <Globe /> : field === 'system' ? <Server /> : field === 'mobile' ? <Phone /> : field === 'ai' ? <Spark /> : <Layers />;
+
 export const TabIconOf = ({ icon }: { icon: TabIcon }) =>
   icon === 'spark' ? <Spark /> : icon === 'link' ? <Link /> : icon === 'demo' ? <Demo /> : <Game />;

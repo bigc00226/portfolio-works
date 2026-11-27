@@ -1,0 +1,49 @@
+{% extends "library/base.html" %}
+{% block title %}マイページ{% endblock %}
+{% block content %}
+<h1>マイページ</h1>
+<p class="hello"><span class="pii">{{ patron.name }}</span> さん（利用者番号 <span class="pii">{{ patron.card }}</span>）　きょうは {{ today|date:"n月j日（D）" }}</p>
+{% if late %}<p class="alert">返却期限を過ぎた資料があります。返却されるまで、新しい貸出はできません。</p>{% endif %}
+
+<section class="box">
+  <h2>予約 <small>{{ reservations|length }} 件</small></h2>
+  {% if reservations %}
+  <table>
+    <thead><tr><th>タイトル</th><th>受取館</th><th>予約日</th><th>状況</th></tr></thead>
+    <tbody>
+    {% for r in reservations %}
+      <tr class="{{ r.status }}">
+        <td class="title">{{ r.biblio.title }}</td>
+        <td>{{ r.pickup.name }}</td>
+        <td>{{ r.reserved_at|date:"n/j" }}</td>
+        <td>
+          {% if r.status == "held" %}<span class="tag ready">ご用意できました</span> {{ r.hold_until|date:"n月j日（D）" }}までに{{ r.pickup.name }}で
+          {% elif r.status == "transit" %}<span class="tag move">回送中</span> {{ r.pickup.name }}へ
+          {% else %}<span class="tag wait">順番待ち</span> {{ r.position }} 番目{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">予約はありません</p>{% endif %}
+</section>
+
+<section class="box">
+  <h2>借りている資料 <small>{{ loans|length }} 冊</small></h2>
+  {% if loans %}
+  <table>
+    <thead><tr><th>タイトル</th><th>貸出日</th><th>返却期限</th><th></th></tr></thead>
+    <tbody>
+    {% for loan in loans %}
+      <tr{% if loan.due_on < today %} class="late"{% endif %}>
+        <td class="title">{{ loan.copy.biblio.title }}</td>
+        <td>{{ loan.loaned_on|date:"n/j" }}</td>
+        <td>{{ loan.due_on|date:"n月j日（D）" }}</td>
+        <td>{% if loan.due_on < today %}<span class="tag late">延滞</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">借りている資料はありません</p>{% endif %}
+</section>
+{% endblock %}

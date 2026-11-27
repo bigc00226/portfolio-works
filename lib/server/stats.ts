@@ -7,7 +7,7 @@
 import 'server-only';
 import { all, get } from './db';
 import { videos, getVideo, sites } from '@/lib/registry';
-import { PLATFORMS, platformOf } from '@/lib/platforms';
+import { FIELDS, fieldOf, stackOf } from '@/lib/categories';
 import { DEVICE_LABEL, SOURCE_LABEL } from './client';
 
 export const HOUR = 3_600_000, DAY = 86_400_000;
@@ -170,7 +170,8 @@ function share(pairs: [string, number][], keep = 99) {
   return [...head, { label: 'その他', n: rest.reduce((a, r) => a + r.n, 0) }];
 }
 
-export type VideoStat = { id: string; title: string; platform: string; platformLabel: string; duration: number;
+/** field: ウェブ制作 / システム開発 / モバイルアプリ / AI; stack: WordPress, Laravel, Flutter … (lib/categories.ts) */
+export type VideoStat = { id: string; title: string; field: string; fieldLabel: string; stackLabel: string; duration: number;
   views: number; viewers: number; plays: number; completes: number; watchMs: number; avgPct: number; details: number; detailViewers: number; lastTs: number };
 
 function videoStats(vs: ViewRow[], es: EventRow[]): VideoStat[] {
@@ -178,9 +179,9 @@ function videoStats(vs: ViewRow[], es: EventRow[]): VideoStat[] {
     const w = vs.filter((v) => v.kind === 'watch' && v.video_id === x.id);
     const p = w.filter((v) => v.played);
     const d = es.filter((e) => e.name === 'detail' && e.target === x.id);
-    const plat = platformOf(x.tool);
+    const s = stackOf(x.stack);
     return {
-      id: x.id, title: x.title, platform: plat, platformLabel: PLATFORMS.find((q) => q.key === plat)?.label ?? plat, duration: x.duration,
+      id: x.id, title: x.title, field: s.field, fieldLabel: fieldOf(s.field).label, stackLabel: s.label, duration: x.duration,
       views: w.length, viewers: new Set(w.map((v) => v.visitor_id)).size, plays: p.length, completes: w.filter((v) => v.completed).length,
       watchMs: w.reduce((a, v) => a + v.watch_ms, 0), avgPct: p.length ? p.reduce((a, v) => a + pct(v), 0) / p.length : 0,
       details: d.length, detailViewers: new Set(d.map((e) => e.visitor_id)).size,
@@ -281,16 +282,16 @@ export async function dashboard(r: Range, bots: boolean) {
     { label: '最後まで見た', n: setOf((v) => !!v.completed).size },
   ];
 
-  // platforms: interest (details opened) and plays, as shares of their totals
-  const usedPlatforms = PLATFORMS.filter((p) => videos.some((v) => platformOf(v.tool) === p.key));
+  // fields (lib/categories.ts): interest (details opened) and plays, as shares of their totals
+  const usedFields = FIELDS.filter((f) => vstats.some((v) => v.field === f.key));
   const totDetails = vstats.reduce((a, v) => a + v.details, 0), totPlays = vstats.reduce((a, v) => a + v.plays, 0);
-  const radar = usedPlatforms.map((p) => {
-    const vv = vstats.filter((v) => v.platform === p.key);
-    return { key: p.key, label: p.label, details: totDetails ? vv.reduce((a, v) => a + v.details, 0) / totDetails : 0, plays: totPlays ? vv.reduce((a, v) => a + v.plays, 0) / totPlays : 0 };
+  const radar = usedFields.map((f) => {
+    const vv = vstats.filter((v) => v.field === f.key);
+    return { key: f.key, label: f.label, details: totDetails ? vv.reduce((a, v) => a + v.details, 0) / totDetails : 0, plays: totPlays ? vv.reduce((a, v) => a + v.plays, 0) / totPlays : 0 };
   });
-  const treemap = usedPlatforms.map((p) => ({
-    key: p.key, label: p.label,
-    children: vstats.filter((v) => v.platform === p.key && v.watchMs > 0).map((v) => ({ id: v.id, label: v.title, value: v.watchMs })).sort((a, b) => b.value - a.value),
+  const treemap = usedFields.map((f) => ({
+    key: f.key, label: f.label,
+    children: vstats.filter((v) => v.field === f.key && v.watchMs > 0).map((v) => ({ id: v.id, label: v.title, value: v.watchMs })).sort((a, b) => b.value - a.value),
   })).filter((g) => g.children.length);
 
   // flow: where from → first page → what they did
@@ -314,7 +315,7 @@ export async function dashboard(r: Range, bots: boolean) {
   return {
     kpi: k, prev, series, heat, calendar, browsers, browserVersions, oses, osVersions, devices, sources, referrers, langs,
     pages, videos: vstats, retention: retention(played), hist, funnel, radar, treemap, flow, recent, people,
-    scatter: vstats.filter((v) => v.plays > 0).map((v) => ({ id: v.id, label: v.title, platform: v.platformLabel, x: v.plays, y: Math.round(v.avgPct * 1000) / 10, size: v.watchMs })),
+    scatter: vstats.filter((v) => v.plays > 0).map((v) => ({ id: v.id, label: v.title, category: `${v.fieldLabel} › ${v.stackLabel}`, x: v.plays, y: Math.round(v.avgPct * 1000) / 10, size: v.watchMs })),
     live: await live(bots),
     totals: await totals(),
     now: Date.now(),
@@ -421,7 +422,8 @@ export async function visitorDetail(id: number) {
     const w = vs.filter((v) => v.kind === 'watch' && v.video_id === x.id);
     const d = es.filter((e) => e.name === 'detail' && e.target === x.id);
     if (!w.length && !d.length) return null;
-    return { id: x.id, title: x.title, platform: PLATFORMS.find((p) => p.key === platformOf(x.tool))?.label ?? '', duration: x.duration,
+    const s = stackOf(x.stack);
+    return { id: x.id, title: x.title, category: `${fieldOf(s.field).label} › ${s.label}`, duration: x.duration,
       views: w.length, plays: w.filter((v) => v.played).length, best: Math.max(0, ...w.map(pct)), watchMs: w.reduce((a, v) => a + v.watch_ms, 0),
       completed: w.some((v) => v.completed), details: d.length, last: Math.max(0, ...w.map((v) => v.ts), ...d.map((e) => e.ts)) };
   }).filter((x): x is NonNullable<typeof x> => !!x).sort((a, b) => b.last - a.last);

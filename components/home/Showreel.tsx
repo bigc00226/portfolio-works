@@ -2,7 +2,7 @@
 /*
  * Hero showreel: the thumbnails of every video cross-fade every 5.2 s (paused while the pointer is over it), inside a
  * window frame with a slowly turning light border. The frame tilts toward the pointer (3D); a row of thumbnails, the
- * counter and ← → pick another one. Floating chips show how many videos each platform has.
+ * counter and ← → pick another one. Floating chips show how many videos the largest fields have (lib/categories.ts).
  */
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';

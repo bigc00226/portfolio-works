@@ -1,0 +1,15 @@
+{{define "head"}}<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.}}</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>{{end}}
+
+{{define "top"}}<header class="top">
+  <a class="brand" href="/"><img src="/static/icon.svg" alt="">TICKET DEMO</a>
+  <nav><a href="/"{{if eq .Page "home"}} class="on"{{end}}>購入画面</a><a href="/admin"{{if eq .Page "admin"}} class="on"{{end}}>運営画面</a></nav>
+  <span class="dev">開発環境 · 買い手 {{.Buyer}}</span>
+</header>{{end}}

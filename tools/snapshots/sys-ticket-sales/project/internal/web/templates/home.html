@@ -1,0 +1,40 @@
+{{template "head" .Title}}
+<body data-now="{{.NowMs}}">
+{{template "top" .}}
+<main class="wrap">
+  <section class="event">
+    <p class="kicker">先着販売中</p>
+    <h1>{{.Event.Name}}</h1>
+    <p class="meta">{{.Event.Venue}} · {{.Event.Date}}</p>
+  </section>
+  <div class="cols">
+    <section class="card">
+      <h2>席種と残り</h2>
+      <table class="classes">
+        <thead><tr><th>席種</th><th class="num">価格（税込）</th><th class="num">残り</th></tr></thead>
+        <tbody>{{range .Classes}}
+          <tr data-class="{{.Code}}"><td><b>{{.Name}}</b><span class="kind">{{kind .Kind}}</span></td><td class="num">{{yen .Price}}</td><td class="num">{{if ge .Taken .Capacity}}<span class="soldout">売り切れ</span>{{else}}{{left .}} / {{.Capacity}}{{end}}</td></tr>{{end}}
+        </tbody>
+      </table>
+      <form id="buy" class="buy">
+        <label>席種 <select name="class" id="class">{{range .Classes}}<option value="{{.ID}}">{{.Name}}（{{yen .Price}}）</option>{{end}}</select></label>
+        <label>枚数 <select name="qty" id="qty"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <button type="submit" id="holdBtn" class="btn">仮押さえする（10 分）</button>
+      </form>
+      <p class="note">1 人 4 枚まで（いまの仮押さえ・購入 {{.Mine}} 枚）。指定席は前の列から自動で割り当てます。</p>
+      <div id="msg" class="msg" hidden></div>
+      <div id="hold" class="hold" hidden></div>
+    </section>
+    <section class="card">
+      <h2>座席表（指定席）</h2>
+      <div class="stage">ステージ</div>
+      <div class="map">{{range .Rows}}
+        <div class="row"><span class="rl">{{.Label}}</span>{{range .Seats}}<i class="seat {{.State}} c{{.Class}}" data-seat="{{.Row}}-{{.Num}}" title="{{.Row}}-{{.Num}}"></i>{{end}}<span class="rl">{{.Label}}</span></div>{{end}}
+      </div>
+      <p class="legend"><i class="seat free c1"></i>S席 <i class="seat free c2"></i>A席 <i class="seat taken"></i>売約・仮押さえ中 <i class="seat mine"></i>あなたの席</p>
+    </section>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

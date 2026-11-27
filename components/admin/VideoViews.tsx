@@ -7,8 +7,8 @@ import { ChartCard, LineChart, StackedBars, HBars, Donut, Scatter, Gauge, S, col
 export function VideoOverview({ rows, qs }: { rows: VideoStat[]; qs: string }) {
   const byPlat = new Map<string, { plays: number; details: number; watch: number }>();
   rows.forEach((v) => {
-    const x = byPlat.get(v.platformLabel) ?? { plays: 0, details: 0, watch: 0 };
-    x.plays += v.plays; x.details += v.details; x.watch += v.watchMs; byPlat.set(v.platformLabel, x);
+    const x = byPlat.get(v.fieldLabel) ?? { plays: 0, details: 0, watch: 0 };
+    x.plays += v.plays; x.details += v.details; x.watch += v.watchMs; byPlat.set(v.fieldLabel, x);
   });
   const plats = [...byPlat].map(([label, x]) => ({ label, ...x })).sort((a, b) => b.plays - a.plays);
   const sorted = [...rows].sort((a, b) => b.plays - a.plays || b.details - a.details || b.views - a.views);
@@ -16,7 +16,7 @@ export function VideoOverview({ rows, qs }: { rows: VideoStat[]; qs: string }) {
   return (
     <>
       <div className="tp-grid">
-        <ChartCard title="プラットフォーム別の再生" sub="再生の回数" table={{ cols: ['プラットフォーム', '再生', '詳細を開いた', '視聴時間'], rows: plats.map((p) => [p.label, p.plays, p.details, fmtDur(p.watch)]) }}>
+        <ChartCard title="分野別の再生" sub="再生の回数" table={{ cols: ['分野', '再生', '詳細を開いた', '視聴時間'], rows: plats.map((p) => [p.label, p.plays, p.details, fmtDur(p.watch)]) }}>
           <Donut rows={plats.map((p) => ({ label: p.label, n: p.plays }))} unit="回" label="再生" />
         </ChartCard>
         <ChartCard title="詳細を開いた回数" sub="一覧で動画の詳細を開いた回数（上位）" table={{ cols: ['動画', '詳細を開いた', '開いた人'], rows: [...rows].sort((a, b) => b.details - a.details).filter((v) => v.details).map((v) => [v.title, v.details, v.detailViewers]) }}>
@@ -27,7 +27,7 @@ export function VideoOverview({ rows, qs }: { rows: VideoStat[]; qs: string }) {
         </ChartCard>
         <ChartCard wide={3} title="詳細を開いた回数と再生の回数" sub="動画ごと。右上ほど、関心を持たれて再生されている"
           table={{ cols: ['動画', '詳細を開いた', '再生'], rows: sorted.map((v) => [v.title, v.details, v.plays]) }}>
-          <Scatter points={rows.filter((v) => v.details || v.plays).map((v) => ({ id: v.id, label: v.title, sub: v.platformLabel, x: v.details, y: v.details ? Math.min(100, Math.round((v.plays / v.details) * 1000) / 10) : 100, size: v.plays }))}
+          <Scatter points={rows.filter((v) => v.details || v.plays).map((v) => ({ id: v.id, label: v.title, sub: `${v.fieldLabel} › ${v.stackLabel}`, x: v.details, y: v.details ? Math.min(100, Math.round((v.plays / v.details) * 1000) / 10) : 100, size: v.plays }))}
             xLabel="詳細を開いた回数" yLabel="詳細から再生した割合" sizeLabel="再生の回数" />
         </ChartCard>
       </div>
@@ -35,12 +35,12 @@ export function VideoOverview({ rows, qs }: { rows: VideoStat[]; qs: string }) {
         <header className="tp-card-h"><div><h3>すべての動画</h3><p>再生の多い順。動画名を選ぶと、視聴の維持率とチャプターごとの離脱を表示</p></div></header>
         <div className="tp-table-wrap">
           <table className="tp-table">
-            <thead><tr><th>動画</th><th>プラットフォーム</th><th className="r">長さ</th><th className="r">詳細を開いた</th><th className="r">再生ページ</th><th className="r">視聴者</th><th className="r">再生</th><th>平均視聴率</th><th className="r">完了</th><th className="r">視聴時間</th><th>最後の閲覧</th></tr></thead>
+            <thead><tr><th>動画</th><th>分野・スタック</th><th className="r">長さ</th><th className="r">詳細を開いた</th><th className="r">再生ページ</th><th className="r">視聴者</th><th className="r">再生</th><th>平均視聴率</th><th className="r">完了</th><th className="r">視聴時間</th><th>最後の閲覧</th></tr></thead>
             <tbody>
               {sorted.map((v) => (
                 <tr key={v.id}>
                   <td className="wrap"><a className="row-link" href={`/admin/videos/${v.id}${qs}`}>{v.title}</a></td>
-                  <td className="nowrap"><span className="dot" style={{ background: colorOf(v.platformLabel) }} />{v.platformLabel}</td>
+                  <td className="nowrap"><span className="dot" style={{ background: colorOf(v.fieldLabel) }} />{v.fieldLabel} › {v.stackLabel}</td>
                   <td className="r num">{fmtClockLen(v.duration)}</td>
                   <td className="r num">{fmtN(v.details)}</td>
                   <td className="r num">{fmtN(v.views)}</td>

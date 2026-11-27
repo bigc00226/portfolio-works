@@ -1,0 +1,33 @@
+{
+  "name": "stamp-rally",
+  "version": "0.1.0",
+  "description": "みほん温泉 湯めぐりスタンプ（LINE ミニアプリ・LIFF）— 位置情報・QR のチェックインと景品の抽選",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db": "pglite-server --db=data/pgdata --port=4752 --max-connections=8",
+    "db:reset": "node scripts/db.ts reset",
+    "db:migrate": "node scripts/db.ts migrate",
+    "dev:api": "node --watch server/index.ts",
+    "dev:web": "vite",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "@line/liff": "^2.27.0",
+    "@line/liff-mock": "^1.0.3",
+    "hono": "^4.10.0",
+    "pg": "^8.23.1",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@electric-sql/pglite-socket": "^0.3.0",
+    "@types/node": "^22.18.0",
+    "@types/pg": "^8.15.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.2"
+  }
+}

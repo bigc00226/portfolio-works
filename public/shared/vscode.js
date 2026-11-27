@@ -13,10 +13,15 @@
   const C = { yellow: '#cbcb41', blue: '#519aba', green: '#8dc149', grey: '#6d8086', purple: '#a074c4', orange: '#e37933', pink: '#f55385', red: '#cc3e44', white: '#d4d7d6', ignore: '#41535b' };
   const SETI = {
     file: [0xe023, C.white],
-    name: { '.gitignore': [0xe034, C.ignore], '.shopifyignore': [0xe034, C.ignore], '.wp-env.json': [0xe055, C.yellow], 'tsconfig.json': [0xe097, C.blue] },
+    name: { 'Gemfile': [0xe081, C.red], 'Rakefile': [0xe081, C.red], '.gitignore': [0xe034, C.ignore], '.shopifyignore': [0xe034, C.ignore], '.wp-env.json': [0xe055, C.yellow], 'tsconfig.json': [0xe097, C.blue] },
     ext: {
       liquid: [0xe05b, C.green], csv: [0xe01e, C.green], tsv: [0xe01e, C.green], toml: [0xe019, C.grey], graphql: [0xe03e, C.pink], gql: [0xe03e, C.pink],
       svg: [0xe091, C.purple], png: [0xe04c, C.purple], webp: [0xe04c, C.purple], jpg: [0xe04c, C.purple], avif: [0xe04c, C.purple], pdf: [0xe06d, C.red], ico: [0xe02f, C.yellow],
+      svelte: [0xe090, C.red], webmanifest: [0xe055, C.yellow], mp3: [0xe005, C.purple],
+      dart: [0xe021, C.blue],   // app-farm-diary (Flutter)
+      go: [0xe03a, C.blue],     // sys-ticket-sales (Seti "_go2", the icon of VS Code's language "go")
+      py: [0xe07b, C.blue],   // sys-library-reserve (Django): Seti's "_python" (language python)
+      rb: [0xe081, C.red], rake: [0xe081, C.red], erb: [0xe048, C.red], lock: [0xe05d, C.green], ttf: [0xe033, C.red],   // sys-facility-maintenance (Rails)
     },
     // by language (VS Code's language of the file)
     lang: {

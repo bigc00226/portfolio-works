@@ -87,12 +87,12 @@ export default async function VisitorPage({ params, searchParams }: { params: Pr
         <ChartCard wide={3} title="見た動画" sub="再生ページを開いた動画と、一覧で詳細を開いた動画">
           <div className="tp-table-wrap">
             <table className="tp-table">
-              <thead><tr><th>動画</th><th>プラットフォーム</th><th className="r">詳細を開いた</th><th className="r">再生ページ</th><th className="r">再生</th><th>最大到達位置</th><th className="r">視聴時間</th><th>最後に見た日時</th></tr></thead>
+              <thead><tr><th>動画</th><th>分野・スタック</th><th className="r">詳細を開いた</th><th className="r">再生ページ</th><th className="r">再生</th><th>最大到達位置</th><th className="r">視聴時間</th><th>最後に見た日時</th></tr></thead>
               <tbody>
                 {d.watched.length ? d.watched.map((w) => (
                   <tr key={w.id}>
                     <td className="wrap"><a className="row-link" href={`/admin/videos/${w.id}${qs}`}>{w.title}</a></td>
-                    <td className="nowrap">{w.platform}</td>
+                    <td className="nowrap">{w.category}</td>
                     <td className="r num">{fmtN(w.details)}</td>
                     <td className="r num">{fmtN(w.views)}</td>
                     <td className="r num">{fmtN(w.plays)}</td>

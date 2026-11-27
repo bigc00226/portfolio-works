@@ -1,0 +1,23 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | みほん市立図書館</title>
+<link rel="stylesheet" href="{% static 'library/style.css' %}">
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <a class="logo" href="{% url 'mypage' %}"><span class="mark">み</span>みほん市立図書館</a>
+    {% if user.is_authenticated %}
+    <form class="out" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">ログアウト</button></form>
+    {% endif %}
+  </div>
+</header>
+<main class="inner">
+{% block content %}{% endblock %}
+</main>
+<footer class="site"><div class="inner">みほん市立図書館（架空の図書館）— 中央館・北分館・駅前分館</div></footer>
+</body>
+</html>

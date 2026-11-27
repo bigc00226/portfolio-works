@@ -1,0 +1,37 @@
+/* sys-rent-settlement: the app's screens in a frame of their own, VS Code's terminal list, Chrome's PDF viewer */
+
+/* terminal: ANSI colours the kit does not have (blue, black) and backgrounds (Laravel's INFO / Pest's PASS · FAIL badges) */
+.vs-term .tblu { color: #3b8eea; }
+.vs-term .tblk { color: #000000; }
+.vs-term .bgr { background: #cd3131; color: #ffffff; }
+.vs-term .bgg { background: #0dbc79; color: #000000; }
+.vs-term .bgy { background: #e5e510; color: #000000; }
+.vs-term .bgb { background: #2472c8; color: #ffffff; }
+.vs-term .bgm { background: #bc3fbc; color: #ffffff; }
+.vs-term .bgc { background: #11a8cd; color: #000000; }
+.vs-term .bgw { background: #e5e5e5; color: #000000; }
+.vs-term .bgk { background: #666666; color: #ffffff; }
+.vs-term .bgr.tblk, .vs-term .bgg.tblk, .vs-term .bgy.tblk { color: #000000; }
+/* a full-width character takes two cells, as in a real terminal (Pest's right-aligned times line up) */
+.vs-term .w2 { display: inline-block; width: 2ch; }
+
+/* the app (127.0.0.1:4700) — the page at 1920 px wide, scaled to the browser (like the kit's store frame) */
+.rs-box { background: #f3f5f8; }
+
+/* Chrome's PDF viewer: a capture of the real viewer showing the app's PDF (assets/pdf), with the spots the pointer and the frames use */
+.br-page[data-page="pdf"] { background: #282828; }
+.pv { position: absolute; inset: 0; background: #282828; overflow: hidden; }
+#pvImg { position: absolute; left: 0; top: 0; width: 1920px; height: 947px; display: block; }
+.pv-spot { position: absolute; pointer-events: none; }
+/* the addressee's name on the PDF (fictional, blurred like the names on the staff screens) */
+.pv-spot.pv-pii { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+/* VS Code: the list of terminals at the right of the panel (shown with two or more terminals) */
+#vsPanel { position: relative; }
+.tt-list { position: absolute; right: 0; top: 35px; bottom: 0; width: 168px; border-left: 1px solid #2b2b2b; padding-top: 2px; display: none; font: 13px "Segoe UI", "Yu Gothic UI", sans-serif; color: #cccccc; }
+#vsPanel.tt-multi .tt-list { display: block; }
+#vsPanel.tt-multi .vs-term { margin-right: 168px; }
+.tt-i { height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
+.tt-i .ci { font-size: 14px; color: #cccccc; }
+.tt-i.on { background: #37373d; color: #ffffff; }
+.tt-i.is-hover:not(.on) { background: #2a2d2e; }

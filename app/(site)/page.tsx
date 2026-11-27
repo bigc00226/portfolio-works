@@ -6,11 +6,11 @@ import { Hero } from '@/components/home/Hero';
 import { ToolsStrip } from '@/components/home/ToolsStrip';
 import { Why } from '@/components/home/Why';
 import { Flow } from '@/components/home/Flow';
-import { Library, type SiteCard, type VideoCat } from '@/components/home/Library';
+import { Library, type SiteCard } from '@/components/home/Library';
 import { Closing } from '@/components/home/Closing';
 import { Footer } from '@/components/home/Footer';
 import { Motion } from '@/components/home/Motion';
-import { PLATFORMS, platformOf } from '@/lib/platforms';
+import { groupByField } from '@/lib/categories';
 
 /** every tool name once, in the order the videos were made, then the sites' stacks */
 function toolNames() {
@@ -23,8 +23,6 @@ function toolNames() {
   Object.values(sites).flat().forEach((s) => s.stack.forEach(add));
   return out;
 }
-
-// the platform of a video (the filter of the 特別 tab): lib/platforms.ts; platforms without videos are not shown
 
 /** a site card with the size of its whole-page preview (the hover scroll runs longer on longer pages) */
 const card = (s: (typeof sites)['general'][number]): SiteCard => {
@@ -39,15 +37,15 @@ export default function Home() {
   const totalMin = Math.round(videos.reduce((s, v) => s + v.duration, 0) / 60000);
   const range = captureRange();
   const from = range && jdate(range[0]), to = range && jdate(range[1]);
-  const catOf = Object.fromEntries(videos.map((v) => [v.id, platformOf(v.tool)]));
-  const cats: VideoCat[] = PLATFORMS.map(({ key, label, color }) => ({ key, label, color, n: videos.filter((v) => catOf[v.id] === key).length })).filter((c) => c.n > 0);
+  // the filter of the 特別 tab: fields → stacks (lib/categories.ts); categories without videos are not shown
+  const groups = groupByField(videos);
   return (
     <>
       <Header />
       <main>
         <Hero
           videos={shown}
-          cats={[...cats].filter((c) => c.key !== 'other').sort((a, b) => b.n - a.n)}
+          cats={[...groups].sort((a, b) => b.n - a.n).map(({ label, color, n }) => ({ label, color, n }))}
           stats={[
             ['制作動画', videos.length, '本'],
             ['総収録時間', totalMin, '分'],
@@ -61,8 +59,7 @@ export default function Home() {
         <Library
           tabs={tabs}
           videos={shown}
-          cats={cats}
-          catOf={catOf}
+          groups={groups}
           sites={{ general: sites.general.map(card), demo: sites.demo.map(card), game: sites.game.map(card) }}
         />
         <Closing latest={videos[0] ? { id: videos[0].id, title: videos[0].title } : null} />

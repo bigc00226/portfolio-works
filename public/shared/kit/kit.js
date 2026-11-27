@@ -66,6 +66,12 @@
   const LANG = { liquid: 'liquid', twig: 'twig', html: 'html', php: 'php', css: 'css', scss: 'css', js: 'js', mjs: 'js', cjs: 'js', ts: 'ts', mts: 'ts', cts: 'ts', jsx: 'js', tsx: 'ts', json: 'json', csv: 'csv', tsv: 'csv', yml: 'yaml', yaml: 'yaml', toml: 'toml', md: 'md', env: 'env', graphql: 'gql', gql: 'gql', sh: 'sh', sql: 'sql', txt: 'txt' };
   const langOf = (p) => { const n = p.split('/').pop(); if (n.startsWith('.env')) return 'env'; return LANG[n.split('.').pop()] || 'txt'; };
   const LANG_NAME = { liquid: 'Liquid', twig: 'Twig', html: 'HTML', php: 'PHP', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', json: 'JSON', csv: 'CSV', yaml: 'YAML', toml: 'TOML', md: 'Markdown', env: 'Properties', gql: 'GraphQL', sh: 'Shell Script', sql: 'SQL', txt: 'Plain Text' };
+  Object.assign(LANG, { svelte: 'svelte', webmanifest: 'json' }); LANG_NAME.svelte = 'Svelte';   // app-museum-guide (Svelte, PWA manifest)
+  LANG.dart = 'dart'; LANG_NAME.dart = 'Dart';   // app-farm-diary (Flutter)
+  LANG.vue = 'vue'; LANG_NAME.vue = 'Vue';   // sys-nursery-allocation (Nuxt): single-file components, coloured like .svelte ({{ }} as expressions)
+  LANG.py = 'py'; LANG_NAME.py = 'Python';   // sys-library-reserve (Django)
+  Object.assign(LANG, { rb: 'ruby', rake: 'ruby', ru: 'ruby', Gemfile: 'ruby', Rakefile: 'ruby', erb: 'erb' }); Object.assign(LANG_NAME, { ruby: 'Ruby', erb: 'ERB' });   // sys-facility-maintenance (Rails)
+  Object.assign(LANG, { go: 'go', mod: 'gomod', sum: 'gosum' }); Object.assign(LANG_NAME, { go: 'Go', gomod: 'Go Module File', gosum: 'Go Checksum File' });   // sys-ticket-sales (Go; go.mod, go.sum)
   const JS_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|(`(?:[^`\\]|\\.)*`?|'(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?)|\b(import|from|export|default|return|if|else|for|of|in|while|await|try|catch|finally|throw|new|switch|case|break|continue)\b|\b(const|let|var|function|async|class|extends|this|typeof|instanceof)\b|\b(true|false|null|undefined|NaN)\b|\b(\d[\d_]*(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\s*\()|\b([A-Z][A-Za-z0-9_]*)\b|([A-Za-z_$][\w$]*)|(=>|[{}()[\];,.:?=<>!&|+*/%-])/g;
   // TypeScript (.ts / .tsx): the same tokens, plus its own words — `type` before a name, `as` / `satisfies`, the primitive types
   const TS_KW = /^(interface|enum|declare|namespace|readonly|keyof|abstract|implements|private|protected|public|infer|asserts)$/;
@@ -324,6 +330,201 @@
     }
     if (last < s.length) out.push([s.slice(last), '']);
   }
+  /*
+   * Svelte (.svelte, added for app-museum-guide): <script> blocks as TypeScript, <style> blocks as CSS (one-line rules
+   * split into selector / property / value), markup as HTML with {expressions} as TypeScript and the block tags
+   * ({#if} {:else} {/each} {@render}) as control words; component tags (<Player>) as types.
+   */
+  function svelteCss(s, out) {
+    const m = s.match(/^(\s*)([^{]+?)(\s*\{\s*)(.*?)(\s*\}\s*)$/);
+    if (!m || /^\s*@/.test(s)) { cssTokens(s, out); return; }
+    out.push([m[1], ''], [m[2], 't-sel'], [m[3], '']);
+    m[4].split(/(;\s*)/).forEach((d) => {
+      const p = d.match(/^([\w-]+)(\s*:\s*)(.*)$/);
+      if (p) out.push([p[1], 't-prop'], [p[2], ''], [p[3], 't-str']); else if (d) out.push([d, '']);
+    });
+    out.push([m[5], '']);
+  }
+  function svelteTokens(s, st, out) {
+    if (st.sv && new RegExp('^\\s*</' + st.sv + '>').test(s)) { st.sv = null; htmlTokens(s, st, out, false); return; }
+    if (st.sv === 'script') { jsTokens(s, out, true); return; }
+    if (st.sv === 'style') { svelteCss(s, out); return; }
+    const open = !st.tag && s.match(/^\s*<(script|style)\b[^>]*>\s*$/);
+    let i = 0;
+    while (i < s.length) {
+      const k = s.indexOf('{', i);
+      const seg = k < 0 ? s.slice(i) : s.slice(i, k);
+      if (seg) { const n = out.length; htmlTokens(seg, st, out, false); for (let j = n; j < out.length; j++) if (out[j][1] === 't-tag' && /^[A-Z]/.test(out[j][0])) out[j][1] = 't-type'; }
+      if (k < 0) break;
+      let depth = 0, e = k;
+      for (; e < s.length; e++) { if (s[e] === '{') depth++; else if (s[e] === '}' && --depth === 0) break; }
+      const inner = s.slice(k + 1, Math.min(e, s.length));
+      const b = inner.match(/^([#:/@][a-z]+)(.*)$/s);
+      out.push(['{', 't-pun']);
+      if (b) { out.push([b[1], 't-ctl']); if (b[2]) jsTokens(b[2], out, true); } else jsTokens(inner, out, true);
+      if (e < s.length) out.push(['}', 't-pun']);
+      i = e + 1;
+    }
+    if (open) st.sv = open[1];
+  }
+  /*
+   * Dart (.dart, added for app-farm-diary): as VS Code's Dark Modern with the Dart extension colours it — declaration
+   * words (final const class void get …) and annotations blue, control words purple, types / Capitalized names teal,
+   * calls yellow, strings (also r'…'; ${…} stays string-coloured), // and /// comments, numbers (also 0xFF…).
+   */
+  const DART_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|(r?'(?:[^'\\]|\\.)*'?|r?"(?:[^"\\]|\\.)*"?)|(@[A-Za-z_]\w*)|\b(if|else|for|while|do|switch|case|default|break|continue|return|throw|rethrow|try|catch|finally|await|yield|assert|in|is|as|new)\b|\b(import|export|library|part|show|hide|class|enum|extends|implements|with|mixin|typedef|abstract|static|final|const|var|late|required|void|dynamic|factory|get|set|operator|async|sync|external|covariant|this|super|extension)\b|\b(true|false|null)\b|\b(0x[0-9A-Fa-f]+|\d[\d_]*(?:\.\d+)?)\b|\b(int|double|num|bool)\b|([A-Za-z_$][\w$]*)(?=\s*(?:<[^()]*>)?\()|\b([A-Z][A-Za-z0-9_]*)\b|([A-Za-z_$][\w$]*)|(=>|[{}()[\];,.:?=<>!&|+*/%~-])/g;
+  function dartTokens(s, out) {
+    let last = 0, m;
+    DART_RE.lastIndex = 0;
+    while ((m = DART_RE.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      out.push([m[0], m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-kw' : m[4] ? 't-ctl' : m[5] || m[6] ? 't-kw' : m[7] ? 't-num' : m[8] ? 't-type' : m[9] ? 't-fn' : m[10] ? 't-type' : m[11] ? 't-var' : '']);
+      last = DART_RE.lastIndex;
+      if (m[0] === '') DART_RE.lastIndex++;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+  }
+  /*
+   * Python (.py, added for sys-library-reserve): as VS Code's Dark Modern with the Python extension colours it —
+   * import / from / return / if / for / with / try / raise … purple; def / class / lambda, and / or / not / in / is,
+   * None / True / False / self blue; decorators and calls yellow; Capitalized names and builtin types teal; strings
+   * (r b f prefixes; """docstrings""" across lines, state in st.pyq), # comments, numbers.
+   */
+  const PY_RE = /(#.*$)|([rRbBuUfF]{0,2}(?:"""|'''))|([rRbBuUfF]{0,2}(?:'(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?))|(@[A-Za-z_][\w.]*)|\b(import|from|as|return|if|elif|else|for|while|with|try|except|finally|raise|yield|await|async|pass|break|continue|del|global|nonlocal|assert)\b|\b(def|class|lambda|and|or|not|in|is|None|True|False|self|cls)\b|\b(\d[\d_]*(?:\.\d+)?)\b|\b(int|str|float|bool|list|dict|set|tuple|bytes|object|type)\b(?!\s*\()|([A-Za-z_]\w*)(?=\s*\()|\b([A-Z][A-Za-z0-9_]*)\b|([A-Za-z_]\w*)|(->|[{}()[\];,.:=<>!&|+*/%~^-])/g;
+  function pyTokens(s, st, out) {
+    let last = 0, m;
+    if (st.pyq) {
+      const e = s.indexOf(st.pyq);
+      if (e < 0) { out.push([s, 't-str']); return; }
+      out.push([s.slice(0, e + 3), 't-str']); last = e + 3; st.pyq = null;
+    }
+    PY_RE.lastIndex = last;
+    while ((m = PY_RE.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      if (m[2]) {
+        const q = m[2].slice(-3), e = s.indexOf(q, PY_RE.lastIndex);
+        if (e < 0) { out.push([s.slice(m.index), 't-str']); st.pyq = q; return; }
+        out.push([s.slice(m.index, e + 3), 't-str']); PY_RE.lastIndex = last = e + 3; continue;
+      }
+      out.push([m[0], m[1] ? 't-com' : m[3] ? 't-str' : m[4] ? 't-fn' : m[5] ? 't-ctl' : m[6] ? 't-kw' : m[7] ? 't-num' : m[8] ? 't-type' : m[9] ? 't-fn' : m[10] ? 't-type' : m[11] ? 't-var' : '']);
+      last = PY_RE.lastIndex;
+      if (m[0] === '') PY_RE.lastIndex++;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+  }
+  /*
+   * Ruby (.rb, Gemfile, .rake — added for sys-facility-maintenance) and ERB (.erb: HTML with <% %> blocks as Ruby).
+   * def / class / module / end … as storage words, if / unless / do / return … as control words, Constants as types,
+   * :symbols and key: as variables, @ivars as variables, method names before "(" and after "def" as functions.
+   */
+  const RB_KW = /^(def|class|module|self|nil|true|false|super|attr_accessor|attr_reader|attr_writer|private|protected|public|require|require_relative|include|extend|alias|lambda|proc|it|new)$/;
+  const RB_CTL = /^(if|elsif|else|unless|while|until|case|when|then|do|end|yield|return|begin|rescue|ensure|raise|and|or|not|in|next|break|redo|retry)$/;
+  const RB_RE = /(#.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?|%w\[[^\]]*\]?)|(:[A-Za-z_]\w*[?!]?)|\b([A-Za-z_]\w*:)(?!:)|(@{1,2}[A-Za-z_]\w*|\$[A-Za-z_]\w*)|\b(\d[\d_]*(?:\.\d+)?)\b|\b([A-Z]\w*)\b|([a-z_]\w*[?!]?)(?=\()|([a-z_]\w*[?!]?)|(=>|->|&\.|[{}()[\];,.:?=<>!&|+*/%-])/g;
+  function rubyTokens(s, out) {
+    let last = 0, m, prev = '';
+    RB_RE.lastIndex = 0;
+    while ((m = RB_RE.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      let cls = m[1] ? 't-com' : m[2] ? 't-str' : m[3] || m[4] || m[5] ? 't-var' : m[6] ? 't-num' : m[7] ? 't-type' : m[8] ? 't-fn' : m[10] ? 't-pun' : '';
+      if (m[9]) cls = prev === 'def' ? 't-fn' : RB_CTL.test(m[9]) ? 't-ctl' : RB_KW.test(m[9]) ? 't-kw' : 't-var';
+      out.push([m[0], cls]);
+      if (m[0].trim()) prev = m[0];
+      last = RB_RE.lastIndex;
+      if (m[0] === '') RB_RE.lastIndex++;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+  }
+  function erbTokens(s, st, out) {
+    let i = 0;
+    while (i < s.length) {
+      if (st.erb) {
+        const e = s.indexOf('%>', i);
+        const body = e < 0 ? s.slice(i) : s.slice(i, e);
+        if (/^\s*#/.test(body)) out.push([body, 't-com']); else rubyTokens(body, out);
+        if (e < 0) return;
+        out.push(['%>', 't-ctl']);
+        st.erb = false;
+        i = e + 2;
+        continue;
+      }
+      const k = s.indexOf('<%', i);
+      if (k < 0) { htmlTokens(s.slice(i), st, out, false); return; }
+      if (k > i) htmlTokens(s.slice(i, k), st, out, false);
+      const open = s.slice(k).match(/^<%[=#-]?/)[0];
+      out.push([open, 't-ctl']);
+      st.erb = true;
+      i = k + open.length;
+      if (open === '<%#') { const e = s.indexOf('%>', i); out.push([e < 0 ? s.slice(i) : s.slice(i, e), 't-com']); if (e < 0) return; out.push(['%>', 't-ctl']); st.erb = false; i = e + 2; }
+    }
+  }
+  /*
+   * Go (.go, added for sys-ticket-sales) as VS Code's Dark Modern with the Go extension colours it: package / import /
+   * func / type / struct / interface / map / chan / var / const blue, if / for / range / return / go / defer … purple,
+   * built-in types, Capitalized names and the file's imported package names teal, calls yellow, other names light blue
+   * (struct fields, var / const blocks), "strings", 'runes' and `raw strings` (also across lines, state st.goRaw)
+   * orange, // and /* */ comments, numbers. go.mod: its directives blue, versions as numbers, // comments.
+   */
+  const GO_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|(`[^`]*`?|"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|\b(if|else|for|range|return|switch|case|default|break|continue|go|defer|select|goto|fallthrough)\b|\b(package|import|func|type|struct|interface|map|chan|var|const)\b|\b(true|false|nil|iota)\b|\b(0x[0-9A-Fa-f_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?)\b|\b(bool|byte|rune|string|error|any|comparable|int|int8|int16|int32|int64|uint|uint8|uint16|uint32|uint64|uintptr|float32|float64)\b|([A-Za-z_]\w*)(?=\s*(?:\[[\w\s,.*]*\])?\()|([A-Za-z_]\w*)|(:=|<-|[{}()[\];,.:=<>!&|+*/%^~-])/g;
+  /** the package names a Go file imports (the last path element; v2… → the one before; or the alias) */
+  function goPkgs(lines) {
+    const pkgs = new Set();
+    let inImp = false;
+    for (const l of lines) {
+      const t = l.trim();
+      if (/^import\s*\($/.test(t)) { inImp = true; continue; }
+      if (inImp && t === ')') { inImp = false; continue; }
+      const m = (inImp ? t : (t.match(/^import\s+(.*)$/) || [])[1] || '').match(/^(?:([A-Za-z_]\w*)\s+)?"([^"]+)"/);
+      if (!m) continue;
+      const seg = m[2].split('/');
+      pkgs.add(m[1] || (/^v\d+$/.test(seg[seg.length - 1]) && seg.length > 1 ? seg[seg.length - 2] : seg[seg.length - 1]));
+    }
+    return pkgs;
+  }
+  function goTokens(s, st, out) {
+    let last = 0, m, first = true;
+    if (st.goRaw || st.goCom) {
+      const close = st.goRaw ? '`' : '*/', cls = st.goRaw ? 't-str' : 't-com';
+      const e = s.indexOf(close);
+      if (e < 0) { out.push([s, cls]); return; }
+      out.push([s.slice(0, e + close.length), cls]);
+      last = e + close.length;
+      st.goRaw = st.goCom = false;
+    }
+    if (st.goStruct && /^\s*\}/.test(s.slice(last))) st.goStruct--;
+    if (st.goDecl && /^\s*\)/.test(s)) st.goDecl = null;
+    GO_RE.lastIndex = last;
+    while ((m = GO_RE.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      let cls = m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-ctl' : m[4] || m[5] ? 't-kw' : m[6] ? 't-num' : m[7] ? 't-type' : m[8] ? 't-fn' : '';
+      if (m[1] && m[1].startsWith('/*') && !/\*\/$/.test(m[1])) st.goCom = true;
+      if (m[2] && m[2][0] === '`' && (m[2].length === 1 || m[2][m[2].length - 1] !== '`')) st.goRaw = true;
+      if (m[9]) {
+        const w = m[9], dot = s[m.index - 1] === '.';
+        const recv = dot ? (s.slice(0, m.index - 1).match(/([A-Za-z_]\w*)$/) || [])[1] : null;
+        if (first && (st.goStruct || st.goDecl)) cls = st.goDecl === 'const' ? 't-const' : 't-var';
+        else if (dot) cls = recv && st.pkgs && st.pkgs.has(recv) && /^[A-Z]/.test(w) ? 't-type' : 't-var';
+        else if (st.pkgs && st.pkgs.has(w) && s[GO_RE.lastIndex] === '.') cls = 't-type';
+        else cls = /^[A-Z]/.test(w) ? 't-type' : 't-var';
+      }
+      if (m[8] || m[9]) first = false;
+      out.push([m[0], cls]);
+      last = GO_RE.lastIndex;
+      if (m[0] === '') GO_RE.lastIndex++;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+    const t = s.trim();
+    if (/\bstruct\s*\{\s*(\/\/.*)?$/.test(t)) st.goStruct = (st.goStruct || 0) + 1;
+    const d = t.match(/^(const|var)\s*\($/);
+    if (d) st.goDecl = d[1];
+  }
+  function gomodTokens(s, out) {
+    const m = s.match(/^(\s*)(module|go|toolchain|require|replace|exclude|retract|godebug|tool)\b(.*)$/);
+    let rest = s;
+    if (m) { out.push([m[1], ''], [m[2], 't-kw']); rest = m[3]; }
+    const c = rest.indexOf('//');
+    (c < 0 ? rest : rest.slice(0, c)).split(/(\s+)/).forEach((w) => { if (w) out.push([w, /^v\d|^\d+\.\d+/.test(w) ? 't-num' : '']); });
+    if (c >= 0) out.push([rest.slice(c), 't-com']);
+  }
   /** tokens for every line: [[text, cls], …][] */
   function highlight(lang, lines) {
     const res = [];
@@ -352,6 +553,13 @@
       else if (lang === 'env') envTokens(s, out);
       else if (lang === 'md') mdTokens(s, out);
       else if (lang === 'gql') gqlTokens(s, out);
+      else if (lang === 'svelte' || lang === 'vue') svelteTokens(s, st, out);
+      else if (lang === 'dart') dartTokens(s, out);
+      else if (lang === 'py') pyTokens(s, st, out);
+      else if (lang === 'ruby') rubyTokens(s, out);
+      else if (lang === 'erb') erbTokens(s, st, out);
+      else if (lang === 'go') goTokens(s, Object.assign(st, st.pkgs ? {} : { pkgs: goPkgs(lines) }), out);
+      else if (lang === 'gomod') gomodTokens(s, out);
       else out.push([s, '']);
       res.push(out);
     }
@@ -490,7 +698,7 @@
       this.lockLeft = false;
       this.ins = null; this.sel = null; this.sq = []; this.lineCls = {}; this.clearSelectAll();
       $('#vsLang').textContent = LANG_NAME[f.lang] || 'Plain Text';
-      $('#vsIndent').textContent = f.indent === '\t' ? 'タブのサイズ: 4' : 'スペース: 2';
+      $('#vsIndent').textContent = f.indent === '\t' ? 'タブのサイズ: 4' : `スペース: ${f.indent.length}`;
       $('#vsEol').textContent = f.crlf ? 'CRLF' : 'LF';
       $('#vsEnc').textContent = f.enc || 'UTF-8';
       $('#vsPos').textContent = '行 1、列 1';

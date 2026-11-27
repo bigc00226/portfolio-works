@@ -401,13 +401,52 @@ h1 em { font-style: normal; background: var(--grad); background-size: 200% 100%;
 .panel.anim .panel-head, .panel.anim .vfilter { animation: cardIn .6s var(--ease-out) backwards; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(26px) scale(.985); } to { opacity: 1; transform: none; } }
 
-/* category filter of the videos */
-.vfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 30px; }
-.vfilter button { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--soft); color: var(--muted); font: 600 13.5px/1 var(--sans); cursor: pointer; transition: color .2s, background .25s, border-color .25s, transform .2s var(--ease); }
-.vfilter button:hover { color: var(--strong); border-color: color-mix(in srgb, var(--blue) 55%, transparent); transform: translateY(-1px); }
-.vfilter button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
-.vfilter button span { padding: 3px 7px; border-radius: 999px; background: var(--soft-2); font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.vfilter button[aria-pressed="true"] { color: var(--strong); background: color-mix(in srgb, var(--blue) 15%, transparent); border-color: color-mix(in srgb, var(--blue) 70%, transparent); box-shadow: 0 8px 22px -12px rgba(61, 108, 240, .8); }
+/* the filter of the videos (VideoFilter.tsx): 分野 (a row of five), then スタック (chips). On wide screens the stacks show
+   at most two lines and fold the rest into 「すべて表示 +N」 (measured in JS: [data-off] chips, [data-show] button);
+   on narrow screens each level is one sideways-scrolling line with faded edges ([data-l] / [data-r] while there is more) */
+.vfilter { margin: -6px 0 30px; padding: 14px 14px 12px; border-radius: 24px; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 55%, transparent); }
+.vf-fields { display: grid; grid-template-columns: repeat(var(--nf, 5), minmax(0, 1fr)); gap: 8px; }
+.vf-field { position: relative; display: flex; align-items: center; gap: 11px; min-width: 0; padding: 11px 12px; border-radius: 16px; border: 1px solid transparent; background: none; color: var(--muted); font: inherit; text-align: left; cursor: pointer;
+  transition: color .2s, background .25s, border-color .25s, box-shadow .3s; }
+.vf-field:hover { color: var(--strong); background: var(--soft); }
+.vf-field[aria-checked="true"] { color: var(--strong); background: color-mix(in srgb, var(--c) 12%, transparent); border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 12px 28px -18px var(--c); }
+.vf-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c) 26%, transparent); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); transition: transform .3s var(--ease); }
+.vf-field:hover .vf-ic, .vf-field[aria-checked="true"] .vf-ic { transform: scale(1.06); }
+.vf-ic .i { width: 19px; height: 19px; }
+.vf-tx { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vf-name { display: flex; align-items: center; gap: 8px; font: 700 14px/1.2 var(--sans); letter-spacing: .02em; white-space: nowrap; }
+.vf-peek { overflow: hidden; font-size: 11px; line-height: 1.3; color: var(--dim); white-space: nowrap; text-overflow: ellipsis; }
+.vf-n { display: inline-block; min-width: 22px; padding: 3px 6px; border-radius: 999px; background: var(--soft-2); color: var(--muted); font: 700 10.5px/1 var(--sans); text-align: center; font-variant-numeric: tabular-nums; transition: background .25s, color .25s; }
+[aria-checked="true"] > .vf-n, [aria-checked="true"] .vf-name .vf-n { background: color-mix(in srgb, var(--c) 28%, transparent); color: var(--strong); }
+.vf-stacks { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+/* a field's heading and its first chip, kept together (VideoFilter.tsx Unit) */
+.vf-unit { display: inline-flex; align-items: center; gap: 8px; }
+.vf-unit:not(:first-child) { margin-left: 10px; }
+.vf-group { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 2px; color: var(--c); font: 800 10.5px/1 var(--sans); letter-spacing: .12em; white-space: nowrap; }
+.vf-group::before { content: ""; width: 3px; height: 14px; border-radius: 2px; background: var(--c); }
+.vf-chip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 9px 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--soft); color: var(--text-2); font: 600 12.5px/1 var(--sans); white-space: nowrap; cursor: pointer;
+  transition: color .2s, background .25s, border-color .25s, transform .2s var(--ease); }
+.vf-chip:hover { color: var(--strong); border-color: color-mix(in srgb, var(--c) 60%, transparent); transform: translateY(-1px); }
+.vf-chip i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 7px color-mix(in srgb, var(--c) 80%, transparent); }
+.vf-chip small { margin-left: -1px; color: var(--dim); font: 600 10.5px/1 var(--sans); }
+.vf-chip.all { font-weight: 700; }
+.vf-chip[aria-checked="true"] { color: var(--strong); background: color-mix(in srgb, var(--c) 16%, transparent); border-color: color-mix(in srgb, var(--c) 72%, transparent); box-shadow: 0 8px 20px -14px var(--c); }
+.vf-chip[aria-checked="true"] small { color: var(--muted); }
+.vf-more { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 13px; border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--accent-text) 45%, transparent); background: none; color: var(--accent-text); font: 700 12px/1 var(--sans); white-space: nowrap; cursor: pointer; transition: background .25s, border-color .25s; }
+.vf-more:hover { border-style: solid; background: color-mix(in srgb, var(--accent-text) 10%, transparent); }
+.vf-more .vf-n { color: var(--accent-text); }
+.vf-more:not([data-show]), .vfilter [data-off] { display: none; }
+html.motion .vf-chip, html.motion .vf-group { animation: chipIn .42s var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 20) * 16ms); }
+@keyframes chipIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.vf-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; margin-top: 12px; padding: 0 4px; }
+.vf-status p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 13px; }
+.vf-status p b { color: var(--strong); font-weight: 700; }
+.vf-sep { color: var(--dim); }
+.vf-count { margin-left: 4px; padding-left: 12px; border-left: 1px solid var(--line-2); }
+.vf-count b { margin-right: 2px; font: 800 15px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.vf-reset { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--muted); font: 600 12px/1 var(--sans); cursor: pointer; transition: color .2s, background .25s; }
+.vf-reset .i { width: 13px; height: 13px; }
+.vf-reset:hover { color: var(--strong); background: var(--soft); }
 
 /* the videos (VideoStage.tsx): a grid of cards. Resting the pointer on one pushes the grid to the left and opens
    everything about it on the right (.peek). The grid narrows in one step and the cards glide there (FLIP in JS). */
@@ -434,6 +473,8 @@ h1 em { font-style: normal; background: var(--grad); background-size: 200% 100%;
 .vthumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(5, 9, 20, .7)); }
 .vcat { position: absolute; z-index: 1; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 9px; border-radius: 7px; background: rgba(5, 9, 20, .72); backdrop-filter: blur(8px); font: 700 10.5px/1 var(--sans); letter-spacing: .06em; color: #fff; white-space: nowrap; }
 .vcat i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.vcat em { font-style: normal; opacity: .7; }
+.vcat em::after { content: "›"; margin: 0 0 0 7px; opacity: .8; }
 .vthumb .dur { position: absolute; z-index: 1; right: 10px; bottom: 10px; }
 .vplay { position: absolute; z-index: 1; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(61, 108, 240, .92); box-shadow: 0 12px 30px -8px rgba(61, 108, 240, .9); opacity: 0; transform: scale(.7); transition: opacity .3s, transform .4s var(--ease); }
 .vplay svg { width: 20px; height: 20px; margin-left: 3px; }
@@ -631,6 +672,16 @@ html.lock { overflow: hidden; }
   .sgrid { grid-template-columns: minmax(0, 1fr); }
   .ggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-in { grid-template-columns: minmax(0, 1fr); }
+  /* the field buttons narrow: the count goes under the name instead of the stacks' preview */
+  .vf-peek { display: none; }
+  .vf-field { gap: 9px; padding: 9px 10px; }
+  .vf-name { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .vf-ic { width: 32px; height: 32px; border-radius: 10px; }
+  .vf-ic .i { width: 17px; height: 17px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .vf-ic { display: none; }
+  .vf-field { padding: 9px 12px; }
 }
 /* narrow screens and touch: no side column — a tap opens the details as a sheet from the bottom (VideoStage.tsx) */
 @media (max-width: 900px), (hover: none) {
@@ -690,6 +741,20 @@ html.lock { overflow: hidden; }
   .tab .new-badge { position: absolute; top: 8px; left: calc(50% + 12px); height: 15px; padding: 0 4px; font-size: 8px; }
   .panel-head { margin-bottom: 26px; }
   .panel-head .hint { display: none; }
+  /* the filter: edge to edge, each level one line that scrolls sideways */
+  .vfilter { margin: -4px -18px 22px; padding: 0; border: 0; border-radius: 0; background: none; }
+  .vf-fields, .vf-stacks { display: flex; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding-inline: 18px; scroll-padding-inline: 18px; }
+  .vf-fields::-webkit-scrollbar, .vf-stacks::-webkit-scrollbar { display: none; }
+  .vf-fields { gap: 6px; }
+  .vf-field { flex: none; scroll-snap-align: start; padding: 6px 12px 6px 6px; border-color: var(--line-2); }
+  .vf-name { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; }
+  .vf-stacks { margin-top: 10px; padding-top: 0; border-top: 0; }
+  .vf-unit, .vf-stacks > .vf-chip { flex: none; scroll-snap-align: start; }
+  .vf-fields[data-r], .vf-stacks[data-r] { mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .vf-fields[data-l], .vf-stacks[data-l] { mask-image: linear-gradient(90deg, transparent, #000 40px); }
+  .vf-fields[data-l][data-r], .vf-stacks[data-l][data-r] { mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+  .vf-status { margin-top: 10px; padding: 0 18px; }
+  .vf-status p { font-size: 12px; }
   .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .vcard { border-radius: 16px; }
   .vbody { padding: 10px 11px 12px; }

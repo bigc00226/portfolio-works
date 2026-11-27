@@ -1,0 +1,27 @@
+{{template "head" .Title}}
+<body data-now="{{.NowMs}}">
+{{template "top" .}}
+<main class="wrap narrow">
+  <section class="card result" data-hold="{{.Hold.ID}}" data-status="{{.Hold.Status}}">
+    {{if eq .Hold.Status "paid"}}
+    <p class="badge ok">購入が確定しました</p>
+    <h1>{{.Event.Name}}</h1>
+    <p class="meta">{{.Event.Venue}} · {{.Event.Date}}</p>
+    <table class="tickets">
+      <thead><tr><th>席</th><th>チケット番号（入場用）</th></tr></thead>
+      <tbody>{{range .Tickets}}<tr><td>{{$.ClassName}} {{if .Seat}}{{.Seat}}{{else}}（自由席）{{end}}</td><td class="code">{{.Code}}</td></tr>{{end}}</tbody>
+    </table>
+    <p class="paid">お支払い {{yen .Hold.Amount}}（サンプルペイ）· {{hms .Hold.PaidAt}} に確定</p>
+    {{else if eq .Hold.Status "held"}}
+    <p class="badge wait">支払いの確認中…</p>
+    <p>サンプルペイからの通知を待っています（確定すると自動で切り替わります）。</p>
+    {{else}}
+    <p class="badge ng">期限切れ</p>
+    <p>仮押さえの期限（{{hm .Hold.ExpiresAt}}）を過ぎたため、席を販売に戻しました。</p>
+    {{end}}
+    <p class="back"><a href="/">← 購入画面へ</a></p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

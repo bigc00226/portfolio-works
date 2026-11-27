@@ -2,6 +2,7 @@
  * Types of the registries (content/) and of the data the tools write (generated/).
  * content/*.ts only import types from here (`import type`), so the Node tools can load them as-is.
  */
+import type { StackKey } from './categories';
 
 /** a production-process video — content/videos.ts */
 export interface Video {
@@ -16,6 +17,9 @@ export interface Video {
   url: string;
   /** main tools, shown above the title (also feeds the TOOLS strip) */
   tool: string;
+  /** the stack (lib/categories.ts STACKS): the second level of the list page's filter and the card's label; it also
+   *  decides the field (ウェブ制作 / システム開発 / モバイルアプリ / AI), the first level */
+  stack: StackKey;
   summary: string;
   tags: string[];
   /** YYYY-MM-DD: the date on the video's screen (taskbar clock). The list is ordered by it, newest first */

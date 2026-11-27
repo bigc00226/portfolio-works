@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ day }}{% endblock %}
+{% block main %}
+<section class="kpis">
+  <div class="kpi"><span class="k">PR-AUC（テスト 9・10 月）</span><b>{{ "%.3f"|format(hgb.pr_auc) }}</b><span class="s">logreg {{ "%.3f"|format(lr.pr_auc) }}・ランダム {{ "%.3f"|format(hgb.churn_rate) }}</span></div>
+  <div class="kpi"><span class="k">上位 10% の再現率</span><b>{{ "%.1f"|format(hgb.recall_top10 * 100) }}%</b><span class="s">logreg {{ "%.1f"|format(lr.recall_top10 * 100) }}%・ランダム 10%</span></div>
+  <div class="kpi"><span class="k">予測の解約数 / 実際（テスト）</span><b>{{ "{:,.0f}".format(hgb.mean_p * hgb.n) }} / {{ hgb.churners }} 人</b><span class="s">Brier {{ "%.4f"|format(hgb.brier) }}</span></div>
+  <div class="kpi"><span class="k">{{ day }} に契約中</span><b>{{ "{:,}".format(n) }} 人</b><span class="s">30 日以内の解約の予測 {{ "{:,.0f}".format(pred) }} 人</span></div>
+  <div class="kpi hl"><span class="k">施策の対象</span><b>{{ "{:,}".format(count) }} 人</b><span class="s">期待値の合計 {{ "{:+,.0f}".format(value) }} 円</span></div>
+</section>
+<section class="charts">
+  <figure class="card"><figcaption>累積ゲイン（テスト）<span class="legend"><i style="background:#257de0"></i>hgb<i style="background:#f47230"></i>logreg<i class="dash"></i>ランダム</span></figcaption>{{ gains|safe }}</figure>
+  <figure class="card"><figcaption>確率の校正（テスト）<span class="legend"><i style="background:#f47230"></i>校正の前<i style="background:#257de0"></i>校正の後（isotonic）<i class="dash"></i>予測どおり</span></figcaption>{{ calib|safe }}</figure>
+  <figure class="card"><figcaption>解約の要因（SHAP・平均 |SHAP|）</figcaption>{{ shap|safe }}</figure>
+</section>
+<section class="card targets">
+  <form class="params" method="get" action="/">
+    <h2>施策の対象（{{ day }}）</h2>
+    <span class="formula">施策の期待値 ＝ 解約確率 × LTV × 引き止め率 − 費用</span>
+    <label>引き止め率 <input id="save" name="save" type="number" step="0.05" min="0" max="1" value="{{ save }}"></label>
+    <label>費用（円／人） <input id="cost" name="cost" type="number" step="100" min="0" value="{{ cost }}"></label>
+    <button id="apply" type="submit">再計算</button>
+    <span class="sum"><b>{{ "{:,}".format(count) }} 人</b>（{{ "%.0f"|format(count / n * 100) }}%）・期待損失 {{ "{:,.0f}".format(loss) }} 円・期待値 {{ "{:+,.0f}".format(value) }} 円</span>
+  </form>
+  <table class="grid">
+    <thead><tr><th>会員</th><th>プラン</th><th class="num">継続</th><th class="num">解約確率</th><th class="num">LTV</th><th class="num">期待損失</th><th class="num">施策の期待値</th><th>主な要因（SHAP）</th></tr></thead>
+    <tbody>
+    {% for r in top %}
+      <tr data-id="{{ r.member_id }}">
+        <td><a href="/members/{{ r.member_id }}">{{ r.member_id }}</a></td><td>{{ PLAN[r.plan] }}</td>
+        <td class="num">{{ "%.0f"|format(r.tenure_m) }} か月</td>
+        <td class="num"><span class="pbar"><i style="width:{{ "%.0f"|format(r.p * 100) }}%"></i></span>{{ "%.1f"|format(r.p * 100) }}%</td>
+        <td class="num">{{ "{:,.0f}".format(r.ltv) }}</td><td class="num">{{ "{:,.0f}".format(r.loss) }}</td>
+        <td class="num pos">{{ "{:+,.0f}".format(r.value) }}</td>
+        <td class="why">{% for w in r.reasons.split(" / ") %}<span class="chip">{{ w }}</span>{% endfor %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

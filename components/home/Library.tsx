@@ -1,13 +1,16 @@
 'use client';
 /* WORKS: the tabbed library (特別 = every video, 一般 / デモ / ゲーム = the sites of content/sites.ts) and the live preview.
    The selected tab is kept in the URL hash (#special, #general …); links with data-go="<tab>" anywhere on the page pick a tab.
-   特別: filter by platform or kind (Shopify / WordPress / EC-CUBE / … / モバイルアプリ / AI / システム開発 / その他:
-   lib/platforms.ts) and the grid of video cards, whose details open beside
-   it when the pointer rests on one (VideoStage.tsx). ゲーム: a grid of game cards; 一般 / デモ: the large site cards. */
+   特別: the filter in two levels — field (ウェブ制作 / システム開発 / モバイルアプリ / AI), then stack (WordPress, Laravel,
+   Flutter, PyTorch …: lib/categories.ts, VideoFilter.tsx), kept in the URL query (?field=system, ?stack=laravel) — and
+   the grid of video cards, whose details open beside it when the pointer rests on one (VideoStage.tsx).
+   ゲーム: a grid of game cards; 一般 / デモ: the large site cards. */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { SiteEntry, VideoEntry } from '@/lib/registry';
 import type { Tab, TabKey } from '@/lib/types';
+import { fieldOf, stackOf, type FieldGroup } from '@/lib/categories';
 import { VideoStage } from './VideoStage';
+import { VideoFilter, NO_FILTER, type Filter } from './VideoFilter';
 import { GameCard } from './GameCard';
 import { SiteCard as SiteCardView } from './SiteCard';
 import { SitePreview, type SitePreviewHandle } from './SitePreview';
@@ -16,14 +19,35 @@ import { Scroll, TabIconOf } from './icons';
 export type SiteCard = SiteEntry & { full: { width: number; height: number }; scrollSec: number };
 type SiteKey = Exclude<TabKey, 'special'>;
 type SelectOpts = { scroll?: false | 'library'; instant?: boolean; silent?: boolean };
-/** a platform of the videos (the filter of 特別) */
-export type VideoCat = { key: string; label: string; color: string; n: number };
 
-export function Library({ tabs, videos, sites, cats, catOf }: { tabs: Tab[]; videos: VideoEntry[]; sites: Record<SiteKey, SiteCard[]>; cats: VideoCat[]; catOf: Record<string, string> }) {
+/** the filter in the URL: ?stack= (it implies its field) or ?field=; anything unknown means no filter */
+function filterFromUrl(groups: FieldGroup[]): Filter {
+  const q = new URLSearchParams(location.search), s = q.get('stack'), f = q.get('field');
+  const g = s ? groups.find((x) => x.stacks.some((y) => y.key === s)) : undefined;
+  if (g && s) return { field: g.key, stack: s };
+  return f && groups.some((x) => x.key === f) ? { field: f, stack: 'all' } : NO_FILTER;
+}
+function filterToUrl(f: Filter) {
+  const q = new URLSearchParams(location.search);
+  q.delete('field');
+  q.delete('stack');
+  if (f.stack !== 'all') q.set('stack', f.stack);
+  else if (f.field !== 'all') q.set('field', f.field);
+  const qs = q.toString();
+  history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+}
+
+export function Library({ tabs, videos, sites, groups }: { tabs: Tab[]; videos: VideoEntry[]; sites: Record<SiteKey, SiteCard[]>; groups: FieldGroup[] }) {
   const [current, setCurrent] = useState<TabKey>(tabs[0].key);
-  const [cat, setCat] = useState('all');
-  const catByKey = Object.fromEntries(cats.map((c) => [c.key, c]));
-  const shown = cat === 'all' ? videos : videos.filter((v) => catOf[v.id] === cat);
+  const [filter, setFilter] = useState<Filter>(NO_FILTER);
+  const shown = filter.stack !== 'all' ? videos.filter((v) => v.stack === filter.stack)
+    : filter.field !== 'all' ? videos.filter((v) => stackOf(v.stack).field === filter.field) : videos;
+  const stackById = new Map(videos.map((v) => [v.id, stackOf(v.stack)]));
+  const catFor = (id: string) => {
+    const s = stackById.get(id) ?? stackOf('');
+    return { label: s.label, color: s.color, field: fieldOf(s.field).label };
+  };
+  const pick = (f: Filter) => { setFilter(f); filterToUrl(f); };
   const tabsEl = useRef<HTMLDivElement>(null);
   const ink = useRef<HTMLSpanElement>(null);
   const anchor = useRef<HTMLDivElement>(null);
@@ -58,6 +82,17 @@ export function Library({ tabs, videos, sites, cats, catOf }: { tabs: Tab[]; vid
     const p = panels.current[current];
     if (p) { p.classList.remove('anim'); void p.offsetWidth; p.classList.add('anim'); }
   }, [current, placeInk]);
+
+  // ?field= / ?stack= in the URL picks the filter (after the first paint, like the tab: the server rendered the whole list)
+  useEffect(() => {
+    const f = filterFromUrl(groups);
+    if (f === NO_FILTER) {
+      if (/[?&](field|stack)=/.test(location.search)) filterToUrl(NO_FILTER); // a category that no longer exists
+      return;
+    }
+    const raf = requestAnimationFrame(() => setFilter(f));
+    return () => cancelAnimationFrame(raf);
+  }, [groups]);
 
   useEffect(() => {
     addEventListener('resize', placeInk);
@@ -140,15 +175,9 @@ export function Library({ tabs, videos, sites, cats, catOf }: { tabs: Tab[]; vid
                 </div>
               ) : t.key === 'special' ? (
                 <>
-                  <div className="vfilter" role="group" aria-label="種類で絞り込み">
-                    {[{ key: 'all', label: 'すべて', color: 'var(--text)', n: videos.length }, ...cats].map((c) => (
-                      <button key={c.key} type="button" aria-pressed={cat === c.key} style={{ '--c': c.color } as React.CSSProperties}
-                        onClick={() => { setCat(c.key); const p = panels.current.special; if (p) { p.classList.remove('anim'); void p.offsetWidth; p.classList.add('anim'); } }}>
-                        <i />{c.label}<span>{c.n}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <VideoStage key={cat} videos={shown} catFor={(id) => catByKey[catOf[id]] || cats[cats.length - 1]} />
+                  <VideoFilter groups={groups} total={videos.length} value={filter} onChange={pick} />
+                  {/* a new stage per filter: its cards mount again and play the panel's entry animation */}
+                  <VideoStage key={`${filter.field}/${filter.stack}`} videos={shown} catFor={catFor} />
                 </>
               ) : t.key === 'game' ? (
                 <div className="ggrid">

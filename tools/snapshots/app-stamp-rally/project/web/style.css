@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.55 "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #2f2924; background: #f7f1e8; }
+.app { padding: 14px 16px 28px; }
+.head { background: #fff; border-radius: 14px; padding: 12px 16px 14px; box-shadow: 0 1px 3px rgba(80, 50, 20, .08); }
+.hello { margin: 0; font-size: 13px; color: #7a6a5c; }
+.count { margin: 2px 0 8px; font-size: 15px; }
+.count b { font-size: 30px; color: #c2502e; margin-right: 2px; }
+.bar { height: 8px; border-radius: 4px; background: #efe5d8; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #e9864c, #c2502e); border-radius: 4px; }
+.grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px; }
+.grid li { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+.grid .mark { width: 64px; height: 64px; border-radius: 50%; border: 2px dashed #d4c3ae; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: #b9a48c; background: #fffdf9; }
+.grid li.on .mark { border: 3px solid #c2502e; color: #c2502e; font-size: 32px; background: #fff3ec; transform: rotate(-8deg); }
+.grid li.sel .mark { box-shadow: 0 0 0 3px #06c755; }
+.grid small { font-size: 11px; text-align: center; line-height: 1.3; color: #5d5047; }
+.sheet { margin-top: 16px; background: #fff; border-radius: 14px; padding: 14px 16px 16px; box-shadow: 0 1px 3px rgba(80, 50, 20, .08); }
+.sheet h2 { margin: 0; font-size: 18px; }
+.hint { margin: 2px 0 12px; font-size: 13px; color: #7a6a5c; }
+.btn { display: block; width: 100%; font: inherit; font-weight: 700; font-size: 15px; padding: 12px; border-radius: 10px; border: 0; margin-top: 8px; cursor: pointer; }
+.btn.green { background: #06c755; color: #fff; }
+.btn.green:disabled { background: #9adbb5; }
+.btn.line { background: #fff; color: #06c755; border: 2px solid #06c755; }
+.btn.gold { background: linear-gradient(90deg, #e9a23b, #d9771f); color: #fff; }
+.note { margin: 12px 0 0; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+.note.ok { background: #e6f8ee; color: #087a3a; }
+.note.err { background: #fdecea; color: #a8321f; }
+.draw { margin-top: 16px; }
+.win, .lose { margin: 0; text-align: center; background: #fff; border-radius: 14px; padding: 18px 12px; font-size: 20px; font-weight: 700; }
+.win { color: #c2502e; border: 3px solid #e9a23b; }
+.win small, .lose small { display: block; font-size: 12px; font-weight: 400; color: #7a6a5c; margin-top: 4px; }

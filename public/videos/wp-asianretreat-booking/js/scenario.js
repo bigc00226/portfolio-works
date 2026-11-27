@@ -484,8 +484,8 @@
     await wpScreen('front-done', { tab: 'site', loading: false, after: 500 });
     Caption.fixed('予約が完了した');
     await wait(1600);
-    // the e-mails
-    skip('11:21');
+    // the e-mails (11:12 / 11:17 below: kanro-pocket is recorded the same day from 11:20)
+    skip('11:12');
     Caption.set('お店の受信トレイ：WEB予約の通知メール（管理者向け）');
     const b = { id: '1', bookingDateAndTime: BOOK.date, services: BOOK.service, paymentMethod: 'Stripe で支払う', totalAmount: '¥15,300', first_name: BOOK.name, last_name: BOOK.kana, phone: BOOK.phone, email: BOOK.email, address: BOOK.addr };
     const tpl = F.MAIL;
@@ -523,7 +523,7 @@
     await click(byText('button', /^保存$/));
     await wait(600);
     await closeEditor();
-    skip('11:26');
+    skip('11:17');
     Mail.add({ pii: [BOOK.name, BOOK.kana, BOOK.phone, BOOK.email, BOOK.addr], from: 'アジアンリトリート', addr: 'asianretreat.jp@gmail.com', to: 'asianretreat.jp@gmail.com', subject: AR.mailText(tpl.adminSubject || '', { ...b, id: '2', bookingDateAndTime: '2026年11月22日（日）11:00' }), snippet: 'WEB予約が入りました。', text: AR.mailText(tpl.adminBodyFixed || '', { ...b, id: '2', bookingDateAndTime: '2026年11月22日（日）11:00', services: 'もみほぐし 60分', totalAmount: '¥9,900' }), time: window.Win11.fmt.time(), label: 'WEB予約' });
     await Browser.clickTab('mail');
     Mail.render({ newIdx: 0 });

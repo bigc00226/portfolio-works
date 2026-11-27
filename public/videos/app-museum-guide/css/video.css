@@ -1,0 +1,46 @@
+/* app-museum-guide: Chrome on Android around the PWA, its install sheet, the home screen and the splash — reconstructed
+   (the page itself is the captured app). Everything else comes from the shared kit and shared/mobile/mobile.css. */
+
+/* Chrome's toolbar (56 px) above the page; the captured page (412×803) below it */
+.mb-emu .mg-bar { position: absolute; left: 0; right: 0; top: 32px; height: 56px; z-index: 3; display: none; align-items: center; gap: 4px; padding: 0 4px 0 6px; background: #fff; border-bottom: 1px solid #e3e3e3; font-family: Roboto, 'Noto Sans JP', sans-serif; }
+.mb-emu.mg-browser .mg-bar { display: flex; }
+.mb-emu.mg-browser .mb-app iframe { top: 56px !important; height: calc(100% - 56px) !important; }
+.mg-bar .mg-ic { width: 40px; height: 40px; display: grid; place-items: center; color: #444746; flex: none; }
+.mg-bar .mg-ic svg { width: 22px; height: 22px; fill: currentColor; }
+.mg-omni { flex: 1; min-width: 0; height: 40px; border-radius: 20px; background: #eef1f6; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 12px; color: #1f1f1f; font-size: 16px; }
+.mg-omni svg { width: 18px; height: 18px; fill: #444746; flex: none; }
+.mg-url { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-url .mg-host { color: #1f1f1f; }
+.mg-url .mg-path { color: #5f6368; }
+.mg-tabs { width: 22px; height: 22px; border: 2px solid #444746; border-radius: 5px; display: grid; place-items: center; font: 700 12px/1 Roboto, sans-serif; color: #444746; }
+
+/* Chrome's install sheet, a toast, the home screen, the splash's name */
+.mb-emu .mg-layer { position: absolute; left: 0; right: 0; top: 32px; height: 859px; z-index: 4; pointer-events: none; font-family: Roboto, 'Noto Sans JP', sans-serif; }
+.mg-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .32); opacity: 0; transition: opacity .25s; }
+.mg-scrim.show { opacity: 1; }
+.mg-sheet { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 24px 22px; border-radius: 28px 28px 0 0; background: #f8f9fc; transform: translateY(105%); transition: transform .32s cubic-bezier(.2, .7, .2, 1); pointer-events: auto; }
+.mg-sheet.show { transform: none; }
+.mg-sheet .mg-handle { width: 32px; height: 4px; margin: 0 auto 18px; border-radius: 2px; background: #c4c7c5; }
+.mg-sheet h4 { margin: 0 0 18px; font: 500 22px/1.3 'Noto Sans JP', Roboto, sans-serif; color: #1f1f1f; }
+.mg-app { display: flex; align-items: center; gap: 16px; }
+.mg-app img { width: 56px; height: 56px; border-radius: 14px; }
+.mg-app b { display: block; font: 500 17px/1.35 'Noto Sans JP', Roboto, sans-serif; color: #1f1f1f; }
+.mg-app small { display: block; margin-top: 2px; font: 400 14px/1.3 Roboto, sans-serif; color: #444746; }
+.mg-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 26px; }
+.mg-btn { padding: 11px 22px; border-radius: 20px; font: 500 15px/1 'Noto Sans JP', Roboto, sans-serif; color: #0b57d0; }
+.mg-btn.fill { background: #0b57d0; color: #fff; }
+.mg-toast { position: absolute; left: 16px; right: 16px; bottom: 26px; padding: 14px 18px; border-radius: 8px; background: #303030; color: #f2f2f2; font: 400 15px/1.35 'Noto Sans JP', Roboto, sans-serif; opacity: 0; transform: translateY(12px); transition: opacity .2s, transform .2s; }
+.mg-toast.show { opacity: 1; transform: none; }
+.mb-emu .mg-home { position: absolute; left: 0; right: 0; top: 32px; height: 883px; z-index: 3; display: none; padding: 40px 22px 0; background: linear-gradient(170deg, #36506e 0%, #4f7a86 46%, #9fb59a 100%); font-family: Roboto, 'Noto Sans JP', sans-serif; color: #fff; }
+.mb-emu .mg-home.show { display: block; }
+.mg-glance { margin: 0 0 0 4px; font: 400 26px/1.3 'Noto Sans JP', Roboto, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.mg-grid { position: absolute; left: 22px; right: 22px; bottom: 150px; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 22px; }
+.mg-icon { display: flex; flex-direction: column; align-items: center; gap: 7px; font: 400 13px/1.2 'Noto Sans JP', Roboto, sans-serif; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); pointer-events: auto; }
+.mg-icon i { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #e8eef5; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.mg-icon i svg { width: 30px; height: 30px; }
+.mg-icon img { width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.mg-icon.new img { animation: mgPop .45s cubic-bezier(.2, .9, .3, 1.3) both; }
+@keyframes mgPop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.mg-search { position: absolute; left: 22px; right: 22px; bottom: 60px; height: 52px; border-radius: 26px; background: rgba(255, 255, 255, .92); display: flex; align-items: center; padding: 0 18px; gap: 12px; color: #444746; font: 400 16px/1 'Noto Sans JP', Roboto, sans-serif; }
+.mg-search svg { width: 22px; height: 22px; fill: #444746; }
+.mb-emu .mb-splash .mg-name { position: absolute; left: 0; right: 0; top: calc(50% + 92px); text-align: center; font: 500 20px/1.4 'Noto Sans JP', Roboto, sans-serif; color: #1f3a5f; }

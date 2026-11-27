@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ m.member_id }}{% endblock %}
+{% block main %}
+<p class="back"><a href="/">← 施策の対象に戻る</a></p>
+<section class="card member">
+  <h2>{{ m.member_id }}<span class="plan">{{ PLAN[m.plan] }}・継続 {{ "%.0f"|format(m.tenure_m) }} か月</span></h2>
+  <div class="facts">
+    <div><span class="k">30 日以内に解約する確率</span><b>{{ "%.1f"|format(m.p * 100) }}%</b></div>
+    <div><span class="k">LTV（続けた場合の粗利）</span><b>{{ "{:,.0f}".format(ltv) }} 円</b></div>
+    <div><span class="k">施策の期待値</span><b>{% if value is not none %}{{ "{:+,.0f}".format(value) }} 円{% else %}マイナス（対象外）{% endif %}</b></div>
+  </div>
+  <h3>この会員の予測の理由（SHAP：右の赤は解約の方向、左の青は継続の方向。木のモデルの log-odds への寄与）</h3>
+  {{ chart|safe }}
+</section>
+{% endblock %}

@@ -24,7 +24,8 @@ const FIXED: Record<string, number> = {
   Windows: 1, iOS: 2, Android: 3, macOS: 4, iPadOS: 5, Linux: 6, ChromeOS: 7,
   // devices
   パソコン: 1, スマートフォン: 2, タブレット: 3,
-  // platforms (lib/platforms.ts order)
+  // fields of the videos (lib/categories.ts order), and the older platform names
+  ウェブ制作: 1, システム開発: 2, モバイルアプリ: 3, AI: 4,
   Shopify: 1, WordPress: 2, 'EC-CUBE': 3, makeshop: 4, STUDIO: 5, Wix: 6,
   // where from (the flow chart) and what they did
   直接: 1, 検索エンジン: 2, SNS: 3, クラウドソーシング: 5, ほかのサイト: 7,

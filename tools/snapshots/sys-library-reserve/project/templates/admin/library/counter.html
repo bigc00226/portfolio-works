@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .counter { max-width: 880px; }
+  .counter .today { color: var(--body-quiet-color); margin: 0 0 18px; }
+  .counter .row { display: flex; gap: 24px; align-items: flex-end; margin: 0 0 18px; }
+  .counter label { display: block; font-weight: 600; margin: 0 0 6px; }
+  .counter select, .counter input[type="text"] { font-size: 1rem; padding: 6px 8px; width: 240px; box-sizing: border-box; }
+  .counter .buttons { display: flex; gap: 12px; margin-top: 8px; }
+  .counter .buttons input { font-size: 0.95rem; padding: 8px 20px; }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<ol class="breadcrumbs">
+  <li><a href="{% url 'admin:index' %}">ホーム</a></li>
+  <li aria-current="page">カウンター</li>
+</ol>
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="counter">
+  <p class="today">きょう：{{ today|date:"Y年n月j日（D）" }}</p>
+  <form method="post">{% csrf_token %}
+    <div class="row">
+      <div>
+        <label for="branch">この端末の館</label>
+        <select id="branch" name="branch">
+          {% for b in branches %}<option value="{{ b.code }}"{% if b.code == branch %} selected{% endif %}>{{ b.name }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="barcode">資料番号</label><input type="text" id="barcode" name="barcode" autocomplete="off" autofocus></div>
+      <div><label for="card">利用者番号（貸出のとき）</label><input type="text" id="card" name="card" autocomplete="off"></div>
+    </div>
+    <div class="buttons">
+      <input type="submit" name="return" value="返却・到着" class="default">
+      <input type="submit" name="lend" value="貸出">
+    </div>
+  </form>
+</div>
+{% endblock %}

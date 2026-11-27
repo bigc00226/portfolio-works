@@ -1,0 +1,46 @@
+/* 退去精算 DEMO — 管理画面 */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 15px; color: #1f2933; background: #f3f5f8; }
+a { color: #1d5fbf; }
+.hd { display: flex; align-items: center; gap: 28px; height: 56px; padding: 0 28px; background: #17324d; color: #fff; }
+.hd .logo { color: #fff; text-decoration: none; font-size: 19px; font-weight: 700; letter-spacing: .04em; }
+.hd .logo b { color: #f6c445; }
+.hd nav a { color: #d7e3f0; text-decoration: none; font-weight: 600; }
+.hd-co { margin-left: auto; color: #b8c7d8; font-size: 13px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 28px 60px; }
+h1 { font-size: 24px; margin: 6px 0 16px; }
+h1 small { font-size: 15px; color: #66788a; font-weight: 400; margin-left: 8px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+.crumb { margin: 0; font-size: 13px; color: #66788a; }
+.flash { background: #e3f4e8; border: 1px solid #9fd3ae; color: #1c6b34; padding: 9px 14px; border-radius: 6px; margin: 0 0 14px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e3e8ee; text-align: left; vertical-align: middle; }
+thead th { background: #eef2f6; color: #44566a; font-size: 13px; font-weight: 600; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.list { border: 1px solid #dbe2ea; border-radius: 8px; overflow: hidden; }
+.list .go { display: inline-block; padding: 5px 14px; border-radius: 5px; background: #1d5fbf; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; }
+.facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0 0 18px; }
+.facts div { background: #fff; border: 1px solid #dbe2ea; border-radius: 8px; padding: 10px 14px; }
+.facts dt { font-size: 12px; color: #66788a; }
+.facts dd { margin: 3px 0 0; font-weight: 600; }
+.card { background: #fff; border: 1px solid #dbe2ea; border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.items td.life { font-size: 13px; color: #44566a; }
+.items .amt { font-weight: 700; }
+.cause { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.c-negligence .cause { background: #fde8e6; color: #b3261e; }
+.c-wear .cause { background: #e6f1fb; color: #1d5fbf; }
+.c-agreement .cause { background: #fff3d6; color: #8a5a00; }
+.c-wear .amt { color: #8a9aab; }
+.empty { color: #8a9aab; text-align: center; }
+.add { display: flex; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #cfd8e2; }
+.add select, .add input { font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #c3ceda; border-radius: 6px; background: #fff; }
+.add #detail { flex: 1; }
+.add #cost { width: 150px; text-align: right; }
+.add button, .btn { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 18px; border: 0; border-radius: 6px; background: #1d5fbf; color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.sum { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
+.sum h2 { grid-column: 1 / -1; margin: 0; }
+.calc th { font-weight: 400; color: #44566a; }
+.calc td { width: 200px; font-weight: 600; }
+.calc .total th, .calc .total td { font-size: 18px; font-weight: 700; color: #1f2933; background: #fff8e1; border-bottom: 0; }
+.calc .charge th, .calc .charge td { background: #fdecea; color: #b3261e; }
+.sum .btn { background: #17324d; }

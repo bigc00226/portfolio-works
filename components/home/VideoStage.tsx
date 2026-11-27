@@ -15,7 +15,8 @@ import { VideoCard } from './VideoCard';
 import { trackEvent } from '@/lib/track-client';
 import { Close, Play, PlayGlyph } from './icons';
 
-type Cat = { label: string; color: string };
+/** the label of a card: its stack (lib/categories.ts); the details also name the field */
+type Cat = { label: string; color: string; field?: string };
 const SHEET = '(max-width: 900px), (hover: none)'; // the same switch as in home.css
 const OPEN_MS = 130, SWAP_MS = 170, CLOSE_MS = 260;
 const sec = (ms: number) => Math.round(ms / 100) / 10;
@@ -194,7 +195,7 @@ function Detail({ v, cat }: { v: VideoEntry; cat: Cat }) {
     <div className="vd-body">
       <a className="vd-media" href={paths.watch(v.id)} aria-label={`${v.title} を再生`}>
         <Image src={paths.thumb(v.id)} alt="" fill sizes="(max-width: 900px) 100vw, 540px" />
-        <span className="vcat"><i />{cat.label}</span>
+        <span className="vcat"><i />{cat.field && <em>{cat.field}</em>}{cat.label}</span>
         {v.duration > 0 && <span className="dur">{fmtTime(v.duration)}</span>}
         <span className="reel-play" aria-hidden="true"><PlayGlyph /></span>
       </a>

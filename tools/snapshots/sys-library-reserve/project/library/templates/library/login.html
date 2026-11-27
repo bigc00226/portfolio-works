@@ -1,0 +1,14 @@
+{% extends "library/base.html" %}
+{% block title %}ログイン{% endblock %}
+{% block content %}
+<h1>マイページにログイン</h1>
+<form method="post" class="login box">{% csrf_token %}
+  {% if form.errors %}<p class="alert">利用者番号またはパスワードが違います</p>{% endif %}
+  <label for="id_username">利用者番号</label>
+  {{ form.username }}
+  <label for="id_password">パスワード</label>
+  {{ form.password }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">ログイン</button>
+</form>
+{% endblock %}

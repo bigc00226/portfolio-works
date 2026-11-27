@@ -154,7 +154,7 @@ export function Dashboard({ d, rangeLabel, hourly }: { d: Data; rangeLabel: stri
         </ChartCard>
         <ChartCard wide={2} title="再生の回数と視聴率" sub="動画ごと（右上ほど、よく再生されて最後まで見られている）"
           table={{ cols: ['動画', '再生', '平均視聴率', '視聴時間'], rows: d.scatter.map((x) => [x.label, x.x, `${x.y}%`, fmtDur(x.size)]) }}>
-          <Scatter points={d.scatter.map((x) => ({ ...x, sub: x.platform }))} xLabel="再生の回数" yLabel="平均視聴率" sizeLabel="視聴時間" sizeFmt={fmtDur} />
+          <Scatter points={d.scatter.map((x) => ({ ...x, sub: x.category }))} xLabel="再生の回数" yLabel="平均視聴率" sizeLabel="視聴時間" sizeFmt={fmtDur} />
         </ChartCard>
 
         <ChartCard title="視聴の維持率" sub="再生のうち、その位置まで見た割合（全動画）"
@@ -164,16 +164,16 @@ export function Dashboard({ d, rangeLabel, hourly }: { d: Data; rangeLabel: stri
         <ChartCard title="どこまで見たか" sub="再生ごとの最大到達位置の分布" table={{ cols: ['到達位置', '再生'], rows: d.hist.map((x) => [x.label, x.n]) }}>
           <Histogram rows={d.hist} xTitle="動画の位置（%）" h={230} />
         </ChartCard>
-        <ChartCard title="プラットフォーム別の関心" sub="詳細を開いた回数と再生の回数の内訳"
-          table={{ cols: ['プラットフォーム', '詳細を開いた', '再生'], rows: d.radar.map((x) => [x.label, fmtPct(x.details, 1), fmtPct(x.plays, 1)]) }}>
+        <ChartCard title="分野別の関心" sub="詳細を開いた回数と再生の回数の内訳"
+          table={{ cols: ['分野', '詳細を開いた', '再生'], rows: d.radar.map((x) => [x.label, fmtPct(x.details, 1), fmtPct(x.plays, 1)]) }}>
           <Radar axes={d.radar.map((x) => x.label)} series={[
             { name: '詳細を開いた', color: S(1), values: d.radar.map((x) => x.details) },
             { name: '再生', color: S(2), values: d.radar.map((x) => x.plays) },
           ]} size={280} />
         </ChartCard>
 
-        <ChartCard wide={2} title="視聴時間の内訳" sub={`プラットフォーム → 動画（合計 ${fmtDur(totalWatchMin)}）`}
-          table={{ cols: ['プラットフォーム', '動画', '視聴時間'], rows: d.treemap.flatMap((g) => g.children.map((c) => [g.label, c.label, fmtDur(c.value)])) }}>
+        <ChartCard wide={2} title="視聴時間の内訳" sub={`分野 → 動画（合計 ${fmtDur(totalWatchMin)}）`}
+          table={{ cols: ['分野', '動画', '視聴時間'], rows: d.treemap.flatMap((g) => g.children.map((c) => [g.label, c.label, fmtDur(c.value)])) }}>
           <Treemap groups={d.treemap} fmt={fmtDur} />
         </ChartCard>
         <ChartCard title="よく見られたページ" sub="ページビューの回数" table={{ cols: ['ページ', 'ページビュー', '訪問者'], rows: d.pages.map((x) => [x.label, x.n, x.visitors]) }}>
