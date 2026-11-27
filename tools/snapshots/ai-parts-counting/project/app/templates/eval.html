@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}評価{% endblock %}
+{% block main %}
+<section class="pane ev">
+  <h2>数え方の評価（トレイごとに、部品の数が正解と全部合ったか）</h2>
+  <table class="evt">
+    <tr><th></th><th>トレイ</th><th>全部合った</th>{% for n in names %}<th>{{ n }}（少なく／多く）</th>{% endfor %}</tr>
+    {% for key, label in [("val", "検証（1 番ライン）"), ("test_a", "テスト A（1 番ライン）"), ("test_b", "テスト B（2 番ラインの照明）")] %}
+    {% set x = rep[key] %}
+    <tr><th>{{ label }}</th><td>{{ x.trays }}</td><td class="pct">{{ x.ok }}（{{ '%.0f' % (x.ok / x.trays * 100) }}%）</td>
+      {% for k in range(4) %}<td>{{ x.under[k] }} ／ {{ x.over[k] }}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  <p class="note">画像はすべて合成（scripts/render.py で描いたもの）。部品・工場・セットは架空。実際のトレイでの精度ではありません。conf {{ rep.val.conf }}・iou {{ rep.val.iou }}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+[project]
+name = "hotel-inventory"
+version = "0.1.0"
+description = "旅館の客室在庫・料金の一元管理 API（予約サイト連携）"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+addopts = "--tb=short -p no:cacheprovider"
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using .httpx. with .starlette.testclient. is deprecated"]

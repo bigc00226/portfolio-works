@@ -1,0 +1,149 @@
+@page "/table/{No:int}"
+@inject IHandyStore Store
+@inject Terminal Term
+
+<PageTitle>卓 @No — 居酒屋みほん</PageTitle>
+
+@if (check is null)
+{
+    <h1 class="title">卓 @No</h1>
+    <p class="empty">空席です。人数を選んで着席にします。</p>
+    <div class="seat">
+        @for (var n = 1; n <= 6; n++)
+        {
+            var guests = n;
+            <button @onclick="() => Seat(guests)">@guests 名</button>
+        }
+    </div>
+}
+else
+{
+    <section class="head">
+        <h1 class="title">卓 @No <small>@check.Guests 名・着席 @check.SeatedAt.ToString("H:mm")</small></h1>
+        @if (window is { } w)
+        {
+            <p class="drink">飲み放題 @check.DrinksStartedAt!.Value.ToString("H:mm") から ／ LO @w.LastOrder.ToString("H:mm") ／ 終了 @w.End.ToString("H:mm")</p>
+        }
+        else if (check.Lines.Any(l => l.Category == "飲み放題"))
+        {
+            <button class="start" @onclick="StartDrinks">飲み放題スタート（乾杯）</button>
+        }
+    </section>
+
+    <nav class="cats">
+        @foreach (var c in categories)
+        {
+            var cat = c;
+            var on = cat == current ? "on" : "";
+            <button class="@on" @onclick="() => current = cat">@cat</button>
+        }
+    </nav>
+    <div class="menu">
+        @foreach (var m in menu.Where(x => x.Category == current))
+        {
+            var item = m;
+            <button class="item" @onclick="() => Add(item)"><b>@item.Name</b><span>@item.Price.ToString("N0") 円</span></button>
+        }
+    </div>
+
+    @if (cart.Count > 0)
+    {
+        <section class="cart">
+            <h2>送信前</h2>
+            @foreach (var l in cart)
+            {
+                var line = l;
+                <div class="line">
+                    <span>@line.Name</span>
+                    <button class="qty" @onclick="() => Qty(line, -1)">−</button>
+                    <b>@line.Qty</b>
+                    <button class="qty" @onclick="() => Qty(line, 1)">＋</button>
+                </div>
+            }
+            <button class="send" @onclick="Send">送信（キッチン・ドリンクへ）</button>
+        </section>
+    }
+    @if (message is not null)
+    {
+        <p class="@messageClass">@message</p>
+    }
+
+    <section class="ordered">
+        <h2>注文済み <small>@check.Lines.Sum(l => l.Qty) 点・@Billing.Total(check.Lines).ToString("N0") 円</small></h2>
+        @foreach (var l in check.Lines)
+        {
+            <div class="line done"><span>@l.Name</span><b>× @l.Qty</b><small>@l.OrderedAt.ToString("H:mm") @l.Terminal</small></div>
+        }
+    </section>
+
+    <nav class="foot">
+        <a href="@SlipsHref">伝票</a>
+        <a href="@BillHref">会計</a>
+        <a href="">卓の一覧</a>
+    </nav>
+}
+
+@code {
+    [Parameter] public int No { get; set; }
+
+    Check? check;
+    (DateTime LastOrder, DateTime End)? window;
+    IReadOnlyList<MenuItem> menu = [];
+    string[] categories = [];
+    string current = "ドリンク";
+    readonly List<OrderLine> cart = [];
+    string? message;
+    string messageClass = "toast";
+    string SlipsHref => $"table/{No}/slips";
+    string BillHref => $"table/{No}/bill";
+
+    protected override async Task OnInitializedAsync()
+    {
+        menu = await Store.MenuAsync();
+        categories = [.. menu.Select(m => m.Category).Distinct()];
+        await Load();
+    }
+
+    async Task Load()
+    {
+        check = await Store.CheckAsync(No);
+        window = check is null ? null : AllYouCanDrink.Window(check);
+    }
+
+    async Task Seat(int guests)
+    {
+        await Store.SeatAsync(No, guests);
+        await Load();
+    }
+
+    async Task StartDrinks()
+    {
+        await Store.StartDrinksAsync(No);
+        await Load();
+    }
+
+    void Add(MenuItem m)
+    {
+        var l = cart.FirstOrDefault(x => x.Code == m.Code);
+        if (l is null) cart.Add(new OrderLine { Code = m.Code, Name = m.Name, Category = m.Category, Qty = 1, Price = m.Price, Station = m.Station });
+        else l.Qty++;
+        message = null;
+    }
+
+    void Qty(OrderLine l, int d)
+    {
+        l.Qty += d;
+        if (l.Qty <= 0) cart.Remove(l);
+    }
+
+    async Task Send()
+    {
+        var r = await Store.SendAsync(check!, [.. cart], Term.Name);
+        var count = string.Join("・", r.Slips.Select(s => Slips.Title(s.Station) + " 1 枚"));
+        message = r.Retried ? $"ほかの端末の注文と重なったため、伝票を読み直して追加しました（{count}）" : $"送信しました（{count}）";
+        messageClass = r.Retried ? "toast warn" : "toast";
+        cart.Clear();
+        check = r.Check;
+        window = AllYouCanDrink.Window(check);
+    }
+}

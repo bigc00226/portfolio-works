@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_bars.html" import dbar, legend %}
+{% block title %}概要{% endblock %}
+{% block body %}
+<section class="kpis">
+  <div class="kpi"><span>レビュー</span><b>{{ total }} 件</b><small>同じ文の投稿は 1 件に</small></div>
+  <div class="kpi"><span>商品</span><b>{{ fams|length }} 品</b><small>本品・詰め替えなどはまとめて</small></div>
+  <div class="kpi"><span>観点の F1（テスト {{ eval.test }} 件）</span><b>{{ '%.3f' % eval.bert['全体'].f1 }}</b><small>キーワードのベースライン {{ '%.3f' % eval.keyword['全体'].f1 }}</small></div>
+  <div class="kpi"><span>観点</span><b>{{ aspects|length }} つ × 肯定・否定</b><small>{{ aspects|join('・') }}</small></div>
+</section>
+<section class="card">
+  <div class="card-h"><h2>商品ごとの観点（モデルがつけたラベルの件数）</h2>{{ legend() }}</div>
+  <table class="grid">
+    <thead><tr><th>商品</th><th class="num">件数</th>{% for a in aspects %}<th>{{ a }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for f in fams %}
+      <tr><td><a href="/product/{{ f.id }}">{{ f.name }}</a></td><td class="num">{{ f.n }}</td>
+      {% for a in aspects %}<td>{{ dbar(f.sum[a][0], f.sum[a][1], scale, 44) }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <div class="card-h"><h2>否定の多い観点</h2></div>
+  <ol class="worst">
+  {% for n, f, a in worst %}
+    <li><a href="/product/{{ f.id }}?aspect={{ a }}&amp;sign=-">{{ f.name }} の {{ a }}</a><span>否定 {{ n }} 件・肯定 {{ f.sum[a][0] }} 件</span></li>
+  {% endfor %}
+  </ol>
+</section>
+{% endblock %}

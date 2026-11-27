@@ -72,6 +72,11 @@
   LANG.py = 'py'; LANG_NAME.py = 'Python';   // sys-library-reserve (Django)
   Object.assign(LANG, { rb: 'ruby', rake: 'ruby', ru: 'ruby', Gemfile: 'ruby', Rakefile: 'ruby', erb: 'erb' }); Object.assign(LANG_NAME, { ruby: 'Ruby', erb: 'ERB' });   // sys-facility-maintenance (Rails)
   Object.assign(LANG, { go: 'go', mod: 'gomod', sum: 'gosum' }); Object.assign(LANG_NAME, { go: 'Go', gomod: 'Go Module File', gosum: 'Go Checksum File' });   // sys-ticket-sales (Go; go.mod, go.sum)
+  LANG.rs = 'rust'; LANG_NAME.rust = 'Rust';   // sys-fleet-geofence (Rust; Cargo.toml is TOML)
+  // sys-edi-batch (Spring Boot): .java, application.properties; 'xml' (pom.xml) only where a video sets f.lang = 'xml' (.xml files elsewhere stay plain)
+  Object.assign(LANG, { java: 'java', properties: 'props' }); Object.assign(LANG_NAME, { java: 'Java', props: 'Properties', xml: 'XML' });
+  Object.assign(LANG, { cs: 'cs', razor: 'razor', csproj: 'xml', slnx: 'xml', xaml: 'xml' }); Object.assign(LANG_NAME, { cs: 'C#', razor: 'ASP.NET Razor' });   // sys-production-schedule (ASP.NET Core / Blazor; .csproj / .slnx as XML)
+  LANG.kt = 'kotlin'; LANG.kts = 'kotlin'; LANG_NAME.kotlin = 'Kotlin';   // app-warehouse-handy (Jetpack Compose; build.gradle.kts)
   const JS_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|(`(?:[^`\\]|\\.)*`?|'(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?)|\b(import|from|export|default|return|if|else|for|of|in|while|await|try|catch|finally|throw|new|switch|case|break|continue)\b|\b(const|let|var|function|async|class|extends|this|typeof|instanceof)\b|\b(true|false|null|undefined|NaN)\b|\b(\d[\d_]*(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\s*\()|\b([A-Z][A-Za-z0-9_]*)\b|([A-Za-z_$][\w$]*)|(=>|[{}()[\];,.:?=<>!&|+*/%-])/g;
   // TypeScript (.ts / .tsx): the same tokens, plus its own words — `type` before a name, `as` / `satisfies`, the primitive types
   const TS_KW = /^(interface|enum|declare|namespace|readonly|keyof|abstract|implements|private|protected|public|infer|asserts)$/;
@@ -462,7 +467,7 @@
    * func / type / struct / interface / map / chan / var / const blue, if / for / range / return / go / defer … purple,
    * built-in types, Capitalized names and the file's imported package names teal, calls yellow, other names light blue
    * (struct fields, var / const blocks), "strings", 'runes' and `raw strings` (also across lines, state st.goRaw)
-   * orange, // and /* */ comments, numbers. go.mod: its directives blue, versions as numbers, // comments.
+   * orange, line and block comments, numbers. go.mod: its directives blue, versions as numbers, line comments.
    */
   const GO_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|(`[^`]*`?|"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|\b(if|else|for|range|return|switch|case|default|break|continue|go|defer|select|goto|fallthrough)\b|\b(package|import|func|type|struct|interface|map|chan|var|const)\b|\b(true|false|nil|iota)\b|\b(0x[0-9A-Fa-f_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?)\b|\b(bool|byte|rune|string|error|any|comparable|int|int8|int16|int32|int64|uint|uint8|uint16|uint32|uint64|uintptr|float32|float64)\b|([A-Za-z_]\w*)(?=\s*(?:\[[\w\s,.*]*\])?\()|([A-Za-z_]\w*)|(:=|<-|[{}()[\];,.:=<>!&|+*/%^~-])/g;
   /** the package names a Go file imports (the last path element; v2… → the one before; or the alias) */
@@ -525,6 +530,256 @@
     (c < 0 ? rest : rest.slice(0, c)).split(/(\s+)/).forEach((w) => { if (w) out.push([w, /^v\d|^\d+\.\d+/.test(w) ? 't-num' : '']); });
     if (c >= 0) out.push([rest.slice(c), 't-com']);
   }
+  /*
+   * Rust (.rs, added for sys-fleet-geofence) as VS Code's Dark Modern with rust-analyzer colours it: fn / let / mut /
+   * pub / struct / impl / use / const … and 'lifetimes blue, if / match / for / return / await … purple, Capitalized
+   * names and primitive types teal, calls and macros (name!) yellow, attributes #[…] yellow, other names light blue,
+   * "strings" (also across lines, state st.rsStr) and 'c' chars orange, line and block comments, numbers (with suffixes).
+   */
+  const RS_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|(b?"(?:[^"\\]|\\.)*"?)|('(?:[^'\\]|\\.)')|('[A-Za-z_]\w*)|(#!?\[)([A-Za-z_][\w:]*)|\b(if|else|match|for|while|loop|return|break|continue|in|await|yield)\b|\b(fn|let|mut|pub|struct|enum|impl|trait|type|use|mod|crate|self|Self|super|const|static|where|as|dyn|ref|move|async|unsafe|extern|true|false)\b|\b(0x[0-9A-Fa-f_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?(?:_?(?:[iu](?:8|16|32|64|128|size)|f32|f64))?)\b|\b(i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64|bool|char|str)\b|([A-Za-z_]\w*!)|([A-Za-z_]\w*)(?=\s*(?:::<[^()]*>)?\()|\b([A-Z]\w*)\b|([A-Za-z_]\w*)/g;
+  function rsTokens(s, st, out) {
+    let last = 0, m;
+    if (st.rsStr) {
+      const e = s.search(/(?:^|[^\\])"/);
+      if (e < 0) { out.push([s, 't-str']); return; }
+      const end = s.indexOf('"', e) + 1;
+      out.push([s.slice(0, end), 't-str']);
+      last = end;
+      st.rsStr = false;
+    }
+    RS_RE.lastIndex = last;
+    while ((m = RS_RE.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      if (m[5]) { out.push([m[5], ''], [m[6], 't-fn']); last = RS_RE.lastIndex; continue; }
+      const cls = m[1] ? 't-com' : m[2] || m[3] ? 't-str' : m[4] || m[8] ? 't-kw' : m[7] ? 't-ctl' : m[9] ? 't-num' : m[10] || m[13] ? 't-type' : m[11] || m[12] ? 't-fn' : m[14] ? 't-var' : '';
+      if (m[2] && (m[2].length < 2 || !/[^\\]"$|^b?""$/.test(m[2]))) st.rsStr = true;
+      out.push([m[0], cls]);
+      last = RS_RE.lastIndex;
+      if (m[0] === '') RS_RE.lastIndex++;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+  }
+  /*
+   * Java (.java, added for sys-edi-batch) as VS Code's Dark Modern with the Java extension colours it: package / import /
+   * modifiers / class / record / void / primitive types / this / true / null blue, if / for / return / new / try / throw …
+   * purple, Capitalized names and @annotations teal, CONSTANT_NAMES bright blue, calls yellow, other names light blue,
+   * "strings", 'c' and """text blocks""" (across lines, state st.jtb) orange, // and block comments (st.jcom), numbers.
+   * .properties: comments green, keys blue, values plain.
+   */
+  /*
+   * Kotlin (.kt, .kts — added for app-warehouse-handy): as VS Code's Dark Modern colours it with a Kotlin extension —
+   * fun / val / var / class / object / data / override … blue, if / when / return / for / in … purple, @Annotations,
+   * "strings" (templates inside them stay string-coloured), calls (also before a trailing lambda `{`) yellow,
+   * Capitalized names teal, numbers. Other files are not affected.
+   */
+  const KT_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|("""|"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(@[A-Za-z_][\w.:]*)|\b(if|else|for|while|do|when|break|continue|return|throw|try|catch|finally|in|is|as)\b|\b(package|import|fun|val|var|class|interface|object|data|enum|sealed|open|abstract|override|private|internal|public|protected|companion|const|lateinit|suspend|inline|by|get|set|this|super|typealias|vararg)\b|\b(true|false|null)\b|\b(0x[0-9A-Fa-f_]+|\d[\d_]*(?:\.\d+)?[LlFf]?)\b|([A-Za-z_]\w*)(?=\s*(?:<[^()]*>)?[({])|\b([A-Z][A-Za-z0-9_]*)\b|([A-Za-z_]\w*)|(->|[{}()[\];,.:?=<>!&|+*/%~-])/g;
+  function ktTokens(s, out) {
+    let last = 0, m;
+    KT_RE.lastIndex = 0;
+    while ((m = KT_RE.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      out.push([m[0], m[1] ? 't-com' : m[2] ? 't-str' : m[3] ? 't-fn' : m[4] ? 't-ctl' : m[5] || m[6] ? 't-kw' : m[7] ? 't-num' : m[8] ? 't-fn' : m[9] ? 't-type' : m[10] ? 't-var' : '']);
+      last = KT_RE.lastIndex;
+      if (m[0] === '') KT_RE.lastIndex++;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+  }
+  const JAVA_RE = /(\/\/.*$|\/\*.*?(?:\*\/|$))|("""|"(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(@[A-Za-z_][\w.]*)|\b(if|else|for|while|do|switch|case|default|break|continue|return|throw|try|catch|finally|new|yield|instanceof)\b|\b(package|import|public|private|protected|static|final|abstract|class|interface|record|enum|extends|implements|throws|void|var|this|super|true|false|null|synchronized|volatile|transient|sealed|permits)\b|\b(int|long|short|byte|char|boolean|double|float)\b|\b(0x[0-9A-Fa-f_]+|\d[\d_]*(?:\.\d+)?[LlFfDd]?)\b|\b([A-Z][A-Z0-9_]*[A-Z0-9])\b(?!\s*\()|([A-Za-z_$\p{L}][\w$\p{L}]*)(?=\s*\()|\b([A-Z][\w$]*)\b|([A-Za-z_$\p{L}][\w$\p{L}]*)/gu;
+  function javaTokens(s, st, out) {
+    let last = 0, m;
+    if (st.jcom || st.jtb) {
+      const close = st.jcom ? '*/' : '"""', cls = st.jcom ? 't-com' : 't-str';
+      const e = s.indexOf(close);
+      if (e < 0) { out.push([s, cls]); return; }
+      out.push([s.slice(0, e + close.length), cls]);
+      last = e + close.length;
+      st.jcom = st.jtb = false;
+    }
+    JAVA_RE.lastIndex = last;
+    while ((m = JAVA_RE.exec(s))) {
+      if (m.index > last) out.push([s.slice(last, m.index), '']);
+      if (m[2] === '"""') {
+        const e = s.indexOf('"""', JAVA_RE.lastIndex);
+        if (e < 0) { out.push([s.slice(m.index), 't-str']); st.jtb = true; return; }
+        out.push([s.slice(m.index, e + 3), 't-str']);
+        JAVA_RE.lastIndex = last = e + 3;
+        continue;
+      }
+      if (m[1] && m[1].startsWith('/*') && !(m[1].length >= 4 && m[1].endsWith('*/'))) st.jcom = true;
+      out.push([m[0], m[1] ? 't-com' : m[2] ? 't-str' : m[3] || m[10] ? 't-type' : m[4] ? 't-ctl' : m[5] || m[6] ? 't-kw' : m[7] ? 't-num' : m[8] ? 't-const' : m[9] ? (/\bnew\s+$/.test(s.slice(0, m.index)) ? 't-type' : 't-fn') : m[11] ? 't-var' : '']);
+      last = JAVA_RE.lastIndex;
+      if (m[0] === '') JAVA_RE.lastIndex++;
+    }
+    if (last < s.length) out.push([s.slice(last), '']);
+  }
+  function propsTokens(s, out) {
+    if (/^\s*[#!]/.test(s)) { out.push([s, 't-com']); return; }
+    const m = s.match(/^(\s*)([^=:\s]+)(\s*[=:]\s*)(.*)$/);
+    if (m) { out.push([m[1], ''], [m[2], 't-kw'], [m[3], ''], [m[4], '']); return; }
+    out.push([s, '']);
+  }
+  /*
+   * C# (.cs, added for sys-production-schedule) as VS Code's Dark Modern with the C# extension colours it: using /
+   * class / record / public / var / new / this / the built-in types (int string bool …) / true false null blue, if /
+   * else / foreach / return / await / throw … purple, Capitalized names teal (types; after "." a member: plain, or
+   * yellow when called), calls yellow, other names light blue (locals, parameters), "strings", @"verbatim" and
+   * $"interpolated {expressions}" (the expressions coloured as code, a {value:format} format as string), 'c' chars,
+   * // comments (/// doc comments with their <tags> grey), numbers. Names on using / namespace lines stay plain.
+   */
+  const CS_CTL = /^(if|else|for|foreach|while|do|switch|case|default|break|continue|return|throw|try|catch|finally|await|yield|goto|when|in)$/;
+  const CS_KW = /^(using|namespace|class|record|struct|interface|enum|public|private|protected|internal|static|readonly|sealed|abstract|override|virtual|async|const|var|new|this|base|null|true|false|void|get|set|init|required|partial|params|ref|out|is|as|not|and|or|with|typeof|nameof|operator|event|delegate|where|global|int|long|short|byte|uint|ulong|double|float|decimal|bool|string|char|object|dynamic|sizeof|checked|unchecked|lock|implicit|explicit)$/;
+  /** a C# string from s[i] ($" @" $@" "); pushes its tokens, returns the index after it */
+  function csString(s, i, out) {
+    const pre = s.slice(i).match(/^(\$@|@\$|\$|@)?"/)[0];
+    const interp = pre.includes('$'), verb = pre.includes('@');
+    let j = i + pre.length, seg = pre;
+    const flush = () => { if (seg) out.push([seg, 't-str']); seg = ''; };
+    while (j < s.length) {
+      const c = s[j];
+      if (!verb && c === '\\') { seg += s.slice(j, j + 2); j += 2; continue; }
+      if (c === '"') {
+        if (verb && s[j + 1] === '"') { seg += '""'; j += 2; continue; }
+        seg += c; flush(); return j + 1;
+      }
+      if (interp && c === '{' && s[j + 1] !== '{') {
+        seg += '{'; flush();
+        let depth = 1, k = j + 1, colon = -1;
+        for (; k < s.length; k++) {
+          const d = s[k];
+          if (d === '"') { k++; while (k < s.length && s[k] !== '"') { if (s[k] === '\\') k++; k++; } continue; }
+          if (d === '{' || d === '(' || d === '[') depth++;
+          else if (d === '}' || d === ')' || d === ']') { if (--depth === 0) break; }
+          else if (d === ':' && depth === 1 && colon < 0) colon = k;
+        }
+        const end = colon >= 0 ? colon : k;
+        csTokens(s.slice(j + 1, end), {}, out);
+        if (colon >= 0) out.push([s.slice(colon, k), 't-str']);
+        j = k;
+        continue;
+      }
+      if (interp && (c === '{' || c === '}') && s[j + 1] === c) { seg += c + c; j += 2; continue; }
+      seg += c; j++;
+    }
+    flush();
+    return j;
+  }
+  function csTokens(s, st, out) {
+    let i = 0, prev = '';
+    if (st.csCom) {
+      const e = s.indexOf('*/');
+      if (e < 0) { out.push([s, 't-com']); return; }
+      out.push([s.slice(0, e + 2), 't-com']); i = e + 2; st.csCom = false;
+    }
+    const plainNames = /^\s*(global\s+)?(using|namespace)\b/.test(s) && !/[(=]/.test(s);
+    while (i < s.length) {
+      const rest = s.slice(i);
+      let m;
+      if ((m = rest.match(/^\s+/))) { out.push([m[0], '']); i += m[0].length; continue; }
+      if (rest.startsWith('///')) { rest.split(/(<[^>]*>)/).forEach((p, k) => { if (p) out.push([p, k % 2 ? 't-pun' : 't-com']); }); return; }
+      if (rest.startsWith('//')) { out.push([rest, 't-com']); return; }
+      if (rest.startsWith('/*')) {
+        const e = rest.indexOf('*/', 2);
+        if (e < 0) { out.push([rest, 't-com']); st.csCom = true; return; }
+        out.push([rest.slice(0, e + 2), 't-com']); i += e + 2; continue;
+      }
+      if (/^(\$@|@\$|\$|@)?"/.test(rest)) { i = csString(s, i, out); prev = '"'; continue; }
+      if ((m = rest.match(/^'(?:[^'\\]|\\.)*'/))) { out.push([m[0], 't-str']); i += m[0].length; prev = "'"; continue; }
+      if (!prev && (m = rest.match(/^#[a-z]+.*$/))) { out.push([m[0], 't-kw']); return; }
+      if ((m = rest.match(/^(0x[0-9A-Fa-f_]+|\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[mMdDfFlLuU]*)\b/))) { out.push([m[0], 't-num']); i += m[0].length; prev = m[0]; continue; }
+      if ((m = rest.match(/^@?[\p{L}_][\p{L}\p{N}_]*/u))) {
+        const w = m[0], after = s.slice(i + w.length);
+        let cls;
+        if (CS_CTL.test(w)) cls = 't-ctl';
+        else if (CS_KW.test(w)) cls = 't-kw';
+        else if (plainNames) cls = '';
+        else if (/^(class|record|struct|interface|enum)$/.test(prev)) cls = 't-type';
+        else if (prev !== 'new' && /^\s*(<[\w\s,<>?.[\]()]*>)?\s*\(/.test(after)) cls = 't-fn';
+        else if (prev === '.') cls = /^[A-Z]/.test(w) ? '' : 't-var';
+        else if (/^[A-Z]/.test(w) && (/^\s*=(?![=>])/.test(after) || (/^\s*(=>|\{)/.test(after) && /[\w>\]?]$/.test(prev)))) cls = '';   // a property: declared, or set in an initializer
+        else cls = /^[A-Z]/.test(w) ? 't-type' : 't-var';
+        out.push([w, cls]); i += w.length; prev = w; continue;
+      }
+      out.push([s[i], '']); prev = s[i]; i++;
+    }
+  }
+  /*
+   * Razor (.razor, Blazor components): markup as HTML with @expressions / @(…) coloured as C#, @if / @foreach and the
+   * @code { } block and the C# statements between markup as C#, directives (@page @inject @rendermode @using …) and
+   * directive attributes (@onclick @bind) purple, component tags (<Gantt>) teal, @* comments *@.
+   */
+  const RZ_DIR = /^(\s*)(@(?:page|rendermode|inject|using|layout|inherits|implements|attribute|namespace|typeparam))\b(.*)$/;
+  const RZ_STMT = /^(var\s|if\b|else\b|foreach\b|for\b|while\b|switch\b|return\b|continue\b|break\b|[{}]|[A-Za-z_][\w.]*\s*(=[^=>]|\+=|-=|\(.*\);\s*$))/;
+  function rzBalanced(s, i) {
+    let depth = 0;
+    for (let k = i; k < s.length; k++) {
+      const c = s[k];
+      if (c === '"') { k++; while (k < s.length && s[k] !== '"') { if (s[k] === '\\') k++; k++; } continue; }
+      if (c === '(' || c === '[') depth++;
+      else if (c === ')' || c === ']') { if (--depth === 0) return k + 1; }
+    }
+    return s.length;
+  }
+  /** the end of an implicit expression @name.Member(…)[…]?.Other starting at s[i] (after the @) */
+  function rzImplicitEnd(s, i) {
+    const m = s.slice(i).match(/^[A-Za-z_]\w*/);
+    if (!m) return i;
+    let j = i + m[0].length;
+    for (;;) {
+      if (s[j] === '(' || s[j] === '[') { j = rzBalanced(s, j); continue; }
+      const d = s.slice(j).match(/^\??\.[A-Za-z_]\w*/);
+      if (d) { j += d[0].length; continue; }
+      return j;
+    }
+  }
+  const rzBraces = (s) => { const t = s.replace(/"(?:[^"\\]|\\.)*"/g, '').replace(/\/\/.*$/, ''); return (t.match(/\{/g) || []).length - (t.match(/\}/g) || []).length; };
+  function rzMarkup(s, st, out) {
+    const base = [];
+    htmlTokens(s, st, base, false);
+    const cls = [];
+    for (const [t, c] of base) for (let k = 0; k < t.length; k++) cls.push(c === 't-tag' && /^[A-Z]/.test(t) ? 't-type' : c);
+    if (cls.length !== s.length) { out.push(...base); return; }
+    const put = (from, toks) => { let p = from; for (const [t, c] of toks) for (let k = 0; k < t.length; k++) cls[p++] = c; };
+    for (let i = 0; i < s.length; i++) {
+      if (s[i] !== '@' || (i && /\w/.test(s[i - 1])) || s[i + 1] === '@') continue;
+      if (s[i + 1] === '*') { const e = s.indexOf('*@', i + 2); const j = e < 0 ? s.length : e + 2; for (let k = i; k < j; k++) cls[k] = 't-com'; i = j - 1; continue; }
+      const w = (s.slice(i + 1).match(/^[A-Za-z_][\w-]*/) || [''])[0];
+      if (/^(if|foreach|for|while|switch)$/.test(w)) {
+        const k = s.indexOf('(', i), j = k < 0 ? i + 1 + w.length : rzBalanced(s, k);
+        cls[i] = 't-ctl'; const toks = []; csTokens(s.slice(i + 1, j), {}, toks); put(i + 1, toks); i = j - 1; continue;
+      }
+      const attr = s.slice(i + 1).match(/^([A-Za-z][\w-]*(?::[\w-]+)?)(\s*=\s*)("([^"]*)")?/);
+      if (attr && attr[2] && /^(on[a-z]+|bind(-[\w]+)?|key|ref|attributes|formname)$/.test(attr[1].split(':')[0])) {
+        for (let k = i; k <= i + attr[1].length; k++) cls[k] = 't-ctl';
+        if (attr[3]) { const v = i + 1 + attr[1].length + attr[2].length + 1; const toks = []; csTokens(attr[4], {}, toks); put(v, toks); i = v + attr[4].length; } else i += attr[1].length;
+        continue;
+      }
+      const j = s[i + 1] === '(' ? rzBalanced(s, i + 1) : rzImplicitEnd(s, i + 1);
+      if (j <= i + 1) continue;
+      cls[i] = 't-kw';
+      const toks = []; csTokens(s.slice(i + 1, j), {}, toks); put(i + 1, toks);
+      i = j - 1;
+    }
+    for (let k = 0; k < s.length; k++) { const c = cls[k] || ''; const l = out[out.length - 1]; if (l && l[1] === c && k) l[0] += s[k]; else out.push([s[k], c]); }
+  }
+  function razorTokens(s, st, out) {
+    if (st.rzCom) {
+      const e = s.indexOf('*@');
+      if (e < 0) { out.push([s, 't-com']); return; }
+      out.push([s.slice(0, e + 2), 't-com']); st.rzCom = false; s = s.slice(e + 2); if (!s) return;
+    }
+    if (st.rzCode) { csTokens(s, st, out); st.rzDepth += rzBraces(s); if (st.rzDepth <= 0) st.rzCode = false; return; }
+    let m;
+    if ((m = s.match(/^(\s*)(@code|@functions)\b(.*)$/))) {
+      out.push([m[1], ''], [m[2], 't-ctl']); csTokens(m[3], st, out);
+      st.rzDepth = rzBraces(m[3]); st.rzCode = st.rzDepth > 0; return;
+    }
+    if ((m = s.match(RZ_DIR))) { out.push([m[1], ''], [m[2], 't-ctl']); csTokens(m[3], st, out); return; }
+    const t = s.trimStart(), ind = s.slice(0, s.length - t.length);
+    if (t.startsWith('@*') && !t.includes('*@')) { out.push([s, 't-com']); st.rzCom = true; return; }
+    if (/^@(if|foreach|for|while|switch|do|try|lock)\b/.test(t)) { out.push([ind, ''], ['@', 't-ctl']); csTokens(t.slice(1), st, out); return; }
+    if (!st.tag && !t.startsWith('<') && !t.startsWith('@') && RZ_STMT.test(t)) { csTokens(s, st, out); return; }
+    rzMarkup(s, st, out);
+  }
   /** tokens for every line: [[text, cls], …][] */
   function highlight(lang, lines) {
     const res = [];
@@ -560,6 +815,13 @@
       else if (lang === 'erb') erbTokens(s, st, out);
       else if (lang === 'go') goTokens(s, Object.assign(st, st.pkgs ? {} : { pkgs: goPkgs(lines) }), out);
       else if (lang === 'gomod') gomodTokens(s, out);
+      else if (lang === 'rust') rsTokens(s, st, out);
+      else if (lang === 'java') javaTokens(s, st, out);
+      else if (lang === 'kotlin') ktTokens(s, out);
+      else if (lang === 'props') propsTokens(s, out);
+      else if (lang === 'xml') htmlTokens(s, st, out, false);
+      else if (lang === 'cs') csTokens(s, st, out);
+      else if (lang === 'razor') razorTokens(s, st, out);
       else out.push([s, '']);
       res.push(out);
     }

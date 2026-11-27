@@ -1,0 +1,4 @@
+/* app-warehouse-handy: the shared kit and shared/mobile/mobile.css; the app's screens are Paparazzi renders (image screens)
+   VS Code with the minimap off (editor.minimap.enabled: false): the Kotlin lines need the docked editor's full width */
+#win-code .vs-mini { display: none; }
+#win-code .vs-lines, #win-code .vs-hbar { right: 14px; }

@@ -1,0 +1,15 @@
+{
+  "site": "mihon",
+  "event_id": "mt-evt-90017",
+  "payload": {
+    "event": "booking.created",
+    "booking": {
+      "id": "MT-260117",
+      "room_type": "WA10",
+      "checkin": "2026-12-26T00:00:00+09:00",
+      "checkout": "2026-12-28T00:00:00+09:00",
+      "adults": 3,
+      "guest": "サンプル タロウ"
+    }
+  }
+}

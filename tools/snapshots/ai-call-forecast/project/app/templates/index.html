@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ d.day[5:]|replace("-", "/") }} の人員計画 — 入電予測{% endblock %}
+{% block body %}
+<section class="kpis">
+  <div class="kpi"><span>検証の WAPE（日）</span><b>{{ "%.1f"|format(r.daily * 100) }}%</b><em>2026-05〜10 の 6 回</em></div>
+  <div class="kpi"><span>検証の WAPE（30 分）</span><b>{{ "%.1f"|format(r.slot * 100) }}%</b><em>コマごとの誤差</em></div>
+  <div class="kpi"><span>11 月の予測</span><b>{{ "{:,}".format(total) }} 件</b><em>1 日 {{ "{:,}".format(p.days|map(attribute="calls")|min) }}〜{{ "{:,}".format(p.days|map(attribute="calls")|max) }} 件</em></div>
+  <div class="kpi"><span>{{ d.day[5:]|replace("-", "/") }}（{{ dow }}）の入電</span><b>{{ "{:,}".format(d.calls) }} 件</b><em>{{ d.name or ("休日" if d.off else "平日") }}</em></div>
+  <div class="kpi"><span>電話に出る人数の山</span><b>{{ d.peak }} 人</b><em>30 分のコマでいちばん多いとき</em></div>
+  <div class="kpi"><span>シフトの人数</span><b>{{ d.shifts.values()|sum }} 人</b><em>{% for k, v in d.shifts.items() %}{{ k }} {{ v }}{% if not loop.last %}・{% endif %}{% endfor %}</em></div>
+</section>
+<section class="card">
+  <h2>11 月の日ごとの予測 <small>棒をクリックすると、その日の 30 分ごと（薄い棒：土日・祝日）</small></h2>
+  {{ month }}
+</section>
+<div class="two">
+  <section class="card">
+    <h2>{{ d.day[5:]|replace("-", "/") }}（{{ dow }}）{{ d.name }} 30 分ごとの入電の予測</h2>
+    {{ calls }}
+  </section>
+  <section class="card">
+    <h2>必要な人数 <small>濃い：電話に出る人数（アーラン C）・薄い：離席 {{ (p.shrinkage * 100)|round|int }}% を足したシフトの人数</small></h2>
+    {{ staff }}
+  </section>
+</div>
+<div class="two">
+  <section class="card">
+    <h2>シフト（{{ d.day[5:]|replace("-", "/") }}）</h2>
+    <table class="shifts">
+      <tr><th>シフト</th><th>時間</th><th>人数</th></tr>
+      {% for k, v in d.shifts.items() %}<tr><td>{{ k }}</td><td>{{ p.shift_hours[k] }}</td><td class="num">{{ v }} 人</td></tr>{% endfor %}
+    </table>
+    <h2 class="sub">検証：平日の 30 分ごとのずれ（予測 − 実際）÷ 実際</h2>
+    {{ bias }}
+  </section>
+  <section class="card">
+    <h2>30 分ごとの表</h2>
+    <table class="slots">
+      <tr><th>時刻</th><th>入電</th><th>呼量（アーラン）</th><th>電話に出る</th><th>シフト</th></tr>
+      {% for s in d.slots %}<tr class="slot-row"><td>{{ s.slot }}</td><td class="num">{{ "%.1f"|format(s.calls) }}</td><td class="num">{{ "%.2f"|format(s.erlang) }}</td><td class="num">{{ s.agents }}</td><td class="num">{{ s.staff }}</td></tr>{% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}

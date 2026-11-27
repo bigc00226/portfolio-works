@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %} — サンプル工場 部品検品</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="mark"></span>
+  <div class="ttl"><b>部品検品ステーション</b><span>サンプル工場 組立ライン ・ 部品セット A</span></div>
+  <nav>
+    <a href="/" class="{{ 'on' if page == 'station' else '' }}">検品</a>
+    <a href="/eval" class="{{ 'on' if page == 'eval' else '' }}">評価</a>
+  </nav>
+  <span class="model">YOLO11n（Ultralytics）・CPU</span>
+</header>
+<main class="{{ page }}">{% block main %}{% endblock %}</main>
+</body>
+</html>

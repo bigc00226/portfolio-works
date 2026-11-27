@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}評価{% endblock %}
+{% block main %}
+<section class="ev">
+  <h2>テスト（11/4 の朝の果実 {{ eval_test.fruits }} 果・{{ eval_test.n }} 枚）</h2>
+  <div class="kpis">
+    <div class="kpi"><span>正解率（1 枚ごと）</span><b>{{ '%.1f' % (eval_test.acc * 100) }}%</b></div>
+    <div class="kpi"><span>正解率（果実ごと・4 枚の平均）</span><b>{{ '%.1f' % (eval_test.fruit_acc * 100) }}%</b></div>
+    <div class="kpi"><span>規格外の再現率</span><b>{{ '%.1f' % (eval_test.recall[3] * 100) }}%</b></div>
+    <div class="kpi"><span>Grad-CAM が傷み・かびを指す</span><b>{{ '%.1f' % (gradcam.hits / gradcam.total * 100) }}%</b></div>
+    <div class="kpi"><span>1 果の推論（ONNX Runtime）</span><b>{{ '%.1f' % export.fruit_ms }} ms</b></div>
+  </div>
+  <table class="cm">
+    <tr><th>正解＼予測</th>{% for g in grades %}<th>{{ g }}</th>{% endfor %}<th>再現率</th></tr>
+    {% for row in eval_test.cm %}
+    {% set k = loop.index0 %}
+    <tr><th>{{ grades[k] }}</th>{% for v in row %}<td class="{{ 'd' if loop.index0 == k else ('x' if v else '') }}">{{ v }}</td>{% endfor %}<td class="n">{{ '%.1f' % (eval_test.recall[k] * 100) }}%</td></tr>
+    {% endfor %}
+    <tr><th>適合率</th>{% for p in eval_test.precision %}<td class="n">{{ '%.1f' % (p * 100) }}%</td>{% endfor %}<td></td></tr>
+  </table>
+  <p class="note">画像はすべて合成（scripts/render.py で描いたもの）。等級の基準はみほん選果場（架空）のもの。実際の果実での精度ではありません。</p>
+</section>
+{% endblock %}

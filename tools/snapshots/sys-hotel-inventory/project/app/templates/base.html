@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}在庫・料金{% endblock %} | 旅館みほん</title>
+<link rel="stylesheet" href="/static/admin.css">
+<script src="/static/htmx.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">宿</span>旅館みほん <small>在庫・料金の一元管理</small></div>
+  <nav><span>連携中の予約サイト：みほんトラベル・たびサンプル</span></nav>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

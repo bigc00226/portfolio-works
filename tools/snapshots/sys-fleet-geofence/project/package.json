@@ -1,0 +1,12 @@
+{
+  "name": "fleet-geofence-devdb",
+  "private": true,
+  "description": "開発用の PostgreSQL（PGlite を pglite-server で起動）",
+  "scripts": {
+    "db": "pglite-server --db=data/pgdata --port=4745 --max-connections=8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0",
+    "@electric-sql/pglite-socket": "0.3.0"
+  }
+}

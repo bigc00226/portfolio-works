@@ -1,0 +1,6 @@
+[workspace]
+members = ["geofence", "fleetd"]
+resolver = "3"
+
+[profile.dev]
+debug = "line-tables-only"

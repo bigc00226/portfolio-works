@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}検品{% endblock %}
+{% block main %}
+<section class="pane cam">
+  <h2>カメラ（斜め上から）<span class="dim">トレイ No.{{ r.no }}</span></h2>
+  <img src="/camera/{{ i }}.png" alt="">
+  <p class="note">緑の線：見つけたトレイの四隅。真上から見た形に直してから数える</p>
+</section>
+<section class="pane view">
+  <h2>真上から見たトレイと数えた枠{% if i + 1 < n %}<a class="next" href="/?i={{ i + 1 }}">次のトレイ →</a>{% endif %}</h2>
+  <img src="/view/{{ i }}.png" alt="">
+  <div class="legend">{% for x in rows %}<span><i class="c{{ loop.index0 }}"></i>{{ x.name }}</span>{% endfor %}</div>
+</section>
+<aside class="pane judge">
+  <h2>部品セット A と比べる</h2>
+  <div class="big {{ 'ok' if r.ok else 'ng' }}">{{ 'OK' if r.ok else 'NG' }}</div>
+  <table class="cnt">
+    <tr><th>部品</th><th>数えた</th><th>入り数</th><th>差</th></tr>
+    {% for x in rows %}<tr class="{{ '' if x.diff == 0 else 'bad' }}"><td><i class="c{{ loop.index0 }}"></i>{{ x.name }}</td><td>{{ x.found }}</td><td>{{ x.want }}</td><td>{{ '%+d' % x.diff if x.diff else '0' }}</td></tr>{% endfor %}
+  </table>
+  <dl>
+    <dt>処理</dt><dd>{{ '%.0f' % r.ms }} ms（位置合わせ＋YOLO・CPU）</dd>
+    <dt>本日</dt><dd>OK {{ ok }} 箱・NG {{ ng }} 箱（{{ i + 1 }} / {{ n }}）</dd>
+  </dl>
+</aside>
+{% endblock %}

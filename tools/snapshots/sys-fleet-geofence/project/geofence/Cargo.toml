@@ -1,0 +1,12 @@
+[package]
+name = "geofence"
+version = "0.1.0"
+edition = "2024"
+description = "ジオフェンス（敷地の多角形）の判定と、車両ごとの入場・退場・滞在時間"
+
+[dependencies]
+rstar = "0.12"
+
+[[bench]]
+name = "lookup"
+harness = false

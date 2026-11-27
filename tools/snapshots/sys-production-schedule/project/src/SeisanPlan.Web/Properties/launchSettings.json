@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+    "profiles": {
+      "http": {
+        "commandName": "Project",
+        "dotnetRunMessages": true,
+        "launchBrowser": true,
+        "applicationUrl": "http://localhost:4730",
+        "environmentVariables": {
+          "ASPNETCORE_ENVIRONMENT": "Development",
+          "APP_NOW": "2026-11-06T07:00"
+        }
+      }
+    }
+  }

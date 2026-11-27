@@ -1,0 +1,40 @@
+{"cat": "有給", "q": "有給はあと何日残っていますか？", "expect": {"tool": "get_leave_balance", "args": {"employee_id": "E1001"}}}
+{"cat": "有給", "q": "自分の有給休暇の残りを教えて", "expect": {"tool": "get_leave_balance", "args": {"employee_id": "E1001"}}}
+{"cat": "有給", "q": "今年度の有給、何日使えますか", "expect": {"tool": "get_leave_balance", "args": {"employee_id": "E1001"}}}
+{"cat": "有給", "q": "有給の残日数を確認したいです", "expect": {"tool": "get_leave_balance", "args": {"employee_id": "E1001"}}}
+{"cat": "有給", "q": "E1007 さんの有給の残日数を教えてください", "expect": {"tool": "get_leave_balance", "args": {"employee_id": "E1007"}}}
+{"cat": "有給", "q": "有給休暇の申請のしかたを知りたい", "expect": {"tool": "search_docs", "doc": "leave"}}
+{"cat": "貸出PC", "q": "明日から 3 日間ノート PC を借りたい", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-09", "date_to": "2026-11-11"}}}
+{"cat": "貸出PC", "q": "11 月 16 日から 18 日までノート PC を貸してください", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-16", "date_to": "2026-11-18"}}}
+{"cat": "貸出PC", "q": "来週の月曜から水曜までタブレットを借りたい", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-09", "date_to": "2026-11-11", "kind": "タブレット"}}}
+{"cat": "貸出PC", "q": "今度の金曜日に 1 日だけ PC を借りたいです", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-13", "date_to": "2026-11-13"}}}
+{"cat": "貸出PC", "q": "再来週の月曜から金曜までノート PC を予約したい", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-16", "date_to": "2026-11-20"}}}
+{"cat": "貸出PC", "q": "あさってから 2 日間タブレットを使いたい", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-10", "date_to": "2026-11-11", "kind": "タブレット"}}}
+{"cat": "貸出PC", "q": "来週の木曜と金曜にノート PC を借りられますか", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-12", "date_to": "2026-11-13"}}}
+{"cat": "貸出PC", "q": "11/20 に PC を 1 日借りたい", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-20", "date_to": "2026-11-20"}}}
+{"cat": "貸出PC", "q": "来週の火曜日から 3 日間、出張用に PC を借りたい", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-11-10", "date_to": "2026-11-12"}}}
+{"cat": "貸出PC", "q": "12 月 1 日から 12 月 3 日までノート PC を予約したい", "expect": {"tool": "book_pc_loan", "args": {"date_from": "2026-12-01", "date_to": "2026-12-03"}}}
+{"cat": "手順書", "q": "パスワードを忘れてログインできません", "expect": {"tool": "search_docs", "doc": "password"}}
+{"cat": "手順書", "q": "社内システムのパスワードを再設定したい", "expect": {"tool": "search_docs", "doc": "password"}}
+{"cat": "手順書", "q": "パスワードの有効期限が切れたと表示される", "expect": {"tool": "search_docs", "doc": "password"}}
+{"cat": "手順書", "q": "在宅勤務で VPN につながりません", "expect": {"tool": "search_docs", "doc": "vpn"}}
+{"cat": "手順書", "q": "VPN の接続のしかたを教えて", "expect": {"tool": "search_docs", "doc": "vpn"}}
+{"cat": "手順書", "q": "プリンターで紙詰まりが起きた", "expect": {"tool": "search_docs", "doc": "printer"}}
+{"cat": "手順書", "q": "新しいプリンターを PC に追加する方法は？", "expect": {"tool": "search_docs", "doc": "printer"}}
+{"cat": "手順書", "q": "社内の Wi-Fi にはどうやってつなぐ？", "expect": {"tool": "search_docs", "doc": "wifi"}}
+{"cat": "手順書", "q": "会議室で Wi-Fi がすぐ切れる", "expect": {"tool": "search_docs", "doc": "wifi"}}
+{"cat": "手順書", "q": "メールボックスの容量がいっぱいと言われた", "expect": {"tool": "search_docs", "doc": "mail"}}
+{"cat": "手順書", "q": "迷惑メールが増えて困っている", "expect": {"tool": "search_docs", "doc": "mail"}}
+{"cat": "手順書", "q": "貸出 PC は何日まで借りられますか", "expect": {"tool": "search_docs", "doc": "pc-loan"}}
+{"cat": "依頼", "q": "ノート PC の画面が割れたので修理をお願いしたい", "expect": {"tool": "create_ticket", "args": {"category": "ハードウェア"}}}
+{"cat": "依頼", "q": "Excel のライセンスが切れたので更新してほしい", "expect": {"tool": "create_ticket", "args": {"category": "ソフトウェア"}}}
+{"cat": "依頼", "q": "来月入社する人のアカウントを作ってください", "expect": {"tool": "create_ticket", "args": {"category": "アカウント"}}}
+{"cat": "依頼", "q": "3 階の会議室の有線 LAN がつながらないので見てほしい", "expect": {"tool": "create_ticket", "args": {"category": "ネットワーク"}}}
+{"cat": "依頼", "q": "マウスが壊れたので交換してほしい", "expect": {"tool": "create_ticket", "args": {"category": "ハードウェア"}}}
+{"cat": "依頼", "q": "業務で使う図面ソフトをインストールしたいので申請します", "expect": {"tool": "create_ticket", "args": {"category": "ソフトウェア"}}}
+{"cat": "依頼", "q": "共有フォルダーへのアクセス権を付けてほしい", "expect": {"tool": "create_ticket", "args": {"category": "アカウント"}}}
+{"cat": "依頼", "q": "複合機のトナーが切れたので交換をお願いします", "expect": {"tool": "create_ticket", "args": {"category": "ハードウェア"}}}
+{"cat": "対象外", "q": "今日の天気はどうですか", "expect": {"tool": "none"}}
+{"cat": "対象外", "q": "社員食堂の今日のメニューは？", "expect": {"tool": "none"}}
+{"cat": "対象外", "q": "ありがとうございました、助かりました", "expect": {"tool": "none"}}
+{"cat": "対象外", "q": "おすすめのランチのお店を教えて", "expect": {"tool": "none"}}

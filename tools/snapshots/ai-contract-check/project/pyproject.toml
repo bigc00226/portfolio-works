@@ -1,0 +1,16 @@
+[project]
+name = "contract-check"
+version = "0.1.0"
+description = "契約書チェック支援（自主開発・契約書は架空）— 法的な助言ではありません"
+requires-python = ">=3.12"
+dependencies = [
+    "ginza>=5.3",        # GiNZA（spaCy の日本語の解析：形態素・係り受け・固有表現）
+    "ja-ginza>=5.3",     # そのモデル
+]
+
+[dependency-groups]
+dev = ["pytest>=9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

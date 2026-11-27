@@ -1,0 +1,13 @@
+{
+  "site": "tabisample",
+  "event_id": "ts-evt-5521",
+  "payload": {
+    "type": "CANCEL",
+    "reservation_no": "TS-0398",
+    "plan": { "room": "WA10" },
+    "stay_from": "2026-12-30",
+    "stay_to": "2026-12-31",
+    "persons": 4,
+    "name": "テスト イチロウ"
+  }
+}

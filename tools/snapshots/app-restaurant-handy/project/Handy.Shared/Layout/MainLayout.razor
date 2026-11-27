@@ -1,0 +1,27 @@
+﻿@inherits LayoutComponentBase
+@inject IHandyStore Store
+@inject Terminal Term
+@inject NavigationManager Nav
+
+<header class="bar">
+    <a class="shop" href="">居酒屋みほん</a>
+    <span class="term">@Term.Name</span>
+    <span class="now">@Store.Now.ToString("H:mm")</span>
+</header>
+<main class="page">
+    @Body
+</main>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        var q = new Uri(Nav.Uri).Query;
+        if (q.StartsWith("?t=") && int.TryParse(q[3..], out var n)) Term.Name = $"端末 {n}";
+    }
+}

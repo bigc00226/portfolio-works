@@ -79,8 +79,9 @@ production:
 /* ------------------------------------------------------------------ helpers: commands with their real output */
 const OUT = { tests: {}, prepare: '', jobs: '', runner: '', logs: {}, server: {}, git: {}, results: {}, pdf: '' };
 const RUBY_BIN = 'C:\\Users\\Administrator\\Documents\\movie-work\\toolchains\\msys64\\ucrt64\\bin';
-const ENV = { ...process.env, PATH: process.env.PATH + ';' + RUBY_BIN, TZ: 'Asia/Tokyo', RAILS_ENV: 'development', BUNDLE_USER_HOME: 'C:\\Users\\Administrator\\Documents\\movie-work\\toolchains\\bundle-home' };
+const ENV = { ...process.env, PATH: process.env.PATH + ';' + RUBY_BIN, RAILS_ENV: 'development', BUNDLE_USER_HOME: 'C:\\Users\\Administrator\\Documents\\movie-work\\toolchains\\bundle-home' };
 delete ENV.FORCE_COLOR;
+delete ENV.TZ;
 const plain = (t) => String(t).replace(/\x1b\[[0-9;]*m/g, '');
 function sh(cmd, env = {}) {
   try { return plain(execSync(cmd + ' 2>&1', { cwd: PROJ, env: { ...ENV, ...env }, encoding: 'utf8', maxBuffer: 64 << 20 })); } catch (e) { return plain((e.stdout || '') + (e.stderr || '')); }
@@ -132,6 +133,7 @@ killPort(PORT);
 for (const f of fs.readdirSync(abs('storage'))) if (/\.sqlite3/.test(f)) fs.rmSync(abs('storage/' + f), { force: true });
 for (const f of ['log/development.log', 'log/test.log']) rm(f);
 fs.rmSync(abs('tmp/cache'), { recursive: true, force: true });
+fs.rmSync(abs('tmp/pids'), { recursive: true, force: true });   // a stopped server leaves its pid file
 for (const rel of [F.schedule, F.scheduleTest, F.job, F.jobTest, F.dashTest, F.reportTest]) rm(rel);
 write(F.recurring, V.recurringStart);
 write(F.dash, V.dashBug);
@@ -181,6 +183,7 @@ const PHASE = { n1: '07:53', fixed: '07:58', live: '08:01', scoped: '08:07', pdf
 const marks = [];   // [line index, real seconds of the day, video seconds of the day]
 const sod = (d = new Date()) => d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
 const mark = (key) => { OUT.server[key] = srvLines.length; const [h, m] = PHASE[key].split(':').map(Number); marks.push([srvLines.length, sod(), h * 3600 + m * 60]); };
+const serverStartMs = Date.now();
 const server = bg(['bin/rails', 'server', '-p', String(PORT)], { APP_NOW: T('07:52') }, srvLines);
 for (let i = 0; i < 120 && !srvLines.some((l) => /Listening on/.test(l)); i++) await wait(500);
 OUT.server.boot = srvLines.slice();
@@ -305,15 +308,15 @@ stop(jobs);
 killPort(PORT);
 // the clock in the server's "Started … at" lines → the video's day and time of each phase (the capture ran on another day)
 const hhmmss = (v) => [Math.floor(v / 3600), Math.floor(v / 60) % 60, v % 60].map((n) => String(n).padStart(2, '0')).join(':');
-OUT.server.lines = srvLines.map((l, i) => l.replace(/ at \d{4}-\d\d-\d\d (\d\d):(\d\d):(\d\d) \+0900/, (m, h, mi, se) => {
-  const mk = [...marks].reverse().find(([at]) => at <= i) || marks[0];
-  return ` at 2026-11-14 ${hhmmss(mk[2] + Math.max(0, +h * 3600 + +mi * 60 + +se - mk[1]))} +0900`;
+OUT.server.lines = srvLines.map((l) => l.replace(/ at (\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) ([+-]\d\d)(\d\d)/, (m, d, t, oh, om) => {
+  const ms = Date.parse(`${d}T${t}${oh}:${om}`);
+  return ` at 2026-11-14 ${hhmmss(7 * 3600 + 52 * 60 + Math.max(0, Math.round((ms - serverStartMs) / 1000)))} +0900`;
 }));
 OUT.tests.all = rtest('');
 log('ALL', /0 failures, 0 errors/.test(OUT.tests.all) ? 'passes' : 'UNEXPECTED:\n' + OUT.tests.all);
 OUT.git.status = git('status --short');
 git('add -A');
-OUT.git.commit = git('commit -m "点検日の計算（月末）・作業指示の自動生成と割り当て・ダッシュボードの N+1・報告の配信をお客様ごとに"', '2026-11-14T08:16:00');
+OUT.git.commit = git('commit -m "点検日の計算（月末）・作業指示の自動生成と割り当て・ダッシュボードの N+1・報告の配信をお客様ごとに"', '2026-11-14T07:58:00');
 OUT.git.log = git('log --oneline');
 log('git', OUT.git.commit.trim());
 

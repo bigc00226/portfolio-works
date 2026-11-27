@@ -1,0 +1,46 @@
+@page "/"
+@inject IHandyStore Store
+
+<PageTitle>卓の一覧 — 居酒屋みほん</PageTitle>
+
+<h1 class="title">卓の一覧</h1>
+<div class="tables">
+    @foreach (var t in tables)
+    {
+        var c = checks.FirstOrDefault(x => x.TableNo == t.No);
+        var w = c is null ? null : AllYouCanDrink.Window(c);
+        var cls = "tbl" + (c is null ? " free" : w is { } lo && Store.Now >= lo.LastOrder ? " lo" : " busy");
+        var href = "table/" + t.No;
+        var id = "t" + t.No;
+        <a class="@cls" href="@href" id="@id">
+            <b>@t.Name</b>
+            @if (c is null)
+            {
+                <span class="st">空席</span>
+                <small>@t.Seats 席</small>
+            }
+            else
+            {
+                <span class="st">@c.Guests 名・@Minutes(c.SeatedAt) 分</span>
+                <small>@Billing.Total(c.Lines).ToString("N0") 円</small>
+                @if (w is { } win)
+                {
+                    <span class="drink">飲み放題 LO @win.LastOrder.ToString("H:mm")<br />終了 @win.End.ToString("H:mm")</span>
+                }
+            }
+        </a>
+    }
+</div>
+
+@code {
+    IReadOnlyList<DiningTable> tables = [];
+    IReadOnlyList<Check> checks = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        tables = await Store.TablesAsync();
+        checks = await Store.OpenChecksAsync();
+    }
+
+    int Minutes(DateTime from) => (int)(Store.Now - from).TotalMinutes;
+}

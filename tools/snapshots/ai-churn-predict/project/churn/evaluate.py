@@ -20,20 +20,6 @@ def report(y, p):
     }
 
 
-def show(r):
-    return (f"テスト {r['n']:,} 人（解約 {r['churners']} 人・{r['churn_rate']:.1%}）\n"
-            f"  PR-AUC {r['pr_auc']:.3f}（ランダムなら {r['churn_rate']:.3f}）  上位 10% の再現率 {r['recall_top10']:.1%}")
-
-
-def gains(y, p, points=40):
-    """上位から順に連絡したとき、連絡した割合 → 見つけた解約者の割合"""
-    y = np.asarray(y)[np.argsort(-np.asarray(p), kind="stable")]
-    share = np.linspace(0, 1, points + 1)
-    return [[float(x), float(y[: int(round(len(y) * x))].sum() / y.sum())] for x in share]
-
-
-def calibration(y, p, bins=10):
-    """確率の順に 10 等分して、予測した確率の平均と実際の解約率"""
-    y, p = np.asarray(y), np.asarray(p)
-    order = np.argsort(p, kind="stable")
-    return [[float(p[i].mean()), float(y[i].mean())] for i in np.array_split(order, bins)]
+def show(r, label):
+    return (f"{label} {r['n']:>6,} 人（解約 {r['churners']} 人・{r['churn_rate']:.1%}）"
+            f"  PR-AUC {r['pr_auc']:.3f}  上位 10% の再現率 {r['recall_top10']:.1%}")

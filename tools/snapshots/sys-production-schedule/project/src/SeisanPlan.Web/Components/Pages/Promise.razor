@@ -1,0 +1,70 @@
+@page "/promise"
+@rendermode InteractiveServer
+@inject PlanService Plans
+@inject NavigationManager Nav
+
+<PageTitle>納期回答 — みほん製作所</PageTitle>
+
+<section class="card promise">
+    <header><h2>納期回答</h2><small>引合いの品目と数量から、いまの計画で納められる日を調べる（計画はまだ変えない）</small></header>
+    <div class="ask">
+        <label>
+            品目
+            <select @bind="itemCode">
+                @foreach (var i in items)
+                {
+                    <option value="@i.Code">@i.Code @i.Name（@i.Material）</option>
+                }
+            </select>
+        </label>
+        <label>
+            数量
+            <input type="number" min="1" @bind="qty" />
+        </label>
+        <button class="primary" @onclick="Ask">納期を調べる</button>
+    </div>
+    @if (result is not null)
+    {
+        <div class="answer">
+            <div class="due"><span>回答できる納期</span><b>@result.Due.ToString("M/d（ddd）", Ja)</b></div>
+            <div class="done"><span>完了予定</span><b>@result.Completion.ToString("M/d HH:mm")</b></div>
+            <div class="accept"><button class="primary" @onclick="Accept">この納期で受注する（@no）</button></div>
+        </div>
+        @if (result.Notes.Count > 0)
+        {
+            <div class="notes">
+                <h3>それより早い日は</h3>
+                <ul>
+                    @foreach (var n in result.Notes)
+                    {
+                        <li>@n</li>
+                    }
+                </ul>
+            </div>
+        }
+    }
+</section>
+
+@code {
+    static readonly CultureInfo Ja = new("ja-JP");
+
+    IReadOnlyList<Item> items = [];
+    string itemCode = "SH-20";
+    int qty = 50;
+    string no = "";
+    PromiseResult? result;
+
+    protected override async Task OnInitializedAsync() => items = await Plans.ItemsAsync();
+
+    async Task Ask()
+    {
+        no = await Plans.NextNoAsync();
+        result = await Plans.PromiseAsync(new Order { No = no, ItemCode = itemCode, Qty = qty, Due = DateOnly.MaxValue });
+    }
+
+    async Task Accept()
+    {
+        await Plans.AcceptAsync(new Order { No = no, ItemCode = itemCode, Qty = qty, Due = result!.Due });
+        Nav.NavigateTo($"/?order={no}");
+    }
+}

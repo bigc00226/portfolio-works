@@ -1,0 +1,6 @@
+/* app-condo-vote: the shared kit and shared/mobile/mobile.css; two emulators side by side (302's representative right,
+   the other co-owner left); the board's page in Chrome (image screens: Flutter web screenshots) */
+/* VS Code with the minimap off (editor.minimap.enabled: false): the docked editor is narrow beside the two emulators,
+   and the Dart lines need its full width */
+#win-code .vs-mini { display: none; }
+#win-code .vs-lines, #win-code .vs-hbar { right: 14px; }

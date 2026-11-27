@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_bars.html" import dbar, legend %}
+{% block title %}{{ f.name }}{% endblock %}
+{% block body %}
+<p class="crumb"><a href="/">概要</a> › {{ f.name }}</p>
+<section class="card">
+  <div class="card-h"><h2>{{ f.name }}<small>{% for v in f.variants %}{{ v.variant }}（{{ '{:,}'.format(v.price|int) }} 円）{% if not loop.last %}・{% endif %}{% endfor %}　レビュー {{ n }} 件</small></h2>{{ legend() }}</div>
+  <div class="aspects">
+  {% for a in aspects %}
+    <a class="row{{ ' on' if aspect == a else '' }}" href="/product/{{ f.id }}?aspect={{ a }}"><span class="name">{{ a }}</span>{{ dbar(sum[a][0], sum[a][1], scale, 220) }}</a>
+  {% endfor %}
+  </div>
+</section>
+<section class="card">
+  <div class="card-h"><h2>レビュー{% if aspect %}：{{ aspect }}{{ ' の否定' if sign == '-' else (' の肯定' if sign == '+' else '') }}（{{ rows|length }} 件）<a class="clear" href="/product/{{ f.id }}">すべて表示</a>{% else %}（{{ rows|length }} 件）{% endif %}</h2></div>
+  <ul class="reviews">
+  {% for r in rows %}
+    <li><div class="meta"><span class="stars">{{ '★' * r.rating }}<em>{{ '★' * (5 - r.rating) }}</em></span>{{ products[r.product_id].variant }}・{{ r.review_id }}</div>
+      <p>{{ r.text }}</p>
+      <div class="chips">{% for l in pred[r.review_id]|sort %}<span class="chip {{ 'p' if l.endswith('+') else 'n' }}">{{ l[:-1] }} {{ '肯定' if l.endswith('+') else '否定' }}</span>{% else %}<span class="chip none">観点なし</span>{% endfor %}</div></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endblock %}

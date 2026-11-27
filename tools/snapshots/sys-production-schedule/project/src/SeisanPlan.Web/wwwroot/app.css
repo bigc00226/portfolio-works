@@ -1,0 +1,114 @@
+:root {
+    --ink: #1f2933;
+    --muted: #6b7785;
+    --line: #dfe3e8;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --accent: #1f6feb;
+    --late: #d93025;
+    --ok: #1e8e3e;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 14px; color: var(--ink); background: var(--bg); }
+h1:focus { outline: none; }
+
+/* header */
+.top { display: flex; align-items: center; gap: 32px; height: 56px; padding: 0 28px; background: #22303c; color: #ffffff; }
+.top .brand { display: flex; align-items: center; gap: 10px; }
+.top .brand b { font-size: 17px; letter-spacing: .04em; }
+.top .brand span { color: #aab6c2; font-size: 13px; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { color: #d6dee6; text-decoration: none; padding: 8px 14px; border-radius: 6px; }
+.top nav a.active { background: #3a4b5b; color: #ffffff; }
+.top .clock { margin-left: auto; color: #aab6c2; font-size: 13px; }
+main { padding: 18px 28px 40px; }
+
+/* numbers at the top */
+.kpis { display: flex; gap: 14px; margin-bottom: 14px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 18px; min-width: 190px; display: flex; align-items: baseline; gap: 6px; }
+.kpi span { color: var(--muted); font-size: 13px; margin-right: 8px; }
+.kpi b { font-size: 24px; font-weight: 600; }
+.kpi small { color: var(--muted); }
+.kpi.warn b { color: var(--late); }
+.kpi.ok b { color: var(--ok); }
+
+/* cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 16px; margin-bottom: 14px; }
+.card > header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.card h2 { font-size: 16px; margin: 0; }
+.card header small { color: var(--muted); }
+.pager { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+button { font: inherit; border: 1px solid #c9d0d8; background: #ffffff; color: var(--ink); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+button:disabled { color: #b8c0c8; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; padding: 8px 18px; font-weight: 600; }
+button.link { border: none; background: none; color: var(--accent); padding: 0; }
+
+/* the Gantt chart (SVG) */
+.gantt { display: block; font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+.gantt .day-head { fill: #f7f8fa; }
+.gantt .day-label { font-size: 13px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.gantt .tick { font-size: 10px; fill: #8a95a1; text-anchor: middle; }
+.gantt .day-line { stroke: #c3cad2; stroke-width: 1; }
+.gantt .row-bg { fill: #ffffff; }
+.gantt .row-bg.alt { fill: #fafbfc; }
+.gantt .m-code { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.gantt .m-name { font-size: 11px; fill: var(--muted); }
+.gantt .bk rect.run { stroke: rgba(0, 0, 0, .28); stroke-width: .6; }
+.gantt .bk rect.setup { opacity: .8; }
+.gantt .bk.late rect.run, .gantt .bk.late rect.setup { stroke: var(--late); stroke-width: 2.2; }
+.gantt .bk.hl rect.run, .gantt .bk.hl rect.setup { stroke: #111111; stroke-width: 2.6; }
+.gantt .bk-label { font-size: 11px; font-weight: 600; fill: #ffffff; pointer-events: none; }
+.legend { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+.lg { display: inline-block; width: 16px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 5px 0 14px; }
+.lg:first-child { margin-left: 0; }
+.lg.s45c { background: #3d7bd9; }
+.lg.ss400 { background: #2a9bb5; }
+.lg.sus { background: #8a63c9; }
+.lg.al { background: #3fa66a; }
+.lg.setup { background: repeating-linear-gradient(45deg, #3d7bd9 0 3px, #a9c4ec 3px 6px); }
+.lg.off { background: repeating-linear-gradient(45deg, #eef0f3 0 4px, #d5dae1 4px 6px); }
+.lg.late { background: #ffffff; border: 2px solid var(--late); }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+thead th { font-size: 12px; color: var(--muted); font-weight: 600; background: #f7f8fa; }
+td small, th small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.num { text-align: right; }
+.load td { text-align: center; width: 13%; }
+.load td b { display: block; font-size: 15px; }
+.load td small { margin: 0; font-size: 11px; }
+.load td.low { background: #f1f8f1; }
+.load td.mid { background: #dcefdc; }
+.load td.high { background: #fbeccb; }
+.load td.full { background: #f9d6d2; }
+.orders tr.late td { background: #fdeeec; }
+.orders tr.hl td { background: #e8f0fe; }
+.orders .no { font-family: Consolas, "Courier New", monospace; }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 12px; }
+.tag.late { background: var(--late); color: #ffffff; }
+.tag.ok { background: #e6f4ea; color: var(--ok); }
+
+/* 納期回答 */
+.promise .ask { display: flex; align-items: flex-end; gap: 16px; margin: 10px 0 18px; }
+.promise label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.promise select, .promise input { font: inherit; font-size: 15px; padding: 7px 10px; border: 1px solid #c3cad2; border-radius: 6px; color: var(--ink); background: #ffffff; }
+.promise select { min-width: 330px; }
+.promise input { width: 120px; }
+.answer { display: flex; align-items: center; gap: 40px; padding: 16px 22px; border: 1px solid #b9d3f7; background: #f2f7ff; border-radius: 10px; }
+.answer span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.answer .due b { font-size: 30px; color: var(--accent); }
+.answer .done b { font-size: 18px; }
+.answer .accept { margin-left: auto; }
+.notes { margin-top: 14px; }
+.notes h3 { font-size: 13px; color: var(--muted); margin: 0 0 6px; font-weight: 600; }
+.notes ul { margin: 0; padding-left: 20px; }
+.notes li { margin: 4px 0; color: var(--late); }
+.loading { color: var(--muted); }
+
+/* the template's error UI */
+.blazor-error-boundary { background: #b32121; padding: 1rem 1rem 1rem 3.7rem; color: white; }
+.blazor-error-boundary::after { content: "An error has occurred." }

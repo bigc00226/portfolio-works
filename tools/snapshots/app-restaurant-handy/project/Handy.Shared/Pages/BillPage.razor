@@ -1,0 +1,54 @@
+@page "/table/{No:int}/bill"
+@inject IHandyStore Store
+
+<PageTitle>会計 卓 @No — 居酒屋みほん</PageTitle>
+
+@if (check is not null)
+{
+    <h1 class="title">会計 <small>卓 @No・@check.Guests 名</small></h1>
+    <section class="bill">
+        @for (var i = 0; i < check.Lines.Count; i++)
+        {
+            var k = i;
+            var l = check.Lines[k];
+            var amount = (l.Price * l.Qty).ToString("N0");
+            <label class="line">
+                <input type="checkbox" checked="@separate.Contains(k)" @onchange="() => Toggle(k)" />
+                <span>@l.Name × @l.Qty</span>
+                <b>@amount</b>
+            </label>
+        }
+        <p class="total">合計 <b>@Billing.Total(check.Lines).ToString("N0") 円</b>（税込）</p>
+        @if (separate.Count > 0)
+        {
+            <p class="sep">別会計（チェックした品）<b>@SeparateTotal.ToString("N0") 円</b></p>
+        }
+    </section>
+    <SplitBill Total="RestTotal" People="people" PeopleChanged="p => people = p" />
+    <nav class="foot">
+        <a href="@BackHref">注文に戻る</a>
+        <a href="">卓の一覧</a>
+    </nav>
+}
+
+@code {
+    [Parameter] public int No { get; set; }
+    Check? check;
+    int people;
+    readonly HashSet<int> separate = [];
+    string BackHref => $"table/{No}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        check = await Store.CheckAsync(No);
+        people = check?.Guests ?? 1;
+    }
+
+    void Toggle(int k)
+    {
+        if (!separate.Remove(k)) separate.Add(k);
+    }
+
+    int SeparateTotal => separate.Sum(k => check!.Lines[k].Price * check.Lines[k].Qty);
+    int RestTotal => Billing.Total(check!.Lines) - SeparateTotal;
+}

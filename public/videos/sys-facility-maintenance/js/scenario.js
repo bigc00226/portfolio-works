@@ -62,6 +62,8 @@
   const SCHEDULE_REST = '\n' + SB.slice(OCC_END + 1).join('\n');
   const DAY_IN = ['', ...between(A.schedule, '  # 31 日のような', '  end')];
   const INCLUDES = lines(A.dash).filter((l) => l.includes('.includes('));
+  const JB = lines(A.job), JB_AT = JB.findIndex((l) => l.startsWith('    InspectionPlan.includes')), JB_END = JB.indexOf('    end', JB_AT);
+  const JOB_HEAD = JB.slice(0, JB_AT).join('\n') + '\n', JOB_LOOP = JB.slice(JB_AT, JB_END + 1), JOB_REST = '\n' + JB.slice(JB_END + 1).join('\n');
   const RB = lines(A.reportBug);
   const CB_AT = RB.findIndex((l) => l.startsWith('  after_create_commit'));
   const CALLBACK = RB.slice(CB_AT, RB.lastIndexOf('end'));
@@ -87,8 +89,11 @@
     if (/^=> |^\* |^Puma |^Use Ctrl-C/.test(l)) return `<span class="tdim">${e}</span>`;
     return e;
   };
-  const out = (t) => String(t).replace(/^\n+/, '').replace(/\n+$/, '').split('\n').map(colour);
-  const srv = (from, to) => O.server.lines.slice(O.server[from], O.server[to]).map(colour);
+  // the technicians' names (fictional, but people's names) blurred where the server log shows the office's rows
+  const NAMES = /(北村 健一|北原 由美|北野 翔|南田 浩二|南雲 彩|南部 誠)/g;
+  const blur = (h) => h.replace(NAMES, '<span class="pii">$1</span>');
+  const out = (t) => String(t).replace(/^\n+/, '').replace(/\n+$/, '').split('\n').map((l) => blur(colour(l)));
+  const srv = (from, to) => O.server.lines.slice(O.server[from], O.server[to]).map((l) => blur(colour(l)));
 
   /* ------------------------------------------------------------------ helpers */
   const R = (el, pad = 0) => () => { const e = typeof el === 'function' ? el() : el; if (!e) return null; const r = screenRect(e); return { left: r.left - pad, top: r.top - pad, width: r.width + pad * 2, height: r.height + pad * 2 }; };
@@ -139,7 +144,7 @@
   async function replaceAll(path, text) {
     const n = Code.files[path].lines.length;
     await Code.selectLines(0, n - 1);
-    await Code.paste(text.replace(/\n$/, ''));
+    await Code.paste(text);
   }
   const show0 = Code.show.bind(Code);
   Code.show = function (path, o) { const r = show0(path, o); if (/\.erb$/.test(path)) $('#vsLang').textContent = 'ERB'; return r; };
@@ -202,13 +207,19 @@
       await Code.reveal(i, 400);
       await hover(Code.lineEl(i), 600, { ax: 0.3 });
       Issue.ok(linesRect(i, i + extra, 1180), label);
-      await hold(1300);
+      await hold(1800);
       Issue.hide();
     }
     Caption.set('モデル・技術者の割り当て・画面・報告書 PDF はできている。きょうは点検日の計算から');
     await Code.openFile('app/models/technician_assigner.rb', { top: 0 });
     Issue.ok(linesRect(0, 0, 1180), '割り当ての決まり（できている）');
     await hold(1500);
+    const q = Code.findLine(/qualified\?/);
+    if (q >= 0) { Issue.ok(linesRect(q, q, 1150), '資格があって、担当地区のビル'); await hold(2000); }
+    const ab = Code.findLine(/absent\?/);
+    if (ab >= 0) { Issue.ok(linesRect(ab, ab, 1150), 'その日に休み・1 日の上限 → 除く'); await hold(2000); }
+    const mb = Code.findLine(/min_by/);
+    if (mb >= 0) { Issue.ok(linesRect(mb, mb, 1150), '件数の少ない人（同じなら id の順）'); await hold(2000); }
     Issue.hide();
     await collapse('docs');
   });
@@ -225,18 +236,22 @@
     await Code.save();
     check(P.schedule, A.scheduleBug, 'schedule-bug');
     const fi = Code.findLine(/when "fire"/);
-    if (fi >= 0) { await Code.reveal(fi, 400); Issue.ok(linesRect(fi, fi, 1100), '6 か月ごと（12 か月ごとの回は総合点検）'); await hold(1600); Issue.hide(); }
+    if (fi >= 0) { await Code.reveal(fi, 400); Issue.ok(linesRect(fi, fi, 1100), '6 か月ごと（12 か月ごとの回は総合点検）'); await hold(2000); Issue.hide(); }
     skip('07:37');
     Caption.set('テスト（Minitest）：毎月 15 日・毎月 31 日・消防用設備等');
+    await Code.expand('test');
     await Code.newFile(P.scheduleTest);
     await Code.paste(A.scheduleTest);
     await Code.save({ noStatus: true });
     check(P.scheduleTest, A.scheduleTest, 'schedule-test');
+    await collapse('test');
+    const t31 = Code.findLine(/毎月 31 日/);
+    if (t31 >= 0) { await Code.reveal(t31, 400); Issue.ok(linesRect(t31, t31 + 1, 1150), '11/30・12/31・1/31・2/28 のはず'); await hold(2000); Issue.hide(); }
     await Code.panel(true, { tall: true });
     await Term.run('bin/rails test test/models/inspection_schedule_test.rb', out(O.tests.t1), { gap: 26 });
     await termScroll(/^Failure:/, 600, 0);
     Caption.issue('月末の点検', '「毎月 31 日」が 11 月（30 日まで）と 2 月に出ない');
-    Issue.show(termRect(/^\s*Expected:/, /^\s*Actual:/), '11/30・2/28 がない');
+    Issue.show(termRect(/^-\[/, /^\+\[/), '11/30・2/28 がない');
     await hold(2400);
     Issue.hide();
     Term.render('<span class="caret"></span>');
@@ -249,7 +264,6 @@
     Issue.hide();
     await Code.selectLines(nx, nx + 1);
     await Code.type(K.codeScript(['      date = day_in(first)'], JA), { kps: 18 });
-    await typeBelow('    (0..).lazy', [], {});
     const me = Code.findLine(/^    \(0\.\.\)\.lazy/) + 1;
     await Code.clickAt(me, Code.files[P.schedule].lines[me].length);
     await Code.type(K.codeScript(DAY_IN, JA, { after: '  end' }), { kps: 18 });
@@ -268,7 +282,9 @@
     skip('07:41');
     Caption.set('毎朝 6 時のジョブ：30 日ぶんの作業指示（2 回動いても重ならない）と割り当て');
     await Code.newFile(P.job);
-    await Code.paste(A.job);
+    await Code.paste(JOB_HEAD);
+    await Code.type(K.codeScript(JOB_LOOP, JA), { kps: 18 });
+    await Code.paste(JOB_REST);
     await Code.save({ noStatus: true });
     check(P.job, A.job, 'job');
     const cf = Code.findLine(/create_or_find_by!/);
@@ -285,12 +301,14 @@
     check(P.recurring, A.recurring, 'recurring');
     const sc = Code.findLine(/every day at 6am/);
     Issue.ok(linesRect(sc - 2, sc, 1100), '毎朝 6 時（Solid Queue の定期タスク）');
-    await hold(1600);
+    await hold(2000);
     Issue.hide();
+    await Code.expand('test');
     await Code.newFile(P.jobTest);
     await Code.paste(A.jobTest);
     await Code.save({ noStatus: true });
     check(P.jobTest, A.jobTest, 'job-test');
+    await collapse('test');
     await Term.run('bin/rails test test/jobs test/models/technician_assigner_test.rb', out(O.tests.t3), { gap: 26 });
     skip('07:47');
     Caption.set('Solid Queue を起動（Windows ではプロセスを分けない async モード）して、ジョブを入れる');
@@ -319,9 +337,10 @@
     Browser.loading('office', true);
     await page('office', 'office-1');
     Browser.loading('office', false);
-    await hover(WE('office', 'table.orders tbody'), 1100, { ay: 0.3 });
+    await hover(WE('office', 'table.orders tbody'), 1600, { ay: 0.3 });
+    await hover(WE('office', 'table.orders tbody'), 1400, { ay: 0.7 });
     Issue.ok(R(WE('office', 'tr:has(.st.warn)'), 2), '未割当：資格のある人がその日は休み');
-    await hold(1800);
+    await hold(2200);
     Issue.hide();
     await Win.switchTo('code');
     await TermTabs.out('server', srv('n1', 'n1end'), { gap: 4 });
@@ -332,13 +351,15 @@
     Issue.hide();
     Caption.set('テスト：作業指示が増えても SQL の数は同じ');
     await TermTabs.show('sh');
+    await Code.expand('test');
     await Code.newFile(P.dashTest);
     await Code.paste(A.dashTest);
     await Code.save({ noStatus: true });
     check(P.dashTest, A.dashTest, 'dash-test');
+    await collapse('test');
     await Term.run('bin/rails test test/controllers/dashboard_controller_test.rb', out(O.tests.t4), { gap: 24 });
     Issue.show(termRect(/^\s*Expected:/, /^\s*Actual:/), '1 件 → 6 件で SQL が増える');
-    await hold(1800);
+    await hold(2200);
     Issue.hide();
     Term.render('<span class="caret"></span>');
     Caption.set('関連をまとめて読む（includes）');
@@ -347,7 +368,6 @@
     await Code.save();
     check(P.dash, A.dash, 'dash-fix');
     await Term.run('bin/rails test test/controllers/dashboard_controller_test.rb', out(O.tests.t5), { gap: 28 });
-    skip('07:58');
     await Win.switchTo('browser');
     await page('office', 'office-2');
     await Win.switchTo('code');
@@ -355,20 +375,19 @@
     await TermTabs.out('server', srv('fixed', 'fixedEnd'), { gap: 30 });
     Caption.fixed('何行あっても SQL は 6 回（作業指示＋関連ごとに 1 回）');
     Issue.ok(termRect(/^Completed 200/), (O.server.lines.slice(O.server.fixed, O.server.fixedEnd).join('\n').match(/\(\d+ queries/) || [''])[0] + '）');
-    await hold(1800);
+    await hold(2200);
     Issue.hide();
   });
 
   /* 5 — the field report, live: the other customer's page too → a stream per customer */
   scene('live', async () => {
     Caption.step(5);
-    skip('08:01');
     Caption.set('報告したら、事務所とお客様の画面にすぐ出す（Turbo Streams）');
     await TermTabs.show('sh');
     await Code.openFile(P.report, { top: 0 });
-    const v = Code.findLine(/validates :result/);
-    await Code.clickAt(v, Code.files[P.report].lines[v].length);
-    await Code.type(K.codeScript(['', ...CALLBACK], JA, { after: Code.files[P.report].lines[v] }), { kps: 19 });
+    const v = Code.findLine(/validates :result/) + 1;   // the blank line before the class's end
+    await Code.clickAt(v, 0);
+    await Code.type(K.codeScript(CALLBACK, JA, { after: '' }), { kps: 19 });
     await Code.save();
     check(P.report, A.reportBug, 'report-bug');
     await Code.openFile(P.dashView, { top: 0 });
@@ -392,13 +411,15 @@
     Win.open('emu');
     await phone('tech-1', { anim: 'fade' });
     await tap('報告する', 'tech-form', { anim: 'push', touch: true });
-    await Phone.tap('css:textarea');
+    await Phone.hover('css:fieldset.results', 900);
+    await Phone.tap('css:[data-demo-input="note"]');
     await D.typeInto(Phone.snap.typeInto('note'), K.codeScript(['フィルターを清掃・2 枚交換'], JA), { kps: 14 });
     await tap('css:select', 'tech-form-filled', { after: 500 });
-    await tap('報告する', 'tech-done', { touch: true, after: 300 });
+    await Phone.hover('css:.usage', 1200);
+    await tap('css:input[type=submit]', 'tech-done', { touch: true, after: 300 });
     await page('office', 'office-4');
     Issue.ok(R(WE('office', 'tr:has(.st.done)'), 2), '完了（すぐに反映）');
-    await hold(1600);
+    await hold(2000);
     Issue.hide();
     await page('pa', 'portalA-2');
     await hover(WE('pa', '#reports li'), 900);
@@ -410,18 +431,21 @@
     await Win.switchTo('code');
     await TermTabs.show('server');
     await TermTabs.out('server', srv('live', 'liveEnd'), { gap: 6 });
+    await termScroll(/Broadcasting to portal/, 700, 3);
     Issue.show(termRect(/Broadcasting to portal/), '全員が同じ "portal" を購読');
     await hold(2000);
     Issue.hide();
     Caption.set('テスト：報告は、そのビルのお客様の画面にだけ届く');
     await TermTabs.show('sh');
+    await Code.expand('test');
     await Code.newFile(P.reportTest);
     await Code.paste(A.reportTest);
     await Code.save({ noStatus: true });
     check(P.reportTest, A.reportTest, 'report-test');
+    await collapse('test');
     await Term.run('bin/rails test test/models/report_test.rb', out(O.tests.t6), { gap: 24 });
     Issue.show(termRect(/^Failure:/, /^\s*Expected|but|broadcast/i), 'お客様の stream に届いていない');
-    await hold(1800);
+    await hold(2200);
     Issue.hide();
     Term.render('<span class="caret"></span>');
     Caption.set('お客様ごとの stream（署名つきの名前）で配信・購読する');
@@ -434,39 +458,38 @@
     await Code.save();
     check(P.portalView, A.portalView, 'portal-view-fix');
     await Term.run('bin/rails test test/models/report_test.rb', out(O.tests.t7), { gap: 28 });
-    skip('08:07');
     Caption.set('もう一度：南区の技術者が、みほん町商事のビルを報告');
     await Win.switchTo('browser');
     await page('pa', 'portalA-3');
     await page('pb', 'portalB-3');
     await phone('tech2-1', { anim: 'fade' });
     await tap('報告する', 'tech2-form', { anim: 'push', touch: true });
-    await tap('報告する', 'tech2-done', { touch: true, after: 300 });
+    await tap('css:input[type=submit]', 'tech2-done', { touch: true, after: 300 });
     await page('pb', 'portalB-4');
     Caption.fixed('みほん町商事の画面にだけ届き、サンプル不動産の画面には出ない');
     Issue.ok(R(WE('pb', '#reports li'), 3), 'みほん町商事のビル');
-    await hold(1600);
+    await hold(2000);
     await page('pa', 'portalA-4');
     Issue.ok(R(WE('pa', '#reports'), 3), '変わらない');
-    await hold(1600);
+    await hold(2000);
     Issue.hide();
     await Win.switchTo('code');
     await TermTabs.show('server');
     await TermTabs.out('server', srv('scoped', 'scopedEnd'), { gap: 6 });
+    await termScroll(/Broadcasting to \S+:portal/, 700, 3);
     Issue.ok(termRect(/Broadcasting to \S+:portal/), 'お客様ごとの stream');
-    await hold(1600);
+    await hold(2000);
     Issue.hide();
   });
 
   /* 6 — the report PDF */
   scene('pdf', async () => {
     Caption.step(6);
-    skip('08:12');
     Caption.set('月ごとの点検報告書（PDF）：Prawn と BIZ UDPゴシック（OFL）');
     await Code.openFile('app/pdfs/inspection_report_pdf.rb', { top: 0 });
     const ff = Code.findLine(/font_families\.update/);
     Issue.ok(linesRect(ff, ff + 1, 1150), '日本語のフォント（app/assets/fonts）');
-    await hold(1600);
+    await hold(2000);
     Issue.hide();
     await Win.switchTo('browser');
     await tabTo('pa');
@@ -474,14 +497,14 @@
     await Browser.typeUrl('localhost:3000/buildings/1/inspection_report?month=2026-11', { after: 100 });
     Browser.nav('pdf', { title: 'tenken-1-202611.pdf', url: 'http://localhost:3000/buildings/1/inspection_report?month=2026-11', page: 'pdf', fav: 'dev' });
     await hover($('#pdfPage img'), 1600, { ax: 0.45, ay: 0.3 });
-    await hover($('#pdfPage img'), 2000, { ax: 0.5, ay: 0.55 });
+    await hover($('#pdfPage img'), 2400, { ax: 0.5, ay: 0.55 });
+    await hover($('#pdfPage img'), 2200, { ax: 0.3, ay: 0.82 });
     await hold(1200);
   });
 
   /* 7 — tests, commit */
   scene('done', async () => {
     Caption.step(7);
-    skip('08:15');
     Caption.set('最後にすべてのテストを実行して、コミット');
     await Win.switchTo('code');
     await TermTabs.show('sh');
@@ -489,7 +512,6 @@
     Issue.ok(termRect(/runs, .*0 failures/), 'すべて成功');
     await hold(1200);
     Issue.hide();
-    skip('08:16');
     await Term.run('git status --short', out(O.git.status), { kps: 16, gap: 40 });
     await Term.run('git add -A', [], { kps: 16 });
     await Term.run(COMMIT, out(O.git.commit), { kps: 18 });
@@ -502,7 +524,7 @@
     await Win.switchTo('browser');
     await tabTo('office');
     await hover(WE('office', 'table.orders'), 1200, { ay: 0.2 });
-    await wait(4200);
+    await wait(6200);
     Caption.hide();
   });
 

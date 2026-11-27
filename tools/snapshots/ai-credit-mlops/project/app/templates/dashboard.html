@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>後払い審査 API — モデルの運用</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark">審</span>後払い審査 API<span class="sub">モデルの運用</span></div>
+  <div class="mode">配信の方式
+    {% if cfg.mode == "canary" %}<b class="pill canary">カナリア {{ (cfg.canary_share * 100) | round | int }}%</b>
+    {% elif cfg.mode == "shadow" %}<b class="pill shadow">シャドー</b>
+    {% else %}<b class="pill">champion のみ</b>{% endif %}
+  </div>
+</header>
+<main>
+  <h2>モデル <small>MLflow のモデルレジストリ：credit-scoring</small></h2>
+  <div class="versions">
+    {% for v in versions %}
+    <div class="ver{% for a in v.aliases %} as-{{ a }}{% endfor %}">
+      <div class="num">version {{ v.version }}</div>
+      <div>{% for a in v.aliases %}<span class="alias {{ a }}">@{{ a }}</span>{% else %}<span class="alias none">別名なし</span>{% endfor %}</div>
+      <dl><dt>モデル</dt><dd>{{ v.model }}</dd><dt>AUC</dt><dd>{{ "%.3f" | format(v.auc) }}</dd><dt>KS</dt><dd>{{ "%.3f" | format(v.ks) }}</dd><dt>データ</dt><dd>{{ v.until }} より前</dd></dl>
+      {% if v.reason != "manual" %}<div class="why">きっかけ {{ v.reason }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if n %}
+  <h2>申込と判定 <small>{{ period }}・{{ "{:,}".format(n) }} 件</small></h2>
+  <div class="row">
+    <figure class="panel wide">
+      <figcaption>日ごとの申込と、判定したモデル<span class="key"><i class="c1"></i>champion<i class="c2"></i>challenger</span></figcaption>
+      {{ daily }}
+    </figure>
+    <div class="panel grow">
+      <table>
+        <thead><tr><th>判定したモデル</th><th>件数</th><th>承認率</th><th>PD の平均</th></tr></thead>
+        <tbody>
+        {% for m, k, ok, p in by_model %}<tr><td>{{ m }}</td><td>{{ "{:,}".format(k) }}</td><td>{{ "%.1f%%" | format(ok * 100) }}</td><td>{{ "%.3f" | format(p) }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      {% if agree is not none %}<p class="note">シャドー：challenger の判定が champion と同じ <b>{{ "%.1f%%" | format(agree * 100) }}</b>（{{ "{:,}".format(n_both) }} 件）</p>{% endif %}
+      {% if repeat %}<p class="note">カナリア：同じ申込者が 2 回以上 {{ repeat }} 人 → モデルが変わった人 <b>{{ mixed }} 人</b></p>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if drift %}
+  <h2>ドリフト（PSI）<small>本番 {{ drift.from }}〜{{ drift.to }} の {{ "{:,}".format(drift.n) }} 件 ／ 基準：champion（version {{ drift.champion }}）の学習データ</small><span class="key"><i class="g"></i>基準<i class="c1"></i>本番</span></h2>
+  <div class="drift">
+    {% for col, f in drift.features.items() %}
+    <figure class="panel">
+      <figcaption>{{ labels[col] }}<b class="lvl {{ 'hi' if f.psi >= 0.25 else 'mid' if f.psi >= 0.1 else 'ok' }}">PSI {{ "%.3f" | format(f.psi) }} {{ f.level }}</b></figcaption>
+      {{ bins[col] }}
+    </figure>
+    {% endfor %}
+  </div>
+  {% if drift.trigger %}
+  <div class="trigger">再学習のトリガー：{{ labels[drift.trigger.feature] }} の PSI {{ "%.2f" | format(drift.trigger.psi) }} ≥ 0.25 → {{ drift.trigger.until }} より前の結果で学習し、version {{ drift.trigger.version }}（AUC {{ "%.3f" | format(drift.trigger.auc) }}）を登録。別名はまだ付けない（シャドーで確かめてから challenger に）</div>
+  {% else %}
+  <div class="trigger calm">再学習のトリガー：なし（どの列も PSI 0.25 未満）</div>
+  {% endif %}
+  {% endif %}
+</main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* オーダー端末（スマホの幅）— Web アプリと MAUI アプリ（BlazorWebView）で共通 */
+:root { --ink: #1f2328; --muted: #6a737d; --line: #e3e6ea; --bg: #f5f3ef; --accent: #b5361d; --night: #23272f; --ok: #1a7f37; --warn: #b26b00; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Noto Sans JP", "Yu Gothic UI", "Meiryo", Roboto, sans-serif; font-size: 15px; color: var(--ink); background: var(--bg); }
+h1:focus { outline: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 1px solid #cfd4da; background: #ffffff; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; background: var(--night); color: #ffffff; }
+.bar .shop { font-weight: 700; font-size: 17px; letter-spacing: .05em; }
+.bar .term { margin-left: auto; font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #3b414c; }
+.bar .now { font-size: 13px; color: #c9ced6; }
+.page { padding: 12px 12px 76px; }
+.title { font-size: 19px; margin: 4px 2px 12px; }
+.title small { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+
+/* 卓の一覧 */
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tbl { display: flex; flex-direction: column; gap: 3px; min-height: 104px; padding: 10px 12px; border-radius: 12px; background: #ffffff; border: 1px solid var(--line); }
+.tbl b { font-size: 16px; }
+.tbl .st { font-size: 13px; }
+.tbl small { color: var(--muted); font-size: 12px; }
+.tbl.busy { border-left: 6px solid var(--accent); }
+.tbl.lo { border-left: 6px solid var(--warn); background: #fff7e6; }
+.tbl.free { color: #9aa1a9; background: #fbfbfa; }
+.tbl .drink { margin-top: auto; font-size: 12px; color: var(--accent); font-weight: 600; line-height: 1.45; }
+
+/* 卓：注文 */
+.head .drink { margin: -6px 2px 10px; font-size: 13px; color: var(--accent); font-weight: 600; }
+.head .start { width: 100%; margin-bottom: 10px; background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 700; }
+.cats { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+.cats button { flex: none; border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.cats button.on { background: var(--night); border-color: var(--night); color: #ffffff; }
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.menu .item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 62px; text-align: left; }
+.menu .item b { font-size: 14px; }
+.menu .item span { font-size: 12px; color: var(--muted); }
+.cart, .ordered, .bill, .split { margin-top: 14px; padding: 10px 12px; background: #ffffff; border-radius: 12px; border: 1px solid var(--line); }
+.cart { border-color: var(--accent); }
+h2 { font-size: 14px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+h2 small { font-weight: 400; margin-left: 6px; }
+.line { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f1f3; font-size: 14px; }
+.line:last-of-type { border-bottom: none; }
+.line > span { flex: 1; }
+.line .qty { width: 36px; padding: 4px 0; }
+.line.done small { color: var(--muted); font-size: 11px; min-width: 86px; text-align: right; }
+.send { width: 100%; margin-top: 8px; background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 700; padding: 11px; }
+.toast { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #e7f5ec; color: var(--ok); font-size: 13px; }
+.toast.warn { background: #fff4e0; color: var(--warn); }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: #ffffff; border-top: 1px solid var(--line); }
+.foot a { flex: 1; padding: 14px 0; text-align: center; font-size: 14px; font-weight: 600; }
+.foot a + a { border-left: 1px solid var(--line); }
+.empty { color: var(--muted); }
+.seat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+/* 伝票の印刷プレビュー（58 mm のレシート） */
+.slip { width: 260px; margin: 0 auto 14px; padding: 12px 14px 16px; background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); font-family: "BIZ UDGothic", "MS Gothic", monospace; }
+.slip header { display: flex; justify-content: space-between; border-bottom: 2px dashed #9aa1a9; padding-bottom: 6px; font-size: 16px; }
+.slip .meta { margin: 6px 0; font-size: 12px; color: var(--muted); }
+.slip pre { margin: 0; font: inherit; font-size: 15px; line-height: 1.7; white-space: pre-wrap; }
+.slip.drink header b::before { content: "🍺 "; }
+.slip.kitchen header b::before { content: "🍳 "; }
+
+/* 会計・割り勘 */
+.bill .line input { width: 18px; height: 18px; }
+.bill .total { margin: 10px 0 0; font-size: 15px; text-align: right; }
+.bill .total b { font-size: 20px; }
+.bill .sep { margin: 4px 0 0; text-align: right; color: var(--muted); font-size: 13px; }
+.split .people { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px 0 8px; }
+.split .people b { font-size: 18px; }
+.shares { list-style: none; margin: 0; padding: 0; }
+.shares li { display: flex; justify-content: space-between; padding: 5px 2px; border-bottom: 1px solid #f0f1f3; font-size: 14px; }
+.split-sum { margin: 10px 0 0; text-align: right; font-size: 14px; }
+.split-sum.ok { color: var(--ok); }
+.split-sum.ng { color: #c62828; font-weight: 700; }
+
+/* the template's error UI and validation */
+.blazor-error-boundary { background: #b32121; padding: 1rem 1rem 1rem 3.7rem; color: white; }
+.blazor-error-boundary::after { content: "An error has occurred." }
+.status-bar-safe-area { display: none; }

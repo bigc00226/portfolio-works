@@ -1,0 +1,9 @@
+{% macro dbar(pos, neg, scale, w=60) -%}
+<span class="db" title="肯定 {{ pos }} 件・否定 {{ neg }} 件" style="--w:{{ w }}px">
+  <span class="db-n">{% if neg %}<b>{{ neg }}</b><i style="width:{{ '%.1f' % (neg / scale * w) }}px"></i>{% endif %}</span>
+  <span class="db-p">{% if pos %}<i style="width:{{ '%.1f' % (pos / scale * w) }}px"></i><b>{{ pos }}</b>{% endif %}</span>
+</span>
+{%- endmacro %}
+{% macro legend() -%}
+<span class="legend"><span><i class="sw-p"></i>肯定</span><span><i class="sw-n"></i>否定</span></span>
+{%- endmacro %}

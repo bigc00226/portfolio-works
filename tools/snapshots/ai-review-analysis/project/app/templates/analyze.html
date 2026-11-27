@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}新しいレビューを分析{% endblock %}
+{% block body %}
+<section class="card">
+  <div class="card-h"><h2>新しいレビューを分析</h2></div>
+  <form method="post" action="/analyze" class="ask">
+    <textarea name="text" id="text" rows="4" placeholder="レビューの文を入力">{{ text }}</textarea>
+    <button type="submit" id="go">分析する</button>
+  </form>
+</section>
+{% if result %}
+<section class="card">
+  <div class="card-h"><h2>観点ごとの確率<small>しきい値 {{ th }} 以上をラベルに</small></h2><span class="legend"><span><i class="sw-p"></i>肯定</span><span><i class="sw-n"></i>否定</span></span></div>
+  <div class="probs">
+  {% for x in result %}
+    <div class="prob" title="{{ x.aspect }}：肯定 {{ '%.2f' % x.pos }}・否定 {{ '%.2f' % x.neg }}">
+      <span class="name">{{ x.aspect }}</span>
+      <span class="pb n"><i style="width:{{ '%.1f' % (x.neg * 100) }}%"></i><u style="right:{{ th * 100 }}%"></u></span>
+      <span class="pb p"><i style="width:{{ '%.1f' % (x.pos * 100) }}%"></i><u style="left:{{ th * 100 }}%"></u></span>
+      <span class="val">{{ '%.2f' % x.neg }} / {{ '%.2f' % x.pos }}</span>
+    </div>
+  {% endfor %}
+  </div>
+  <div class="chips big">{% for l in found %}<span class="chip {{ 'p' if l.endswith('+') else 'n' }}">{{ l[:-1] }} {{ '肯定' if l.endswith('+') else '否定' }}</span>{% else %}<span class="chip none">観点なし</span>{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

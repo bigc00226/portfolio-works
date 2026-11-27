@@ -34,6 +34,7 @@ type result struct {
 	class, qty, status int
 	seats              []string
 	took               time.Duration
+	err                error
 }
 
 func main() {
@@ -41,8 +42,9 @@ func main() {
 	pay := flag.Bool("pay", false, "仮押さえできた人は支払う")
 	api := flag.String("url", "http://localhost:4740", "販売 API")
 	payURL := flag.String("payurl", "http://localhost:4743", "サンプルペイ")
+	conns := flag.Int("conns", 200, "同時に開く接続の上限（Windows の接続の待ち行列は 200 まで）")
 	flag.Parse()
-	client := &http.Client{Timeout: 2 * time.Minute, Transport: &http.Transport{MaxIdleConnsPerHost: *n}}
+	client := &http.Client{Timeout: 2 * time.Minute, Transport: &http.Transport{MaxConnsPerHost: *conns, MaxIdleConnsPerHost: *conns}}
 
 	if _, err := call(client, *api+"/dev/reset", "", nil, nil); err != nil { // 販売のデータを空に（開発用）
 		fail(err)
@@ -53,7 +55,7 @@ func main() {
 		capacity += c.Capacity
 		names = append(names, fmt.Sprintf("%s %d", c.Name, c.Capacity))
 	}
-	fmt.Printf("負荷テスト：%d 人が同時に申込（1 人 1〜4 枚・席種はランダム）／ 定員 %d（%s）\n", *n, capacity, strings.Join(names, "・"))
+	fmt.Printf("負荷テスト：%s 人が同時に申込（1 人 1〜4 枚・席種はランダム・接続は %d 本まで）／ 定員 %d（%s）\n", comma(*n), *conns, capacity, strings.Join(names, "・"))
 
 	res := make([]result, *n)
 	start := make(chan struct{})
@@ -73,10 +75,10 @@ func main() {
 				Seats  []string `json:"seats"`
 			}
 			code, err := call(client, *api+"/api/holds", fmt.Sprintf("load-%04d", i), map[string]int{"classId": class, "qty": qty}, &h)
+			res[i] = result{class: class, qty: qty, status: code, seats: h.Seats, took: time.Since(t0), err: err}
 			if err != nil {
-				code = 0
+				res[i].status = 0
 			}
-			res[i] = result{class: class, qty: qty, status: code, seats: h.Seats, took: time.Since(t0)}
 			if *pay && code == http.StatusCreated {
 				call(client, *payURL+"/v1/payments", "", map[string]any{"hold_id": h.ID, "amount": h.Amount}, nil)
 			}
@@ -89,7 +91,8 @@ func main() {
 	elapsed := time.Since(t0)
 
 	var ok, soldOut, other int
-	got := map[int]int{}      // 席種 → 仮押さえできた（201）枚数
+	var firstErr string
+	got := map[int]int{}        // 席種 → 仮押さえできた（201）枚数
 	holders := map[string]int{} // 席 → その席を受け取った人数
 	lat := make([]time.Duration, 0, len(res))
 	for _, r := range res {
@@ -105,11 +108,17 @@ func main() {
 			soldOut++
 		default:
 			other++
+			if firstErr == "" {
+				firstErr = fmt.Sprint(r.status, " ", r.err)
+			}
 		}
 	}
 	slices.Sort(lat)
 	q := func(p float64) string { return dur(lat[int(p*float64(len(lat)-1))]) }
-	fmt.Printf("申込 %d 件 → 仮押さえ %d・売り切れ %d・エラー %d（%.1f 秒）\n", len(res), ok, soldOut, other, elapsed.Seconds())
+	fmt.Printf("申込 %s 件 → 仮押さえ %d・売り切れ %d・エラー %d（%.1f 秒）\n", comma(len(res)), ok, soldOut, other, elapsed.Seconds())
+	if other > 0 {
+		fmt.Println("  最初のエラー:", firstErr)
+	}
 	fmt.Printf("応答時間 p50 %s・p95 %s・p99 %s（最大 %s）\n\n", q(.5), q(.95), q(.99), dur(lat[len(lat)-1]))
 
 	after := getStats(client, *api)
@@ -135,7 +144,7 @@ func main() {
 		sum[0], sum[1], sum[2], sum[3], sum[4] = sum[0]+c.Capacity, sum[1]+got[c.ID], sum[2]+over, sum[3]+dup[c.ID], sum[4]+c.Taken
 	}
 	fmt.Println(pad("合計", 14) + lpad(fmt.Sprint(sum[0]), 6) + lpad(fmt.Sprint(sum[1]), 20) + lpad(fmt.Sprint(sum[2]), 8) + lpad(fmt.Sprint(sum[3]), 22) + lpad(fmt.Sprint(sum[4]), 12))
-	bad := false
+	bad := other > 0
 	if sum[2] > 0 || sum[3] > 0 {
 		bad = true
 		fmt.Printf("\x1b[31m⚠ 売り越し：定員 %d に %d 枚（%d 枚多い）・同じ席を 2 人以上に %d 席\x1b[0m\n", sum[0], sum[1], sum[1]-sum[0], sum[3])
@@ -221,6 +230,14 @@ func dur(d time.Duration) string {
 		return fmt.Sprintf("%d ms", d.Milliseconds())
 	}
 	return fmt.Sprintf("%.2f 秒", d.Seconds())
+}
+
+func comma(n int) string {
+	s := fmt.Sprint(n)
+	for i := len(s) - 3; i > 0; i -= 3 {
+		s = s[:i] + "," + s[i:]
+	}
+	return s
 }
 
 // 端末での幅（全角は 2）

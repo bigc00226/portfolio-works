@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}12 月の勤務表 — 勤務表{% endblock %}
+{% block tools %}
+<form class="make" method="post" action="/solve">
+  <label>条件 <select name="requests" id="requests">
+    {% for path, name in sources.items() %}<option value="{{ path }}"{% if path == res.source %} selected{% endif %}>{{ name }}（{{ path }}）</option>{% endfor %}
+  </select></label>
+  <label>時間の上限 <select name="seconds"><option value="20" selected>20 秒</option><option value="60">60 秒</option></select></label>
+  <button type="submit" id="make">勤務表を作る</button>
+</form>
+{% endblock %}
+{% block body %}
+<section class="head">
+  <h1>2026 年 12 月の勤務表 <small>{{ p.nurses|length }} 人 × {{ p.days|length }} 日</small></h1>
+  <p class="run"><span class="st st-{{ res.status|lower }}">{{ res.status }}</span>
+    {{ res.seconds }} 秒・{{ res.source }}（希望休 {{ p.wishes|length }} 件・指定休 {{ p.fixed|length }} 件）
+    {% if res.objective is defined %}・目的関数 {{ res.objective }}（下限 {{ res.bound }}）{% endif %}</p>
+</section>
+{# why #}
+{% if res.why %}
+<section class="why">
+  <h2><span class="ic">✕</span>解けません：次の {{ res.why|length }} 件の条件は同時には満たせません</h2>
+  <ul>{% for w in res.why %}<li>{{ w }}</li>{% endfor %}</ul>
+  <p>夜勤 → 明け → 休み・連続勤務 5 日まで・1 日に勤務は 1 つ は、いつも守る決まりとして扱っています。
+    この中のどれかをゆるめる（指定休を希望休にする・リーダーの人数を見直す など）と、勤務表を作れます。</p>
+</section>
+{% endif %}
+{# /why #}
+{% if res.roster %}
+<section class="kpis">
+  <div class="kpi"><span>希望休</span><b>{{ p.wishes|length - s.missed|length }} / {{ p.wishes|length }}</b><em>{% if s.missed %}<i class="no">✕</i>通らなかった {{ s.missed|length }} 件{% else %}<i class="ok">✓</i>すべて通った{% endif %}</em></div>
+  <div class="kpi"><span>夜勤の回数（リーダー・一般）</span><b>{{ s.night_range[0] }}〜{{ s.night_range[1] }} 回</b><em>差 {{ s.night_range[1] - s.night_range[0] }} 回</em></div>
+  <div class="kpi"><span>土日・年末の勤務</span><b>{{ s.weekend_range[0] }}〜{{ s.weekend_range[1] }} 日</b><em>差 {{ s.weekend_range[1] - s.weekend_range[0] }} 日</em></div>
+  <div class="kpi"><span>新人の夜勤</span><b>{{ s.new_nights }} 回</b><em>{% if s.alone %}<i class="no">✕</i>指導担当がいない夜 {{ s.alone|length }} 回{% else %}<i class="ok">✓</i>すべて指導担当と同じ夜{% endif %}</em></div>
+  <div class="kpi"><span>日勤の人数</span><b>平日 {{ s.day_weekday|min }}〜{{ s.day_weekday|max }} 人</b><em>土日・年末 {{ s.day_holiday|min }}〜{{ s.day_holiday|max }} 人</em></div>
+</section>
+<div class="legend">
+  <span><b class="c-d">日</b>日勤</span><span><b class="c-n">夜</b>夜勤（16 時間）</span><span><b class="c-a">明</b>明け</span><span><b class="c-o">休</b>休み</span>
+  <span><b class="c-o wish">休</b>希望休が通った（✓）</span><span><b class="c-d miss">日</b>希望休が通らなかった（✕）</span><span><b class="c-o fixed">休</b>指定休</span>
+  <span class="hol-key">土日・年末</span>
+</div>
+<table class="grid">
+  <thead>
+    <tr><th class="who">看護師</th>
+      {% for d in p.days %}<th class="{{ 'hol' if p.holiday(loop.index0) }}">{{ d.day }}<small>{{ week[loop.index0] }}</small></th>{% endfor %}
+      <th class="sum">夜勤</th><th class="sum">土日</th><th class="sum">公休</th></tr>
+  </thead>
+  <tbody>
+    {% for n in p.nurses %}
+    <tr class="nurse role-{{ n.role }}">
+      <th class="who">{{ n.id }}<small>{{ n.role }}{% if n.preceptor %}・指導 {{ n.preceptor }}{% endif %}</small></th>
+      {% for c in res.roster[n.id] %}{% set t = loop.index0 %}
+      <td class="c-{{ cls[c] }}{{ ' hol' if p.holiday(t) }}{{ ' wish' if (n.id, t) in p.wishes and (n.id, t) not in missed }}{{ ' miss' if (n.id, t) in missed }}{{ ' fixed' if (n.id, t) in p.fixed }}" title="{{ n.id }} {{ p.label(t) }} {{ c }}{{ '・希望休' if (n.id, t) in p.wishes }}{{ '・指定休' if (n.id, t) in p.fixed }}">{{ c }}</td>
+      {%- endfor %}
+      <td class="sum">{{ s.nights[n.id] }}</td><td class="sum">{{ s.weekend[n.id] }}</td><td class="sum">{{ res.roster[n.id].count('休') }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><th class="who">日勤</th>{% for v in s.day %}<td class="{{ 'hol' if p.holiday(loop.index0) }}">{{ v }}</td>{% endfor %}<td colspan="3"></td></tr>
+    <tr><th class="who">夜勤</th>{% for d in p.days %}<td class="{{ 'hol' if p.holiday(loop.index0) }}">{{ R.NIGHT }}</td>{% endfor %}<td colspan="3"></td></tr>
+  </tfoot>
+</table>
+{% endif %}
+{% endblock %}

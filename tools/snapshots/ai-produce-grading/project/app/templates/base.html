@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %} — みほん選果場</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="mark"></span>
+  <div class="ttl"><b>みほん選果場</b><span>選果ライン 1 号機 ・ いちごの等級判定</span></div>
+  <nav>
+    <a href="/" class="{{ 'on' if page == 'line' else '' }}">選果ライン</a>
+    <a href="/eval" class="{{ 'on' if page == 'eval' else '' }}">評価</a>
+  </nav>
+  <span class="model">ResNet18 → ONNX Runtime（CPU）</span>
+</header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

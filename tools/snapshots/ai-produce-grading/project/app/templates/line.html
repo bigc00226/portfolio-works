@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}選果ライン{% endblock %}
+{% block main %}
+<section class="cams">
+  <h2>カメラ（1 果を 4 方向から）<span class="dim">No.{{ r.no }} ・ {{ r.fruit_id }}</span>{% if i + 1 < n %}<a class="next" href="/?i={{ i + 1 }}">次の果実 →</a>{% endif %}</h2>
+  <div class="row">
+    {% for v in r.views %}
+    <figure class="cam">
+      <img src="/img/{{ v.image }}" alt="">
+      <figcaption><span class="g g{{ grades.index(v.grade) }}">{{ v.grade }}</span>{{ '%.0f' % (v.p * 100) }}%</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <h2>Grad-CAM（判定の根拠）</h2>
+  <div class="row">
+    {% for v in r.views %}
+    <figure class="cam"><img src="/cam/{{ v.image }}" alt=""></figure>
+    {% endfor %}
+  </div>
+</section>
+<aside class="judge{{ ' check' if r.check else '' }}">
+  <h2>判定</h2>
+  <div class="big g{{ grades.index(r.grade) }}">{{ r.grade }}</div>
+  {% if r.check %}<div class="flag">要確認（確率 {{ '%.0f' % (r.p * 100) }}% ＜ 60%）→ 人が見る</div>{% endif %}
+  <table class="bars">
+    {% for g in grades %}
+    <tr><th>{{ g }}</th><td><i class="g{{ loop.index0 }}" style="width: {{ '%.1f' % (r.prob[loop.index0] * 100) }}%"></i></td><td class="n">{{ '%.1f' % (r.prob[loop.index0] * 100) }}%</td></tr>
+    {% endfor %}
+  </table>
+  <dl>
+    <dt>出荷先</dt><dd class="lane">{{ r.lane }}</dd>
+    <dt>推論</dt><dd>{{ '%.1f' % r.ms }} ms（4 枚・CPU 3 スレッド）</dd>
+    <dt>決め方</dt><dd>4 枚の確率の平均</dd>
+  </dl>
+</aside>
+<section class="day">
+  <h2>この画面で判定した果実（{{ i + 1 }} / {{ n }}）</h2>
+  <div class="tally">
+    {% for g, c in tally.items() %}<div class="t"><span class="g{{ loop.index0 }}">{{ g }}</span><b>{{ c }}</b></div>{% endfor %}
+  </div>
+  <div class="recent">
+    {% for x in recent %}
+    <div class="rc"><img src="/img/{{ x.views[0].image }}" alt=""><span class="g g{{ grades.index(x.grade) }}">{{ '要確認' if x.check else x.grade }}</span><small>No.{{ x.no }}</small></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

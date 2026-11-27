@@ -6,6 +6,7 @@ const yen = (n) => n.toLocaleString('ja-JP') + ' 円';
 const hms = (ms) => new Date(ms).toLocaleTimeString('ja-JP', { hour12: false });
 
 const form = $('#buy');
+const shown = new Set(); // 表示した仮押さえ（同じ申込の再送で返ってきたものは数えない）
 let key = null;
 if (form) {
   form.addEventListener('change', () => { key = null; }); // 内容を変えたら別の申込
@@ -52,6 +53,13 @@ function showHold(h) {
     <p class="limit">お支払いの期限 <span data-expires="${Date.parse(h.expiresAt)}"></span></p>
     <a class="btn pay" href="${h.payUrl}">サンプルペイで支払う</a>`;
   box.hidden = false;
+  if (shown.has(h.id)) return;
+  shown.add(h.id);
+  const left = document.querySelector(`tr[data-id="${h.classId}"] .left`);
+  if (left) {
+    left.dataset.left = Number(left.dataset.left) - h.qty;
+    left.textContent = `${left.dataset.left} / ${left.dataset.cap}`;
+  }
   for (const s of h.seats || []) document.querySelector(`[data-seat="${s}"]`)?.classList.replace('free', 'mine');
   tick();
 }

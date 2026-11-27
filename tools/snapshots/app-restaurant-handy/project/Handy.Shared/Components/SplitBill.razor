@@ -1,0 +1,36 @@
+@* 割り勘：1 人あたりを 100 円単位で、端数は幹事（1 人目）が持つ。足した額がお会計に一致するかも出す *@
+
+<section class="split">
+    <h2>割り勘</h2>
+    <div class="people">
+        <button class="qty" @onclick="() => Change(-1)">−</button>
+        <b>@People 人</b>
+        <button class="qty" @onclick="() => Change(1)">＋</button>
+    </div>
+    <ul class="shares">
+        @for (var i = 0; i < shares.Length; i++)
+        {
+            var who = i == 0 ? "幹事" : (i + 1) + " 人目";
+            <li><span>@who</span><b>@shares[i].ToString("N0") 円</b></li>
+        }
+    </ul>
+    <p class="@SumClass">足すと <b>@Sum.ToString("N0") 円</b>@SumNote</p>
+</section>
+
+@code {
+    [Parameter] public int Total { get; set; }
+    [Parameter] public int People { get; set; }
+    [Parameter] public EventCallback<int> PeopleChanged { get; set; }
+
+    int[] shares => People > 0 ? Billing.Split(Total, People) : [];
+    int Sum => shares.Sum();
+    string SumClass => Sum == Total ? "split-sum ok" : "split-sum ng";
+    string SumNote => Sum == Total ? "（お会計と一致）" : $"（お会計と {Sum - Total:+#,0;-#,0} 円ずれ）";
+
+    async Task Change(int d)
+    {
+        if (People + d < 1) return;
+        People += d;
+        await PeopleChanged.InvokeAsync(People);
+    }
+}

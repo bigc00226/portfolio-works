@@ -1,0 +1,13 @@
+<h2>予約サイトへの残室の送信 <small>送信待ち {{ pending }} 件</small></h2>
+<table class="list">
+  <tbody>
+    {% for o in retrying %}
+    <tr class="retry"><td>{{ sites[o.site] }}</td><td>{{ o.room_type_code }}</td><td>{{ o.day.month }}/{{ o.day.day }}</td><td>残 {{ o.available }}</td><td><span class="tag warn">再送待ち（{{ o.attempts }} 回失敗）</span></td></tr>
+    {% endfor %}
+    {% for o in sent %}
+    <tr><td>{{ sites[o.site] }}</td><td>{{ o.room_type_code }}</td><td>{{ o.day.month }}/{{ o.day.day }}</td><td>残 {{ o.available }}</td><td><span class="tag on">送信済み</span></td></tr>
+    {% else %}
+    {% if not retrying %}<tr><td class="empty" colspan="5">まだ送信していません</td></tr>{% endif %}
+    {% endfor %}
+  </tbody>
+</table>

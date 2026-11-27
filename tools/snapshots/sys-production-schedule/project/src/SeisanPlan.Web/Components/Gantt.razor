@@ -1,0 +1,129 @@
+@* ガントチャート（SVG）：設備ごとの行・稼働日ごとの列（8:00〜20:00）。休憩と稼働しない時間は網かけ、段取りは斜線、納期に遅れる注文は赤 *@
+
+<svg class="gantt" width="@W" height="@H" viewBox="0 0 @W @H">
+    <defs>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="3" height="6" fill="#ffffff" fill-opacity="0.55"></rect>
+        </pattern>
+        <pattern id="off" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="#eef0f3"></rect>
+            <rect width="2" height="8" fill="#dde1e7"></rect>
+        </pattern>
+    </defs>
+    @for (var i = 0; i < Days.Count; i++)
+    {
+        var x0 = X(i, From);
+        <g class="day">
+            <rect x="@x0" y="0" width="@DayW" height="@Head" class="day-head"></rect>
+            <text x="@(x0 + DayW / 2)" y="16" class="day-label">@Days[i].ToString("M/d（ddd）", Ja)</text>
+            @foreach (var h in Ticks)
+            {
+                <g><text x="@X(i, new TimeOnly(h, 0))" y="35" class="tick">@h</text></g>
+            }
+        </g>
+    }
+    @for (var r = 0; r < View.Factory.Machines.Count; r++)
+    {
+        var m = View.Factory.Machines[r];
+        var cal = View.Factory.CalendarOf(m);
+        var y = Head + r * RowH;
+        <g class="row">
+            <rect x="0" y="@y" width="@W" height="@RowH" class="@(r % 2 == 0 ? "row-bg" : "row-bg alt")"></rect>
+            <text x="12" y="@(y + 23)" class="m-code">@m.Code</text>
+            <text x="12" y="@(y + 41)" class="m-name">@m.Name・@m.Calendar</text>
+            @for (var i = 0; i < Days.Count; i++)
+            {
+                foreach (var (a, b) in OffTimes(cal))
+                {
+                    <rect x="@X(i, a)" y="@(y + 1)" width="@(X(i, b) - X(i, a))" height="@(RowH - 2)" fill="url(#off)"></rect>
+                }
+            }
+            @foreach (var bk in View.Plan.Bookings.Where(b => b.Machine == m.Code))
+            {
+                var pieces = Pieces(bk, cal).ToList();
+                if (pieces.Count == 0) continue;
+                var color = Color(View.Factory.Items[bk.ItemCode].Material);
+                var label = pieces.Where(p => !p.Setup).OrderByDescending(p => p.X2 - p.X1).FirstOrDefault();
+                <g class="@Css(bk)" data-order="@bk.OrderNo">
+                    <title>@Tip(bk)</title>
+                    @foreach (var p in pieces)
+                    {
+                        <rect x="@p.X1" y="@(y + 12)" width="@(p.X2 - p.X1)" height="30" fill="@color" class="@(p.Setup ? "setup" : "run")"></rect>
+                        if (p.Setup)
+                        {
+                            <rect x="@p.X1" y="@(y + 12)" width="@(p.X2 - p.X1)" height="30" fill="url(#hatch)" class="hatch"></rect>
+                        }
+                    }
+                    @if (label.X2 - label.X1 >= 28)
+                    {
+                        <g><text x="@(label.X1 + 4)" y="@(y + 32)" class="bk-label">@Label(bk, label.X2 - label.X1)</text></g>
+                    }
+                </g>
+            }
+        </g>
+    }
+    @for (var i = 0; i <= Days.Count; i++)
+    {
+        <line x1="@(Left + i * DayW)" y1="0" x2="@(Left + i * DayW)" y2="@H" class="day-line"></line>
+    }
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public PlanView View { get; set; } = default!;
+    [Parameter] public List<DateOnly> Days { get; set; } = [];
+    [Parameter] public string? Highlight { get; set; }
+
+    const double W = 1820, Left = 170, Head = 42, RowH = 54;
+    static readonly TimeOnly From = new(8, 0), To = new(20, 0);
+    static readonly int[] Ticks = [8, 10, 12, 14, 16, 18];
+    static readonly CultureInfo Ja = new("ja-JP");
+
+    double DayW => (W - Left) / Math.Max(1, Days.Count);
+    double H => Head + View.Factory.Machines.Count * RowH + 1;
+
+    double X(int day, TimeOnly t) => Math.Round(Left + day * DayW + (t - From).TotalHours / (To - From).TotalHours * DayW, 1);
+    double X(int day, DateTime t) => X(day, TimeOnly.FromDateTime(t));
+
+    readonly record struct Piece(double X1, double X2, bool Setup);
+
+    /// <summary>段取り・加工を、表示している日の稼働時間帯ごとに分けた棒</summary>
+    IEnumerable<Piece> Pieces(Booking b, WorkCalendar cal)
+    {
+        foreach (var (s, e) in cal.PeriodsFrom(b.SetupStart).TakeWhile(p => p.Start < b.End))
+        {
+            var i = Days.IndexOf(DateOnly.FromDateTime(s));
+            if (i < 0) continue;
+            var a = s > b.SetupStart ? s : b.SetupStart;
+            var z = e < b.End ? e : b.End;
+            if (a < b.Start) yield return new(X(i, a), X(i, z < b.Start ? z : b.Start), true);
+            if (z > b.Start) yield return new(X(i, a > b.Start ? a : b.Start), X(i, z), false);
+        }
+    }
+
+    /// <summary>8:00〜20:00 のうち稼働しない時間（休憩・始業前・終業後）</summary>
+    static IEnumerable<(TimeOnly A, TimeOnly B)> OffTimes(WorkCalendar cal)
+    {
+        var t = From;
+        foreach (var (s, e) in cal.Periods)
+        {
+            if (s > t) yield return (t, s);
+            t = e;
+        }
+        if (t < To) yield return (t, To);
+    }
+
+    string Css(Booking b) => "bk" + (View.Late.Contains(b.OrderNo) ? " late" : "") + (b.OrderNo == Highlight ? " hl" : "");
+
+    static string Label(Booking b, double width) => width >= 84 ? $"{b.OrderNo[^3..]} {b.ItemCode}" : b.OrderNo[^3..];
+
+    static string Tip(Booking b) =>
+        $"{b.OrderNo} {b.ItemCode}（{b.Process}・{b.Machine}）段取り {b.SetupMinutes} 分　{b.SetupStart:M/d HH:mm}〜{b.End:M/d HH:mm}";
+
+    static string Color(string material) => material switch
+    {
+        "S45C" => "#3d7bd9",
+        "SS400" => "#2a9bb5",
+        "SUS304" => "#8a63c9",
+        _ => "#3fa66a",
+    };
+}

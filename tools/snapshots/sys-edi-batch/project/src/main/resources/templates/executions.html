@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title>ジョブの実行履歴 — 受注データ連携</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header th:replace="~{fragments :: header('ジョブの実行履歴')}"></header>
+<main>
+  <h1>ジョブの実行履歴 <small>importOrders（受注データの取込）</small></h1>
+  <p class="lead">取引先から届いたファイルごとの実行です。失敗した実行は、同じファイルをもう一度取り込むと、その続きから再開します。</p>
+  <table class="runs">
+    <thead>
+      <tr><th>実行</th><th>取引先</th><th>ファイル</th><th>状態</th><th>開始</th><th>終了</th>
+          <th class="n">読込</th><th class="n">登録</th><th class="n">エラー行</th><th>メモ</th></tr>
+    </thead>
+    <tbody>
+      <tr th:each="r : ${rows}" th:attr="data-id=${r.id}">
+        <td class="id" th:text="'#' + ${r.id}">#1</td>
+        <td th:text="${r.partner}">T0012</td>
+        <td><a th:if="${r.file_id != null}" th:href="@{/files/{id}(id=${r.file_id})}" th:text="${r.file_name}">file.csv</a></td>
+        <td><span th:replace="~{fragments :: status(${r.status}, ${r.exit_code})}"></span></td>
+        <td class="t" th:text="${#dates.format(r.start_time, 'MM/dd HH:mm:ss')}">11/05 07:10:00</td>
+        <td class="t" th:text="${r.end_time != null} ? ${#dates.format(r.end_time, 'HH:mm:ss')} : ''">07:10:05</td>
+        <td class="n" th:text="${r.read}">0</td>
+        <td class="n" th:text="${r.written}">0</td>
+        <td class="n" th:classappend="${r.errors != null and r.errors > 0} ? 'warn'" th:text="${r.errors}">0</td>
+        <td class="memo">
+          <span th:if="${r.attempt > 0}" class="tag" th:text="'再開（' + ${r.attempt + 1} + ' 回目）'">再開</span>
+          <span th:if="${r.status == 'FAILED'}" class="why" th:text="${#strings.abbreviate(r.why, 80)}"></span>
+        </td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(rows)}"><td colspan="10" class="none">まだ実行していません</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

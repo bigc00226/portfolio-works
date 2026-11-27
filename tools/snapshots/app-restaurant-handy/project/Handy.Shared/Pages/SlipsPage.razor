@@ -1,0 +1,27 @@
+@page "/table/{No:int}/slips"
+@inject IHandyStore Store
+
+<PageTitle>伝票 卓 @No — 居酒屋みほん</PageTitle>
+
+<h1 class="title">伝票の印刷プレビュー <small>卓 @No</small></h1>
+@foreach (var s in slips)
+{
+    var cls = "slip " + (s.Station == Station.Kitchen ? "kitchen" : "drink");
+    <article class="@cls">
+        <header><b>@Slips.Title(s.Station)</b><span>卓 @s.TableNo</span></header>
+        <p class="meta">@s.PrintedAt.ToString("M/d H:mm") ・ @s.Terminal</p>
+        <pre>@s.Body</pre>
+    </article>
+}
+<nav class="foot">
+    <a href="@BackHref">注文に戻る</a>
+    <a href="">卓の一覧</a>
+</nav>
+
+@code {
+    [Parameter] public int No { get; set; }
+    IReadOnlyList<Slip> slips = [];
+    string BackHref => $"table/{No}";
+
+    protected override async Task OnInitializedAsync() => slips = await Store.SlipsAsync(No);
+}

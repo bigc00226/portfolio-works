@@ -1,0 +1,20 @@
+[project]
+name = "call-forecast"
+version = "0.1.0"
+description = "コールセンターの入電予測と人員計画（Prophet・アーラン C）。自主開発のデモで、会社・入電はすべて架空（合成データ）"
+requires-python = ">=3.12"
+dependencies = [
+    "prophet>=1.5",
+    "holidays>=0.109",
+    "pandas>=3.1",
+    "fastapi>=0.165",
+    "uvicorn>=0.54",
+    "jinja2>=3.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "httpx>=0.29"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

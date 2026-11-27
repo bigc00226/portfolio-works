@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %} — 買取査定</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand"><span class="mark">▲</span>買取査定</span>
+  <span class="sub">査定日 {{ day.strftime("%Y-%m-%d") }}・LightGBM（対数の価格）</span>
+  <span class="tag">架空の車種・データは合成（scripts/make_data.py）</span>
+</header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

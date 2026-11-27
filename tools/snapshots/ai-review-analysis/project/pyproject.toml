@@ -1,0 +1,31 @@
+[project]
+name = "review-aspects"
+version = "0.1.0"
+description = "商品レビューの観点別分析（自主開発・レビューは架空）"
+requires-python = ">=3.12"
+dependencies = [
+    "torch==2.6.0",            # CPU 版（この PC の VC++ ランタイムで動く版）
+    "transformers>=5.24",
+    "fugashi>=1.5",            # 日本語 BERT の単語分割（MeCab）
+    "unidic-lite>=1.0.8",      # その辞書
+    "numpy>=2",
+    "fastapi>=0.165",
+    "uvicorn>=0.54",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.20",   # フォームの受け取り
+]
+
+[dependency-groups]
+dev = ["pytest>=9", "httpx>=0.29"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

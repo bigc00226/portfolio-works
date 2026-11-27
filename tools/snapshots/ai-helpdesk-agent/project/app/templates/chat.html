@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>社内ヘルプデスク</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark">?</span>社内ヘルプデスク<span class="sub">IT・総務の問い合わせ</span></div>
+  <div class="who">{{ user.id }}（{{ user.dept }}）・{{ today.strftime("%Y/%m/%d") }}</div>
+</header>
+<main class="talk">
+  {% if not talk %}<p class="hello">有給の残日数・貸出 PC の予約・パスワードや VPN の手順・修理の依頼などをどうぞ。</p>{% endif %}
+  {% for t in talk %}
+  <div class="msg me"><div class="bubble">{{ t.q }}</div></div>
+  {% for s in t.steps %}
+  <div class="step{% if s.result.error %} err{% endif %}">
+    <div class="call"><b>{{ s.tool }}</b> <code>{{ s.args | tojson }}</code><span class="sec">{{ s.sec }} 秒</span></div>
+    <div class="res">{% if s.result.error %}{{ s.result.error }}{% elif s.result.documents %}{% for d in s.result.documents %}<span class="doc">{{ d.title }}</span>{% endfor %}{% else %}{% for k, v in s.result.items() %}<span class="kv">{{ k }}: {{ v }}</span>{% endfor %}{% endif %}</div>
+  </div>
+  {% endfor %}
+  <div class="msg bot"><div class="bubble">{{ t.answer }}</div><div class="meta">回答 {{ t.answer_sec }} 秒・合計 {{ t.sec }} 秒（Qwen3-4B・CPU）</div></div>
+  {% endfor %}
+</main>
+<form class="ask" method="post" action="/ask">
+  <textarea id="q" name="q" rows="2" placeholder="問い合わせを入力"></textarea>
+  <button id="send" type="submit">送信</button>
+</form>
+</body>
+</html>

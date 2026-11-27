@@ -80,7 +80,7 @@
     const p = Code.find(needle);
     if (!p) { console.warn('[demo] hoverLine: not found ' + needle); return; }
     await Code.reveal(p.line, 500);
-    await hoverUi(Code.lineEl(p.line), { ax: o.ax || 0.3, hold: o.hold || 1300 });
+    await hoverUi(Code.lineEl(p.line), { ax: o.ax || 0.3, hold: (o.hold || 1300) + 350 });
   }
   /** a new line typed after the line containing `needle` */
   async function typeAfter(needle, lines, o = {}) {
@@ -153,6 +153,13 @@
   }
   const devLines = (key) => Out(key).filter((l) => l.trim() !== '');
   const plain = (key) => R[key].html.join('\n').replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+  /** the run with the double allocation: the reservation that got more than one copy, the head of the queue still waiting */
+  const RACE1 = (() => {
+    const count = {};
+    for (const m of plain('race1').matchAll(/^(\d+) → 予約 #(\d+)/gm)) count[m[2]] = (count[m[2]] || 0) + 1;
+    const dup = Object.keys(count).find((k) => count[k] > 1);
+    return { dup, n: count[dup], waiting: ['2', '4', '5'].filter((r) => !count[r]) };   // #2・#4・#5: the first three by 予約日時
+  })();
   const resOf = (key, barcode) => (plain(key).match(new RegExp(barcode + ' → 予約 #(\\d+)')) || [])[1];
 
   /* ================================================================ scenes */
@@ -235,9 +242,12 @@
     await Code.panel(true);
     skip('10:27');
     await Term.run('python manage.py migrate', Out('migrate'), { gap: 45 });
+    Issue.ok(termRows(/Applying library\.0001_initial/, 900, 6), 'テーブルを作成');
+    await readHold(1600);
+    Issue.hide();
     await Term.run('python manage.py seed', Out('seed1'), { gap: 140 });
     Issue.ok(termRows(/開発用データ|館 3/), '館 3・書誌 4・予約 9');
-    await readHold(2600);
+    await readHold(3200);
     Issue.hide();
   });
 
@@ -255,7 +265,7 @@
     const todo = Code.find('# TODO').line;
     await Code.reveal(todo, 400);
     await Code.selectLines(todo, todo);
-    await Code.type(code(F.typed.allocate), { kps: 27 });
+    await Code.type(code(F.typed.allocate), { kps: 22 });
     await Code.save();
     check(SRV, F.want[SRV][0], 'allocate');
     Caption.set('予約がなければ所蔵館へ（ほかの館で返却されたら回送）');
@@ -290,7 +300,7 @@
     Issue.show(linesRect(q, q, 1000), '.first() だけ', { below: true });
     await wait(2600);
     Issue.hide();
-    await retype('res = Reservation.objects.filter(', '.first()', F.typed.q1, { kps: 26 });
+    await retype('res = Reservation.objects.filter(', '.first()', F.typed.q1, { kps: 22 });
     await Code.save();
     check(SRV, F.want[SRV][1], 'q1');
     await hoverLine('.order_by("reserved_at", "id")', { ax: 0.45, hold: 1100 });
@@ -299,7 +309,7 @@
     await again('python manage.py test library.tests.test_returns', Out('tReturns2'), { gap: 55 });
     Caption.fixed('3 件とも合格：予約日時の順に割り当て、受取館が違えば回送、予約がなければ所蔵館へ');
     Issue.ok(termRows(/^Ran 3 tests|^OK$/, 900, 10), '合格');
-    await readHold(2600);
+    await readHold(3200);
     Issue.hide();
   });
 
@@ -308,6 +318,11 @@
     Caption.step(3);
     skip('11:10');
     await Code.panel(false);
+    await Code.openFile('library/tests/base.py', { top: 0 });
+    Caption.set('テストの休館日：中央館・北分館は月曜（23 日は祝日なので 24 日）、北分館は 6 日が館内整理日、駅前分館は木曜');
+    await hoverLine('"CEN": [2, 9, 16, 24, 30]', { ax: 0.4, hold: 1300 });
+    await hoverLine('"KIT": [2, 6, 9, 16, 24, 30]', { ax: 0.4, hold: 1200 });
+    await hoverLine('"EKI": [5, 12, 19, 26]', { ax: 0.4, hold: 1000 });
     await Code.openFile('library/tests/test_holds.py', { top: 0 });
     Caption.set('取り置き期限：受取館の開館日で 7 日目。11/4 からなら中央館は 11/12（9 日は月曜で休館）');
     await hoverLine('CLOSED', { ax: 0.3, hold: 600 });
@@ -351,13 +366,13 @@
     const last = Code.files[OPEN].lines.length - 2;
     await Code.reveal(last, 400);
     await Code.newLineAfter(last);
-    await Code.type(code(F.typed.addOpenDays, { after: Code.files[OPEN].lines[last] }), { kps: 24 });
+    await Code.type(code(F.typed.addOpenDays, { after: Code.files[OPEN].lines[last] }), { kps: 20 });
     await Code.save();
     check(OPEN, F.want[OPEN], 'addOpenDays');
     await Code.openFile(SRV);
     Caption.set('取り置き期限は、受取館の開館日で数える');
-    await Code.overwrite(F.typed.holdBad.replace('return ', ''), 'add_open_days(branch, start, HOLD_DAYS)', { kps: 22 });
-    await Code.overwrite('import next_open_day', 'import add_open_days, next_open_day', { kps: 22 });
+    await Code.overwrite(F.typed.holdBad.replace('return ', ''), 'add_open_days(branch, start, HOLD_DAYS)', { kps: 20 });
+    await Code.overwrite('import next_open_day', 'import add_open_days, next_open_day', { kps: 20 });
     await Code.save();
     check(SRV, F.want[SRV][2], 'openDays');
     await Code.panel(true, { tall: true });
@@ -365,7 +380,7 @@
     await again('python manage.py test library.tests.test_holds', Out('tHolds2'), { gap: 55 });
     Caption.fixed('3 件とも合格：中央館 11/12・北分館 11/13、着いた日から、期限の翌朝に次の予約へ');
     Issue.ok(termRows(/^Ran 3 tests|^OK$/, 900, 10), '合格');
-    await readHold(2600);
+    await readHold(3200);
     Issue.hide();
 
     await Code.panel(false);
@@ -378,7 +393,7 @@
     await Term.run('python manage.py daily', Out('daily1'), { gap: 160 });
     Caption.set('きょう 11/4：期限 11/3 の取り置きが期限切れ → 次の予約（受取館は北分館）へ回送');
     Issue.ok(termRows(/期限切れ|北分館へ回送/, 900, 8), '次の予約へ');
-    await readHold(3000);
+    await readHold(3600);
     Issue.hide();
     await collapse('library/management');
   });
@@ -404,13 +419,13 @@
     TT.serving(true);
     await Term.out(Out('dev1'), { gap: 55 });
     Caption.set('開発サーバー（4710 番）。リクエストはスレッドで並行に処理される');
-    await readHold(1600);
+    await readHold(2200);
     await TT.pick('powershell');
     skip('11:45');
     await Term.run('python scripts/race_returns.py', Out('race1'), { gap: 180 });
     TT.print('dev', devLines('devRace1'));
-    Caption.issue('二重の割り当て', '3 冊とも予約 #2 に割り当てた：2 番目・3 番目の人は待ったまま');
-    Issue.show(termRows(/→ 予約 #|二重の割り当て/, 900, 8), '3 冊とも予約 #2');
+    Caption.issue('二重の割り当て', `${RACE1.n === 3 ? '3 冊とも' : RACE1.n + ' 冊が'}同じ予約 #${RACE1.dup} に割り当てられた：#${RACE1.waiting.join('・#')} の人は待ったまま`);
+    Issue.show(termRows(/→ 予約 #|二重の割り当て/, 900, 8), `予約 #${RACE1.dup} に ${RACE1.n} 冊`);
     await wait(3200);
     Issue.hide();
     await TT.pick('dev');
@@ -431,13 +446,13 @@
     TT.print('dev', devLines('devAdmin1'));
     await hoverUi(el('staff', '#content-main a[href="/admin/library/reservation/"]'), { hold: 600 });
     await nav('staff', '#content-main a[href="/admin/library/reservation/"]', 'resBug');
-    Caption.set('予約 #2 だけが取り置き中。#4・#5 は順番待ちのまま');
-    Issue.show(inApp('staff', '#result_list tbody tr:nth-child(-n+3)'), '取り置きは #2 だけ');
+    Caption.set(`予約一覧：#${RACE1.dup} に記録された資料は 1 冊だけ。#${RACE1.waiting.join('・#')} は順番待ちのまま`);
+    Issue.show(inApp('staff', '#result_list tbody tr:nth-child(-n+3)'), `#${RACE1.waiting.join('・#')} は順番待ち`);
     await wait(3200);
     Issue.hide();
     await nav('staff', '#nav-sidebar a[href="/admin/library/copy/"]', 'copiesBug');
-    Caption.issue('二重の割り当て', '資料は 3 冊とも「取り置き中」：2 冊はどの予約にもつながっていない');
-    Issue.show(inApp('staff', '#result_list tbody tr:nth-child(-n+3)'), '3 冊とも取り置き中');
+    Caption.issue('二重の割り当て', `資料は 3 冊とも取り置き・回送になったのに、予約は ${4 - RACE1.n} 件：${RACE1.n - 1} 冊はどの予約にもつながっていない`);
+    Issue.show(inApp('staff', '#result_list tbody tr:nth-child(-n+3)'), `3 冊に予約は ${4 - RACE1.n} 件`);
     await wait(3400);
     Issue.hide();
 
@@ -447,19 +462,20 @@
     await Code.openFile(SRV);
     const a0 = Code.find('res = (').line;
     await Code.reveal(a0, 400);
-    Caption.set('原因：3 台が同時に「先頭の予約」を読み、それぞれ同じ予約に書く（読んでから書くまでに割り込まれる）');
+    Caption.set('原因：複数の返却が同時に「先頭の予約」を読み、それぞれ同じ予約に書く（読んでから書くまでに割り込まれる）');
     Issue.show(linesRect(a0, a0 + 4, 1000), '同時に同じ先頭を読む', { below: true });
     await wait(3000);
     Issue.hide();
     const sv = Code.find('    res.save()').line;
+    await Code.reveal(sv, 400);
     Issue.show(linesRect(sv - 1, sv, 900), 'それぞれ書く', { below: true });
     await wait(2200);
     Issue.hide();
     Caption.set('トランザクション（@transaction.atomic）と行ロック（select_for_update）：COMMIT まで、ほかの返却を待たせる');
-    await typeBefore('from django.db.models import Q', ['from django.db import transaction'], { kps: 22 });
-    for (const f of ['def return_copy(', 'def arrive(', 'def check_out(', 'def expire_holds(']) await typeBefore(f, ['@transaction.atomic'], { kps: 22 });
-    await Code.overwrite('objects.filter(biblio_id', [{ direct: 'objects.select_for_update()' }, { key: 'Enter' }, { direct: '.filter(biblio_id' }], { kps: 22 });
-    await Code.overwrite('objects.get(barcode=barcode)', 'objects.select_for_update().get(barcode=barcode)', { kps: 24 });
+    await typeBefore('from django.db.models import Q', ['from django.db import transaction'], { kps: 18 });
+    for (const f of ['def return_copy(', 'def arrive(', 'def check_out(', 'def expire_holds(']) await typeBefore(f, ['@transaction.atomic'], { kps: 18 });
+    await Code.overwrite('objects.filter(biblio_id', [{ direct: 'objects.select_for_update()' }, { key: 'Enter' }, { direct: '.filter(biblio_id' }], { kps: 18 });
+    await Code.overwrite('objects.get(barcode=barcode)', 'objects.select_for_update().get(barcode=barcode)', { kps: 20 });
     await Code.save();
     check(SRV, F.want[SRV][3], 'lock');
     await hoverLine('Reservation.objects.select_for_update()', { ax: 0.4, hold: 1300 });
@@ -469,7 +485,7 @@
     await TT.pick('dev');
     TT.print('dev', devLines('devS3'));
     Issue.ok(termRows(/changed, reloading|Starting WSGI/, 900, 16), '自動で再起動');
-    await readHold(1800);
+    await readHold(2400);
     Issue.hide();
     await TT.pick('powershell');
     skip('12:04');
@@ -478,9 +494,14 @@
     skip('12:05');
     await Term.run('python scripts/race_returns.py', Out('race2'), { gap: 180 });
     TT.print('dev', devLines('devRace2'));
+    await TT.pick('dev');
+    Issue.ok(termRows(/POST \/api\/returns/, 900, 5), '同時に 3 本・すべて 200');
+    await readHold(1400);
+    Issue.hide();
+    await TT.pick('powershell');
     Caption.fixed(`重複なし：#2 は中央館で取り置き、#${resOf('race2', M.toKit)} は北分館へ・もう 1 冊は駅前分館へ回送`);
     Issue.ok(termRows(/→ 予約 #|重複なし/, 900, 8), '3 件に 1 冊ずつ');
-    await readHold(3000);
+    await readHold(3600);
     Issue.hide();
     skip('12:07');
     await Code.panel(false);
@@ -491,7 +512,7 @@
     await Code.panel(true, { tall: true });
     await Term.run('python manage.py test library.tests.test_race', Out('tRace'), { gap: 55 });
     Issue.ok(termRows(/^Ran 1 test|^OK$/, 900, 10), '合格');
-    await readHold(2000);
+    await readHold(2600);
     Issue.hide();
     await collapse('library/tests');
   });
@@ -499,12 +520,21 @@
   /* 5 — through the screens: the counter, the title's queue and a patron's my page */
   scene('final', async () => {
     Caption.allDone();
+    skip('12:18');
+    await Code.panel(false);
+    await Code.openFile('library/admin.py', { top: 0 });
+    Caption.set('職員の業務画面は Django の管理画面：一覧（list_display・絞り込み）と、カウンターの画面を足しただけ');
+    await hoverLine('class ReservationAdmin(admin.ModelAdmin):', { ax: 0.35, hold: 1100 });
+    await hoverLine('def counter(self, request):', { ax: 0.35, hold: 1200 });
+    Caption.set('カウンター：回送の本が宛先の館に着いたら「到着」、それ以外は「返却」。貸出は延滞・上限・取り置きを確認');
+    await hoverLine('if copy.status == Copy.Status.TRANSIT and copy.to_branch_id == at.id:', { ax: 0.5, hold: 1500 });
+    await hoverLine('loan = check_out(card, barcode, at, today)', { ax: 0.45, hold: 1200 });
     skip('12:20');
     await Win.switchTo('browser');
     await nav('staff', '#nav-sidebar a[href="/admin/library/reservation/"]', 'resFixed');
     Caption.set('予約一覧：#2 は中央館で取り置き（期限 11/12）、ほかの 2 件は受取館へ回送中');
     Issue.ok(inApp('staff', '#result_list tbody tr:nth-child(-n+3)'), '1 件に 1 冊');
-    await readHold(3000);
+    await readHold(3600);
     Issue.hide();
     await nav('staff', '#user-tools a[href="/admin/library/copy/counter/"]', 'counter0');
     TT.print('dev', devLines('devFinal1'));
@@ -514,7 +544,7 @@
     await nav('staff', 'input[name="return"]', 'counterArrive', { ms: 500 });
     Caption.fixed('北分館に到着 → 取り置き開始。期限 11/13（6 日の館内整理日と 9 日の休館を数えない）');
     Issue.ok(inApp('staff', '.messagelist li'), '到着・取り置き');
-    await readHold(3000);
+    await readHold(3600);
     Issue.hide();
 
     skip('12:24');
@@ -525,7 +555,7 @@
     await nav('staff', 'input[name="lend"]', 'counterRefused', { ms: 500 });
     Caption.fixed('延滞中の資料があるため貸出できない（返却期限 10/28 の本を返していない）');
     Issue.ok(inApp('staff', '.messagelist li'), '貸出できない');
-    await readHold(2800);
+    await readHold(3400);
     Issue.hide();
     Caption.set('予約 #2 の人が来館：取り置きの本を貸出');
     await inputType(el('staff', '#barcode'), M.held, { kps: 9 });
@@ -533,7 +563,7 @@
     await nav('staff', 'input[name="lend"]', 'counterLent', { ms: 500 });
     Caption.fixed('貸出：返却期限は 14 日後の 11/18（休館日なら次の開館日）');
     Issue.ok(inApp('staff', '.messagelist li'), '貸出');
-    await readHold(2600);
+    await readHold(3200);
     Issue.hide();
 
     skip('12:26');
@@ -545,7 +575,7 @@
     await App.scroll('staff', 520, 1200);
     Caption.set('『星降る町の時計師』の待ち行列：予約日時の順（受付番号は #4・#5・#1・#3・#6 と前後する）');
     Issue.ok(inApp('staff', '#reservations-group tbody tr'), '予約日時の順');
-    await readHold(3400);
+    await readHold(4000);
     Issue.hide();
 
     skip('12:28');
@@ -560,7 +590,7 @@
     TT.print('dev', devLines('devFinal2'));
     Caption.set('取り置き中：11 月 13 日（金）までに北分館で受け取れる');
     Issue.ok(inApp('patron', 'section.box:first-of-type tbody tr:first-child'), 'ご用意できました');
-    await readHold(3000);
+    await readHold(3600);
     Issue.hide();
     Caption.set('もう 1 冊は順番待ちの 2 番目（前の人の取り置きが期限切れになると繰り上がる）');
     await hoverUi(el('patron', 'section.box:first-of-type tbody tr:last-child'), { ax: 0.6, hold: 2600 });
@@ -572,7 +602,7 @@
     await Term.run('python manage.py test', Out('tAll'), { gap: 55 });
     Caption.set('テスト 12 件すべて合格：予約の順番・取り置き期限・貸出・同時の返却');
     Issue.ok(termRows(/^Ran 12 tests|^OK$/, 900, 10), '12 件とも合格');
-    await readHold(3000);
+    await readHold(3600);
     Issue.hide();
     Caption.set('予約の順番どおりに割り当て、開館日で取り置きを数え、同時の返却でも二重に割り当てない予約・貸出に');
     await wait(5500);

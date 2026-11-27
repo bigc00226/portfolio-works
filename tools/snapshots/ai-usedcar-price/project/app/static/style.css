@@ -1,0 +1,31 @@
+:root { --ink: #191919; --ink2: #666; --line: #e3e5e8; --bg: #f4f5f7; --blue: #257de0; --red: #ec4647; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif; }
+.top { display: flex; align-items: baseline; gap: 18px; padding: 14px 28px; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { font-size: 19px; font-weight: 700; }
+.mark { color: var(--blue); margin-right: 8px; }
+.sub { color: var(--ink2); }
+.tag { margin-left: auto; font-size: 12px; color: #8a5a00; background: #fff4d6; border: 1px solid #f2d48a; border-radius: 999px; padding: 2px 10px; }
+main { padding: 18px 28px 28px; }
+.cols { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 0; }
+.form h2 { font-size: 16px; margin: 0 0 8px; }
+.form label { display: flex; flex-direction: column; font-size: 12.5px; color: #444; margin-bottom: 10px; }
+.form select, .form input { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #c9ccd1; border-radius: 6px; margin-top: 3px; background: #fff; }
+.form button { width: 100%; font: inherit; font-size: 15px; font-weight: 700; padding: 9px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; cursor: pointer; margin-top: 4px; }
+.result { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.price { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 40px; align-items: center; }
+.price .k { color: var(--ink2); font-size: 13px; }
+.price b { font-size: 40px; font-weight: 700; grid-row: 2; }
+.range { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; }
+.range .v { font-size: 22px; font-weight: 700; }
+.rbar { grid-column: 1 / -1; position: relative; height: 10px; background: #eef0f3; border-radius: 5px; margin: 12px 0 4px; }
+.rbar i { position: absolute; top: 0; bottom: 0; right: 0; background: #b6d5f8; border-radius: 5px; }
+.rbar em { position: absolute; top: -4px; width: 4px; height: 18px; margin-left: -2px; background: var(--blue); border-radius: 2px; }
+.note { grid-column: 1 / -1; color: var(--ink2); font-size: 12.5px; margin: 6px 0 0; }
+figcaption { font-weight: 700; margin-bottom: 6px; display: flex; align-items: baseline; gap: 10px; }
+.hint { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--ink2); }
+.chart { width: 100%; height: auto; display: block; }
+.chart .tk { font-size: 11px; fill: #666; }
+.chart .ax { font-size: 12px; fill: #444; }
+.chart .lb { font-size: 12.5px; fill: #333; }

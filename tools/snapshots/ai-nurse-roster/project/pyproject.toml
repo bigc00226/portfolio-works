@@ -1,0 +1,20 @@
+[project]
+name = "nurse-roster"
+version = "0.1.0"
+description = "病棟の勤務表の自動作成（数理最適化・OR-Tools CP-SAT）。自主開発のデモで、病棟・看護師・希望はすべて架空（合成データ）"
+requires-python = ">=3.12"
+dependencies = [
+    # 9.10 以降はこの PC の VC++ ランタイム（古い msvcp140.dll）で solve の途中に落ちるので 9.9 に固定
+    "ortools==9.9.3963",
+    "fastapi>=0.165",
+    "uvicorn>=0.54",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.34",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "httpx>=0.29"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

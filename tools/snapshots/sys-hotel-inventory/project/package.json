@@ -1,0 +1,12 @@
+{
+  "name": "hotel-inventory",
+  "private": true,
+  "description": "開発・テスト用の PostgreSQL（PGlite を pglite-server で DB サーバーとして起動する）",
+  "scripts": {
+    "db": "pglite-server --db=data/pgdata --port=4714 --max-connections=24"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0",
+    "@electric-sql/pglite-socket": "0.3.0"
+  }
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>運行管理｜FLEET DEMO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M32 10c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-7-16-16-16z' fill='%23fff'/%3E%3Ccircle cx='32' cy='26' r='6' fill='%230f766e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f766e"/><path d="M32 10c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-7-16-16-16z" fill="#fff"/><circle cx="32" cy="26" r="6" fill="#0f766e"/></svg>FLEET DEMO</span>
+  <span class="area">みほん臨海地区（架空）· 運行管理</span>
+  <span class="conn" id="conn">接続中…</span>
+  <span class="clock" id="clock">—</span>
+</header>
+<main class="wrap">
+  <section class="mapbox">
+    <svg id="map" viewBox="0 0 1100 610" aria-label="地図"></svg>
+    <p class="legend"><i class="lg site"></i>敷地（ジオフェンス） <i class="lg dot in"></i>敷地の中 <i class="lg dot move"></i>移動中 <i class="lg dot old"></i>まとめて送る端末</p>
+  </section>
+  <aside class="side">
+    <section class="card">
+      <h2>車両</h2>
+      <table class="grid" id="vehicles"><thead><tr><th>車両</th><th>いる場所</th><th>最後の位置</th><th>送り方</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section class="card">
+      <h2>入場・退場</h2>
+      <ol class="events" id="events"></ol>
+    </section>
+    <section class="card">
+      <h2>敷地ごとの滞在</h2>
+      <table class="grid" id="dwell"><thead><tr><th>敷地</th><th class="num">回数</th><th class="num">合計</th><th class="num">最短</th></tr></thead><tbody></tbody></table>
+    </section>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

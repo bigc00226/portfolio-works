@@ -13,7 +13,7 @@
       <table class="classes">
         <thead><tr><th>席種</th><th class="num">価格（税込）</th><th class="num">残り</th></tr></thead>
         <tbody>{{range .Classes}}
-          <tr data-class="{{.Code}}"><td><b>{{.Name}}</b><span class="kind">{{kind .Kind}}</span></td><td class="num">{{yen .Price}}</td><td class="num">{{if ge .Taken .Capacity}}<span class="soldout">売り切れ</span>{{else}}{{left .}} / {{.Capacity}}{{end}}</td></tr>{{end}}
+          <tr data-class="{{.Code}}" data-id="{{.ID}}"><td><b>{{.Name}}</b><span class="kind">{{kind .Kind}}</span></td><td class="num">{{yen .Price}}</td><td class="num left" data-left="{{left .}}" data-cap="{{.Capacity}}">{{if ge .Taken .Capacity}}<span class="soldout">売り切れ</span>{{else}}{{left .}} / {{.Capacity}}{{end}}</td></tr>{{end}}
         </tbody>
       </table>
       <form id="buy" class="buy">

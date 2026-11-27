@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>残室と料金 <small>{{ days[0].month }}/{{ days[0].day }}〜{{ days[-1].month }}/{{ days[-1].day }}・料金は 2 名 1 室 1 泊（税込）・セルを押すと室数を調整</small></h2>
+  <table class="grid">
+    <thead>
+      <tr>
+        <th class="rt">客室タイプ</th>
+        {% for d in days %}<th class="{{ kinds[d] }}">{{ d.month }}/{{ d.day }}<span>{{ "月火水木金土日"[d.weekday()] }}</span></th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for rt in types %}
+      <tr>
+        <th class="rt">{{ rt.name }}<span>{{ rt.code }}・{{ rt.capacity }} 名まで</span></th>
+        {% for d in days %}{% with i = inv[(rt.id, d)], edit = False %}{% include "_cell.html" %}{% endwith %}{% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="legend"><span class="k holiday_eve">休前日</span><span class="k peak">特定日（年末年始）</span><span class="k full">満室</span></p>
+</section>
+<div class="cols">
+  <section class="panel">
+    <h2>予約サイトからの予約 <small>新しい順</small></h2>
+    <table class="list">
+      <thead><tr><th>予約サイト</th><th>予約番号</th><th>客室</th><th>宿泊</th><th>人数</th><th>お客様</th><th class="num">料金</th><th>状態</th></tr></thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr class="{{ b.status }}">
+          <td>{{ site_names[b.site] }}</td>
+          <td class="mono">{{ b.external_id }}</td>
+          <td>{{ b.room_type.code }}</td>
+          <td>{{ b.check_in.month }}/{{ b.check_in.day }}〜{{ b.check_out.month }}/{{ b.check_out.day }}（{{ nights(b.check_in, b.check_out)|length }} 泊）</td>
+          <td>{{ b.adults }} 名</td>
+          <td class="pii">{{ b.guest }}</td>
+          <td class="num">{{ "{:,}".format(b.amount) }} 円</td>
+          <td>{% if b.status == "cancelled" %}<span class="tag off">取消</span>{% else %}<span class="tag on">予約</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="panel" id="outbox" hx-get="/admin/outbox" hx-trigger="outbox-changed from:body, every 2s" hx-swap="innerHTML">
+    {% include "_outbox.html" %}
+  </section>
+</div>
+{% endblock %}

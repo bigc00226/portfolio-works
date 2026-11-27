@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title th:text="${file.file_name} + ' — 受注データ連携'">ファイル — 受注データ連携</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header th:replace="~{fragments :: header('ファイル')}"></header>
+<main>
+  <p class="crumb"><a href="/">ジョブの実行履歴</a> › 受信ファイル</p>
+  <h1 th:text="${file.file_name}">file.csv</h1>
+  <dl class="facts">
+    <div><dt>取引先</dt><dd th:text="${file.partner_code} + ' ' + ${file.partner_name}">T0012</dd></div>
+    <div><dt>SHA-256</dt><dd class="mono" th:text="${#strings.substring(file.sha256, 0, 16)} + '…'">…</dd></div>
+    <div><dt>状態</dt><dd th:text="${file.status == 'IMPORTED'} ? '取込済み' : (${file.status == 'FAILED'} ? '失敗' : '取込中')">取込済み</dd></div>
+    <div class="big"><dt>受注明細</dt><dd>
+      <a th:href="@{/files/{id}/orders(id=${file.id})}"><b th:text="${file.lines}">0</b> 行</a>
+      <span th:if="${file.lines > file.orders}" class="dupnote"
+            th:text="'（同じ発注番号・行番号が重複：' + ${file.lines - file.orders} + ' 行）'"></span>
+    </dd></div>
+    <div class="big"><dt>エラー行</dt><dd><b th:text="${#lists.size(errors)}">0</b> 行</dd></div>
+  </dl>
+
+  <h2>このファイルの実行</h2>
+  <table class="runs small">
+    <thead><tr><th>実行</th><th>状態</th><th>開始</th><th>終了</th><th class="n">読込</th><th class="n">登録</th><th class="n">エラー行</th><th>メモ</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${runs}">
+        <td class="id" th:text="'#' + ${r.id}">#1</td>
+        <td><span th:replace="~{fragments :: status(${r.status}, ${r.exit_code})}"></span></td>
+        <td class="t" th:text="${#dates.format(r.start_time, 'MM/dd HH:mm:ss')}"></td>
+        <td class="t" th:text="${r.end_time != null} ? ${#dates.format(r.end_time, 'HH:mm:ss')} : ''"></td>
+        <td class="n" th:text="${r.read}"></td>
+        <td class="n" th:text="${r.written}"></td>
+        <td class="n" th:text="${r.errors}"></td>
+        <td class="memo">
+          <span th:if="${r.attempt > 0}" class="tag" th:text="'再開（' + ${r.attempt + 1} + ' 回目）'"></span>
+          <span th:if="${r.attempt == 0 and r.id != runs[0].id}" class="tag new">別のジョブとして最初から</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>エラー行 <small>取引先への受注確認にも、この結果を返します</small></h2>
+  <table class="errors">
+    <thead><tr><th class="n">行</th><th>発注番号</th><th class="n">行番号</th><th>コード</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr th:each="e : ${errors}">
+        <td class="n" th:text="${e.record_no}">2</td>
+        <td class="mono" th:text="${e.order_no}"></td>
+        <td class="n" th:text="${e.line_no}"></td>
+        <td><span class="code" th:text="${e.code}">E01</span></td>
+        <td th:text="${e.message}"></td>
+      </tr>
+      <tr th:if="${#lists.isEmpty(errors)}"><td colspan="5" class="none">エラー行はありません</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

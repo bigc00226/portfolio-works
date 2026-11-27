@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ car.model }} {{ car.year }} 年{% endblock %}
+{% block main %}
+<div class="cols">
+<form class="card form" method="get" action="/">
+  <h2>車の情報</h2>
+  {% for name, label in [("model", "車種"), ("grade", "グレード"), ("color", "色"), ("drive", "駆動")] %}
+  <label>{{ label }}<select id="{{ name }}" name="{{ name }}">{% for v in levels[name] %}<option{% if v == car[name] %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+  {% endfor %}
+  <label>年式（初度登録）<input id="year" name="year" type="number" min="2012" max="2026" value="{{ car.year }}"></label>
+  <label>走行距離（km）<input id="mileage" name="mileage_km" type="number" step="1000" min="0" value="{{ car.mileage_km }}"></label>
+  <label>修復歴<select id="repaired" name="repaired"><option value="0"{% if not car.repaired %} selected{% endif %}>なし</option><option value="1"{% if car.repaired %} selected{% endif %}>あり</option></select></label>
+  <label>車検の残り（か月）<input id="inspection" name="inspection_months" type="number" min="0" max="36" value="{{ car.inspection_months }}"></label>
+  <button id="apply" type="submit">査定する</button>
+</form>
+<section class="result">
+  <div class="card price">
+    <span class="k">査定額（中央値）</span>
+    <b><span id="price">{{ "%.1f"|format(price) }}</span> 万円</b>
+    <div class="range"><span class="k">10〜90% の範囲</span><span class="v">{{ "%.1f"|format(lo) }} 〜 {{ "%.1f"|format(hi) }} 万円</span></div>
+    <div class="rbar"><i style="left:{{ "%.1f"|format(lo / hi * 100) }}%"></i><em style="left:{{ "%.1f"|format(price / hi * 100) }}%"></em></div>
+    <p class="note">実際の取引の 8 割がこの範囲に入るように補正（学習に出てこない車で確認）。範囲が広い車は担当者が確認します。</p>
+  </div>
+  <figure class="card"><figcaption>査定の根拠（SHAP）<span class="hint">基準：平均的な車 {{ "%.1f"|format(base) }} 万円 → 掛け算で</span></figcaption>{{ reasons|safe }}</figure>
+  <figure class="card"><figcaption>この車の走行距離と査定額<span class="hint">線：査定額　帯：10〜90%　●：入力した走行距離</span></figcaption>{{ curve|safe }}</figure>
+</section>
+</div>
+{% endblock %}

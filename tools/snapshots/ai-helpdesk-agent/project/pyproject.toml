@@ -1,0 +1,22 @@
+[project]
+name = "helpdesk-agent"
+version = "0.1.0"
+description = "社内ヘルプデスク AI エージェント（LangGraph・ローカル LLM・ツール呼び出し・評価）— 自主開発・データは架空"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.0",
+    "llama-cpp-python[server]==0.3.19",
+    "scikit-learn>=1.9",
+    "fastapi>=0.165",
+    "uvicorn>=0.54",
+    "jinja2>=3.1",
+    "httpx>=0.29",
+    "pydantic>=2.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

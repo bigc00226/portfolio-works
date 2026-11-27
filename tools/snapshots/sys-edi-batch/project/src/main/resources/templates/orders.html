@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<title th:text="'受注明細 ' + ${file.file_name} + ' — 受注データ連携'">受注明細 — 受注データ連携</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header th:replace="~{fragments :: header('受注明細')}"></header>
+<main>
+  <p class="crumb"><a href="/">ジョブの実行履歴</a> › <a th:href="@{/files/{id}(id=${file.id})}" th:text="${file.file_name}">file</a> › 受注明細</p>
+  <h1>受注明細 <small th:text="${file.partner_code} + ' ' + ${file.partner_name} + ' ・ ' + ${#lists.size(orders)} + ' 行'"></small></h1>
+  <table class="orders">
+    <thead>
+      <tr><th class="n">行</th><th>発注番号</th><th class="n">行番号</th><th>納品先</th><th>自社品番</th><th>品名（取引先）</th>
+          <th class="n">数量</th><th class="n">単価</th><th>納品日</th><th>出荷予定日</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr th:each="o : ${orders}" th:classappend="${o.copies > 1} ? 'dup'">
+        <td class="n" th:text="${o.record_no}">2</td>
+        <td class="mono" th:text="${o.order_no}"></td>
+        <td class="n" th:text="${o.line_no}"></td>
+        <td th:text="${o.ship_to_name}"></td>
+        <td class="mono" th:text="${o.item_code}"></td>
+        <td th:text="${o.item_name}"></td>
+        <td class="n" th:text="${#numbers.formatInteger(o.qty, 1, 'COMMA')}"></td>
+        <td class="n" th:text="${#numbers.formatInteger(o.unit_price, 1, 'COMMA')}"></td>
+        <td class="t" th:text="${#dates.format(o.delivery_date, 'MM/dd')}"></td>
+        <td class="t" th:text="${#dates.format(o.ship_date, 'MM/dd')}"></td>
+        <td><span th:if="${o.copies > 1}" class="code warn" th:text="'重複 ×' + ${o.copies}"></span></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿@inherits LayoutComponentBase
+@inject PlanService Plans
+
+<header class="top">
+    <div class="brand">
+        <svg class="logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 20h18M5 20V9l5 3V9l5 3V5h4v15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+        <b>生産計画</b><span>みほん製作所（架空）</span>
+    </div>
+    <nav>
+        <NavLink href="" Match="NavLinkMatch.All">計画（ガントチャート）</NavLink>
+        <NavLink href="promise">納期回答</NavLink>
+    </nav>
+    <div class="clock">計画の時刻 @Plans.Now.ToString("yyyy/MM/dd HH:mm")</div>
+</header>
+<main>
+    @Body
+</main>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

@@ -1,0 +1,22 @@
+[project]
+name = "credit-mlops"
+version = "0.1.0"
+description = "後払い審査モデルの運用基盤（MLflow・ドリフト監視・段階的な切り替え）— 自主開発・データは合成"
+requires-python = ">=3.12"
+dependencies = [
+    "mlflow>=3.18",
+    "scikit-learn>=1.9",
+    "pandas>=3.1",
+    "numpy>=2.5",
+    "fastapi>=0.165",
+    "uvicorn>=0.54",
+    "jinja2>=3.1",
+    "httpx>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}人員計画{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">☎</span>入電予測と人員計画 <small>サンプル通販 お客様センター（架空）</small></div>
+  <div class="meta">平均処理時間 {{ p.aht }} 秒・{{ p.target }} 秒以内に {{ (p.sl * 100)|round|int }}%・離席 {{ (p.shrinkage * 100)|round|int }}%</div>
+</header>
+<main>
+{% block body %}{% endblock %}
+</main>
+</body>
+</html>

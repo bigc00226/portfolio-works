@@ -1,0 +1,139 @@
+@page "/"
+@rendermode InteractiveServer
+@inject PlanService Plans
+
+<PageTitle>生産計画 — みほん製作所</PageTitle>
+
+@if (view is null)
+{
+    <p class="loading">計画を計算しています…</p>
+}
+else
+{
+    <section class="kpis">
+        <div class="kpi"><span>注文</span><b>@view.Orders.Count</b><small>件</small></div>
+        <div class="kpi @(view.Late.Count > 0 ? "warn" : "ok")"><span>納期遅れ</span><b>@view.Late.Count</b><small>件</small></div>
+        <div class="kpi"><span>段取りの合計</span><b>@Hm(view.TotalSetup)</b></div>
+        <div class="kpi"><span>計画の起点</span><b>@view.Plan.From.ToString("M/d HH:mm")</b></div>
+    </section>
+
+    <section class="card">
+        <header>
+            <h2>ガントチャート</h2>
+            <div class="pager">
+                <button @onclick="() => Move(-1)" disabled="@(page == 0)">◀ 前へ</button>
+                <span>@days[0].ToString("M/d（ddd）", Ja) 〜 @days[^1].ToString("M/d（ddd）", Ja)</span>
+                <button @onclick="() => Move(1)">次へ ▶</button>
+            </div>
+        </header>
+        <Gantt View="view" Days="days" Highlight="@Highlight" />
+        <p class="legend">
+            <i class="lg s45c"></i>S45C <i class="lg ss400"></i>SS400 <i class="lg sus"></i>SUS304 <i class="lg al"></i>A5052
+            <i class="lg setup"></i>段取り <i class="lg off"></i>休憩・稼働しない時間 <i class="lg late"></i>納期に遅れる注文
+        </p>
+    </section>
+
+    <section class="card">
+        <header><h2>設備の負荷</h2><small>段取り＋加工の時間 ÷ その日の稼働時間</small></header>
+        <table class="load">
+            <thead>
+                <tr><th>設備</th>@foreach (var d in days) { <th>@d.ToString("M/d（ddd）", Ja)</th> }</tr>
+            </thead>
+            <tbody>
+                @foreach (var m in view.Factory.Machines)
+                {
+                    var cal = view.Factory.CalendarOf(m);
+                    <tr>
+                        <th>@m.Code <small>@m.Name</small></th>
+                        @foreach (var d in days)
+                        {
+                            var load = view.Load[m.Code].GetValueOrDefault(d);
+                            var cap = cal.Capacity(d);
+                            var pct = cap > TimeSpan.Zero ? (int)Math.Round(load / cap * 100) : 0;
+                            var cell = $"ld-{m.Code}-{d:MMdd}";
+                            <td class="@Level(pct)" id="@cell"><b>@pct%</b><small>@Hm(load) / @Hm(cap)</small></td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <header><h2>注文</h2><small>納期の早い順・完了は検査が終わる時刻</small></header>
+        <table class="orders">
+            <thead>
+                <tr><th>注文番号</th><th>品目</th><th class="num">数量</th><th>受注日</th><th>納期</th><th>完了予定</th><th>状態</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var o in view.Orders)
+                {
+                    var done = view.Plan.Completion(o.No);
+                    var late = view.Late.Contains(o.No);
+                    var rowId = "o-" + o.No;
+                    var rowCls = (late ? "late" : "") + (o.No == Highlight ? " hl" : "");
+                    <tr id="@rowId" class="@rowCls">
+                        <td class="no">@o.No</td>
+                        <td>@o.ItemCode <small>@view.Factory.Items[o.ItemCode].Name</small></td>
+                        <td class="num">@o.Qty</td>
+                        <td>@o.Received.ToString("M/d")</td>
+                        <td>@o.Due.ToString("M/d（ddd）", Ja)</td>
+                        <td>@done?.ToString("M/d HH:mm")</td>
+                        <td>
+                            @if (late)
+                            {
+                                <span class="tag late">遅れ +@(DateOnly.FromDateTime(done!.Value).DayNumber - o.Due.DayNumber) 日</span>
+                            }
+                            else
+                            {
+                                <span class="tag ok">予定どおり</span>
+                            }
+                        </td>
+                        <td>
+                            @if (o.Received == today)
+                            {
+                                <button class="link" @onclick="() => Cancel(o.No)">取消</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+}
+
+@code {
+    static readonly CultureInfo Ja = new("ja-JP");
+
+    [SupplyParameterFromQuery(Name = "order")] public string? Highlight { get; set; }
+
+    PlanView? view;
+    List<DateOnly> days = [];
+    int page;
+    DateOnly today;
+
+    protected override async Task OnInitializedAsync() => await Load();
+
+    async Task Load()
+    {
+        view = await Plans.PlanAsync();
+        today = DateOnly.FromDateTime(Plans.Now);
+        days = view.WorkDays(page * 6, 6);
+    }
+
+    void Move(int step)
+    {
+        page = Math.Max(0, page + step);
+        days = view!.WorkDays(page * 6, 6);
+    }
+
+    async Task Cancel(string no)
+    {
+        await Plans.CancelAsync(no);
+        await Load();
+    }
+
+    static string Hm(TimeSpan t) => $"{(int)t.TotalHours}:{t.Minutes:00}";
+
+    static string Level(int pct) => pct >= 95 ? "full" : pct >= 75 ? "high" : pct >= 40 ? "mid" : pct > 0 ? "low" : "none";
+}

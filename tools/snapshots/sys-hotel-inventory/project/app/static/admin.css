@@ -1,0 +1,48 @@
+/* 管理画面（旅館みほん・在庫と料金） */
+:root { --ink: #23201c; --quiet: #6d665d; --line: #e2dcd2; --bg: #f6f3ee; --accent: #8a4b2a; --full: #c0392b; --eve: #2f5d8a; --peak: #8a4b2a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Segoe UI", "Yu Gothic UI", "Meiryo", system-ui, sans-serif; }
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 60px; background: #2b2420; color: #f3ede4; }
+.brand { font-size: 19px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: .04em; }
+.brand small { font-weight: 400; font-size: 13px; color: #cfc4b5; margin-left: 6px; }
+.mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 16px; }
+header nav { font-size: 13px; color: #cfc4b5; }
+main { padding: 22px 28px 40px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 20px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+h2 small { font-weight: 400; font-size: 13px; color: var(--quiet); margin-left: 8px; }
+table { border-collapse: collapse; width: 100%; }
+.grid th, .grid td { border: 1px solid var(--line); text-align: center; }
+.grid thead th { font-size: 13px; padding: 6px 2px; background: #faf7f2; font-weight: 600; }
+.grid thead th span { display: block; font-size: 11px; color: var(--quiet); font-weight: 400; }
+.grid thead th.holiday_eve { color: var(--eve); background: #eef3f9; }
+.grid thead th.peak { color: var(--peak); background: #f8eee6; }
+.grid th.rt { text-align: left; padding: 8px 12px; width: 190px; font-size: 14px; }
+.grid th.rt span { display: block; font-size: 12px; color: var(--quiet); font-weight: 400; }
+.cell { padding: 6px 2px; cursor: pointer; }
+.cell b { display: block; font-size: 15px; }
+.cell span { font-size: 11px; color: var(--quiet); }
+.cell em { display: block; font-style: normal; font-size: 11px; color: var(--quiet); }
+.cell:hover { background: #fbf6ee; }
+.cell.full { background: #fdecea; }
+.cell.full b { color: var(--full); }
+.cell.edit { background: #fff8e6; }
+.cell.edit label { display: block; font-size: 11px; color: var(--quiet); }
+.cell.edit input { width: 52px; font: inherit; font-size: 14px; padding: 2px 4px; margin: 2px 0; text-align: center; }
+.cell.edit button { font: inherit; font-size: 12px; padding: 1px 10px; border: none; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
+.legend { margin: 10px 0 0; font-size: 12px; color: var(--quiet); display: flex; gap: 14px; }
+.legend .k { padding: 1px 8px; border-radius: 4px; }
+.legend .holiday_eve { background: #eef3f9; color: var(--eve); }
+.legend .peak { background: #f8eee6; color: var(--peak); }
+.legend .full { background: #fdecea; color: var(--full); }
+.cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+.list th { text-align: left; font-size: 12px; color: var(--quiet); font-weight: 600; border-bottom: 1px solid var(--line); padding: 5px 8px; }
+.list td { border-bottom: 1px solid var(--line); padding: 7px 8px; font-size: 14px; }
+.list .num { text-align: right; }
+.list .mono { font-family: Consolas, monospace; font-size: 13px; }
+.list tr.cancelled td { color: #a39b90; }
+.tag { display: inline-block; border-radius: 999px; padding: 0 9px; font-size: 12px; font-weight: 700; }
+.tag.on { background: #e5f3ea; color: #1f7a45; }
+.tag.off { background: #eee; color: #777; }
+.tag.warn { background: #fff1d6; color: #9a6200; }
+.empty { color: var(--quiet); }

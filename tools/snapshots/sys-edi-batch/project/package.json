@@ -1,0 +1,12 @@
+{
+  "name": "edi-batch-devdb",
+  "private": true,
+  "description": "開発・テスト用の PostgreSQL（PGlite を pglite-server で起動）",
+  "scripts": {
+    "db": "pglite-server --db=data/pgdata --port=4721 --max-connections=12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.0",
+    "@electric-sql/pglite-socket": "0.3.0"
+  }
+}
