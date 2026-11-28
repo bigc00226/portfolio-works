@@ -22,7 +22,7 @@
       if (o.load) { Browser.loading(tab, true); await wait(o.load); }
       this.cur[tab] = key;
       const doc = await WP.show(key);
-      Browser.nav(tab, { title: WP.title(key), url: S.data.urls[key], page: 'wp', fav: 'dev' });
+      Browser.nav(tab, { title: WP.title(key), url: (S.data.urls || {})[key] || 'localhost:4831', page: 'wp', fav: 'dev' });
       if (o.load) Browser.loading(tab, false);
       await wait(o.after != null ? o.after : 300);
       return doc;

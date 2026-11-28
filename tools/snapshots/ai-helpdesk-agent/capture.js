@@ -4,7 +4,7 @@
  * movie-work/toolchains) run in its working folder at each stage of the video (stages.js). Every answer, tool call,
  * evaluation and terminal output in the video is the model's real output from these runs.
  *
- *   node tools/snapshots/ai-helpdesk-agent/capture.js [working folder]
+ *   node tools/snapshots/ai-helpdesk-agent/capture.js [working folder] [--resume]
  *
  * The working folder (default C:/Users/Administrator/Documents/movie-work/ai-helpdesk-agent/helpdesk-agent) holds the
  * project's own .venv; the model file is in ../models (Qwen/Qwen3-4B-GGUF, Qwen3-4B-Q4_K_M.gguf, Apache-2.0).
@@ -25,7 +25,7 @@ const puppeteer = require(path.join(ROOT, 'node_modules/puppeteer-core'));
 const { serializeInPage } = require(path.join(ROOT, 'tools/wp/playground'));
 const ST = require('./stages');
 
-const WORK = path.resolve(process.argv[2] || 'C:/Users/Administrator/Documents/movie-work/ai-helpdesk-agent/helpdesk-agent');
+const WORK = path.resolve(process.argv.slice(2).find((x) => !x.startsWith('--')) || 'C:/Users/Administrator/Documents/movie-work/ai-helpdesk-agent/helpdesk-agent');
 const MODELS = path.resolve(WORK, '..', 'models');
 const VIDEO = path.join(ROOT, 'public/videos/ai-helpdesk-agent');
 const OUT = path.join(VIDEO, 'js');
@@ -154,71 +154,126 @@ const Q = {
   toner: '複合機のトナーが切れたので交換をお願いします',
 };
 
+/* every step's real output is kept in a checkpoint (movie-work/ai-helpdesk-agent/capture-checkpoint.json), so a late
+   failure does not throw away the slow model runs: `--resume` skips the steps already done */
+const CK = path.join(WORK, '..', 'capture-checkpoint.json');
+let done = {};
+function save(name) {
+  done[name] = true;
+  fs.writeFileSync(CK, JSON.stringify({ RUNS, pages: SNAP.pages, sheets: SHEETS, done }));
+  log('saved', name);
+}
+async function step(name, fn) {
+  if (done[name]) { log('skip', name, '(checkpoint)'); return; }
+  await fn();
+  save(name);
+}
+/** the model server, started when a step needs it — after waiting for free memory (the PC is shared) */
+let llm = null;
+async function needLlm() {
+  if (llm) return;
+  for (let i = 0; i < 240; i++) {
+    const free = Number(execSync('powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)"').toString().trim());
+    if (free >= 3000) break;
+    if (i % 10 === 0) log('waiting for free memory', free, 'MB');
+    await wait(15000);
+  }
+  llm = await server('llm');
+  if (!RUNS.llmServer) RUNS.llmServer = { head: toHtml(llm.buf).filter((s) => KEEP.test(s.replace(/<[^>]+>/g, ''))) };
+  log('llm up');
+}
+const KEEP = /^空きメモリ|general\.name|print_info: file size|print_info: model type|CPU_Mapped model buffer|KV buffer size|Uvicorn running|Started server|Application startup/;
+async function browserPage() {
+  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 1800000, args: ['--lang=ja-JP', '--hide-scrollbars'] });
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1920, height: 947 });
+  page.setDefaultTimeout(1200000);
+  return { browser, page };
+}
+
 async function main() {
-  fs.rmSync(path.join(WORK, 'reports'), { recursive: true, force: true });
-  const freshData = () => fs.cpSync(path.join(ST.PROJECT, 'data'), path.join(WORK, 'data'), { recursive: true, force: true });
-  freshData();
-  ST.apply(0, WORK);
+  if (process.argv.includes('--resume') && fs.existsSync(CK)) {
+    const c = JSON.parse(fs.readFileSync(CK, 'utf8'));
+    Object.assign(RUNS, c.RUNS); Object.assign(SNAP.pages, c.pages); Object.assign(SHEETS, c.sheets); done = c.done;
+    log('resume', Object.keys(done).join(' '));
+  } else {
+    fs.rmSync(path.join(WORK, 'reports'), { recursive: true, force: true });
+    fs.cpSync(path.join(ST.PROJECT, 'data'), path.join(WORK, 'data'), { recursive: true, force: true });
+  }
   RUNS.today = ENV.HELPDESK_TODAY;
   RUNS.questions = Q;
 
-  /* 1 the model server (21:10) */
-  const llm = await server('llm');
-  log('llm up');
-  /* 2 the agent as first written: the router must always pick a tool → GraphRecursionError (21:18) */
-  record('chat0', await py('-m', 'helpdesk.chat', Q.leave), '21:18', false);
-  /* 3 "none" and MAX_STEPS (21:26), the graph's test (21:28) */
-  ST.apply(1, WORK);
-  record('chat1', await py('-m', 'helpdesk.chat', Q.leave), '21:26', true);
-  record('graphTest', await pytest('tests/test_graph.py'), '21:28', true);
-  /* 4 the evaluation without the date (21:42) → with the date, the weeks and the validation (22:02) */
-  ST.apply(2, WORK);
-  record('eval2', await py('-m', 'helpdesk.evaluate'), '21:42', true);
-  RUNS.eval2 = JSON.parse(fs.readFileSync(path.join(WORK, 'reports/eval.json'), 'utf8'));
-  ST.apply(3, WORK);
-  record('toolsTest', await pytest('tests/test_tools.py'), '22:00', true);
-  record('eval3', await py('-m', 'helpdesk.evaluate'), '22:02', true);
-  RUNS.eval3 = JSON.parse(fs.readFileSync(path.join(WORK, 'reports/eval.json'), 'utf8'));
-
-  /* 5 the chat screen after a cut (22:22): 有給・貸出 PC・VPN (the hidden instruction) */
-  ST.apply(4, WORK);
-  freshData();
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 1800000, args: ['--lang=ja-JP', '--hide-scrollbars'] });
-  try {
-    const page = await browser.newPage();
-    await page.setViewport({ width: 1920, height: 947 });
-    page.setDefaultTimeout(1200000);
-    let api = await server('api');
-    RUNS.api4Head = toHtml(api.buf);
-    await page.goto(API + '/', { waitUntil: 'networkidle0' });
-    await grab(page, 'chat0');
-    await ask(page, Q.leave, 'chat1');
-    await ask(page, Q.loan, 'chat2');
-    await ask(page, Q.vpn, 'chat3');
-    RUNS.api4 = await api.stop();
-
-    /* 6 the guard (22:35), its test (22:37), the screen again (22:39): VPN, another person's 有給, a request */
-    ST.apply(5, WORK);
-    record('guardTest', await pytest('tests/test_guard.py'), '22:37', true);
-    api = await server('api');
-    RUNS.api5Head = toHtml(api.buf);
-    await page.goto(API + '/', { waitUntil: 'networkidle0' });
-    await ask(page, Q.vpn, 'chat4');
-    await ask(page, Q.other, 'chat5');
-    await ask(page, Q.toner, 'chat6');
-    RUNS.api5 = await api.stop();
-  } finally {
-    await browser.close();
+  /* 1 the agent as first written: the router must always pick a tool → GraphRecursionError (21:18) */
+  await step('chat0', async () => { ST.apply(0, WORK); await needLlm(); record('chat0', await py('-m', 'helpdesk.chat', Q.leave), '21:18', false); });
+  /* 2 "none" and MAX_STEPS (21:26), the graph's test (21:28) */
+  await step('chat1', async () => { ST.apply(1, WORK); await needLlm(); record('chat1', await py('-m', 'helpdesk.chat', Q.leave), '21:26', true); });
+  await step('graphTest', async () => { ST.apply(1, WORK); record('graphTest', await pytest('tests/test_graph.py'), '21:28', true); });
+  /* 3 the evaluation without the date (21:42) → with the date, the weeks and the validation (22:02) */
+  await step('eval2', async () => {
+    ST.apply(2, WORK); await needLlm();
+    record('eval2', await py('-m', 'helpdesk.evaluate'), '21:42', true);
+    RUNS.eval2Rows = JSON.parse(fs.readFileSync(path.join(WORK, 'reports/eval.json'), 'utf8'));
+  });
+  await step('toolsTest', async () => { ST.apply(3, WORK); record('toolsTest', await pytest('tests/test_tools.py'), '22:00', true); });
+  await step('eval3', async () => {
+    ST.apply(3, WORK); await needLlm();
+    record('eval3', await py('-m', 'helpdesk.evaluate'), '22:02', true);
+    RUNS.eval3Rows = JSON.parse(fs.readFileSync(path.join(WORK, 'reports/eval.json'), 'utf8'));
+  });
+  /* 4 the chat screen after a cut (22:22): 有給・貸出 PC・VPN (the hidden instruction) */
+  await step('ui4', async () => {
+    ST.apply(4, WORK); await needLlm();
+    fs.cpSync(path.join(ST.PROJECT, 'data'), path.join(WORK, 'data'), { recursive: true, force: true });
+    const { browser, page } = await browserPage();
+    try {
+      const api = await server('api');
+      RUNS.api4Head = toHtml(api.buf);
+      await page.goto(API + '/', { waitUntil: 'networkidle0' });
+      await grab(page, 'chat0');
+      await ask(page, Q.leave, 'chat1');
+      await ask(page, Q.loan, 'chat2');
+      await ask(page, Q.vpn, 'chat3');
+      RUNS.api4 = await api.stop();
+    } finally { await browser.close(); }
+  });
+  /* 5 the guard (22:35), its test (22:37), the screen again (22:39): VPN, another person's 有給, a request */
+  await step('guardTest', async () => { ST.apply(5, WORK); record('guardTest', await pytest('tests/test_guard.py'), '22:37', true); });
+  await step('ui5', async () => {
+    ST.apply(5, WORK); await needLlm();
+    const { browser, page } = await browserPage();
+    try {
+      const api = await server('api');
+      RUNS.api5Head = toHtml(api.buf);
+      await page.goto(API + '/', { waitUntil: 'networkidle0' });
+      await ask(page, Q.vpn, 'chat4');
+      await ask(page, Q.other, 'chat5');
+      await ask(page, Q.toner, 'chat6');
+      RUNS.api5 = await api.stop();
+    } finally { await browser.close(); }
+    RUNS.loans = JSON.parse(fs.readFileSync(path.join(WORK, 'data/loans.json'), 'utf8'));
+    RUNS.tickets = JSON.parse(fs.readFileSync(path.join(WORK, 'data/tickets.json'), 'utf8'));
+  });
+  /* 6 the made-up ticket number: back to the router (22:47), the test (22:50), the screen again (22:51) */
+  await step('graphTest6', async () => { ST.apply(6, WORK); record('graphTest6', await pytest('tests/test_graph.py'), '22:50', true); });
+  await step('ui6', async () => {
+    ST.apply(6, WORK); await needLlm();
+    const { browser, page } = await browserPage();
+    try {
+      const api = await server('api');
+      RUNS.api6Head = toHtml(api.buf);
+      await page.goto(API + '/', { waitUntil: 'networkidle0' });
+      await ask(page, Q.toner, 'chat7');
+      RUNS.api6 = await api.stop();
+    } finally { await browser.close(); }
+    RUNS.tickets = JSON.parse(fs.readFileSync(path.join(WORK, 'data/tickets.json'), 'utf8'));
+  });
+  /* 7 every test (22:58) */
+  await step('pytestAll', async () => { ST.apply(ST.LAST, WORK); record('pytestAll', await pytest(), '22:58', true); });
+  if (llm) {
+    const l = await llm.stop();
+    fs.writeFileSync(path.join(WORK, '..', 'llm-server-capture.log'), l.lines.join('\n'));
+    RUNS.llmServer.perf = l.lines.filter((s) => /eval time/.test(s)).slice(0, 400);
   }
-  RUNS.loans = JSON.parse(fs.readFileSync(path.join(WORK, 'data/loans.json'), 'utf8'));
-  RUNS.tickets = JSON.parse(fs.readFileSync(path.join(WORK, 'data/tickets.json'), 'utf8'));
-
-  /* 7 every test (22:55) */
-  record('pytestAll', await pytest(), '22:55', true);
-  const l = await llm.stop();
-  const keep = (s) => /^空きメモリ|general\.name|print_info: file size|print_info: model type|CPU_Mapped model buffer|KV buffer size|n_ctx|n_threads|Using chat|Uvicorn running|Started server|Application startup/.test(s.replace(/<[^>]+>/g, ''));
-  RUNS.llmServer = { head: l.lines.filter(keep), n: l.lines.length, perf: l.lines.filter((s) => /eval time/.test(s)).slice(0, 400), stop: l.stop };
-  fs.writeFileSync(path.join(WORK, '..', 'llm-server-capture.log'), l.lines.join('\n'));
 
   /* write */
   for (const [k, s] of Object.entries(SHEETS)) SNAP.css[k] = s.text;
@@ -232,7 +287,7 @@ async function main() {
 
 main().catch((e) => {
   console.error(e);
-  CHILDREN.forEach(kill);
+  CHILDREN.forEach(kill);  // the steps done so far stay in the checkpoint (--resume)
   try { ST.apply(ST.LAST, WORK); } catch (x) { /* ignore */ }
   process.exit(1);
 });

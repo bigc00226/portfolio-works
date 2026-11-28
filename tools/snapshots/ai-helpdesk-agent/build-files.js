@@ -47,12 +47,17 @@ const typed = {
   guard: body(GUARD, 5),
   search: noEnd(ST.SEARCH),
   rule: ST.DATARULE.replace(/^\n/, ''),
+  number: ST.NUMBER.replace(/\n$/, ''),
+  ans6: noEnd(ST.ANS6),
+  edge6: ST.EDGE6.trim(),
+  test6: ST.text('tests/test_graph.py', 6),
 };
 const want = {
   graph0: ST.text(GRAPH, 0), graph1: ST.text(GRAPH, 1), prompts1: ST.text(PROMPTS, 1), prompts3: ST.text(PROMPTS, 3),
   tools3: ST.text(TOOLS, 3), guard5: ST.text(GUARD, 5), tools5: ST.text(TOOLS, 5), prompts5: ST.text(PROMPTS, 5),
+  graph6: ST.text(GRAPH, 6),
 };
-const later = { s1: {}, s2: {}, s3: {}, s4: {}, s5: {} };
+const later = { s1: {}, s2: {}, s3: {}, s4: {}, s5: {}, s6: {} };
 for (const p of ST.files()) {
   for (let n = 1; n <= ST.LAST; n++) if (ST.text(p, n - 1) == null && ST.text(p, n) != null) later['s' + n][p] = ST.text(p, n);
 }

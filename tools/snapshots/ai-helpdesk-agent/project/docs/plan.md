@@ -4,7 +4,7 @@
 社員・手順書・データはすべて架空。
 
 ## 方針
-- モデルは手元で動かす：Qwen3-4B（Apache-2.0）の Q4_K_M（GGUF、約 2.5 GB）を llama.cpp で。CPU だけ・4 スレッド・文脈 3,072 トークン
+- モデルは手元で動かす：Qwen3-4B（Apache-2.0）の Q4_K_M（GGUF、約 2.5 GB）を llama.cpp で。CPU だけ・3 スレッド・文脈 3,072 トークン
 - 問い合わせの内容は社外に送らない
 - LangGraph の状態グラフ：router（どのツールを使うか）→ tools → router … → answer（ツールの結果だけで答える）
 - モデルの出力は JSON スキーマで縛る（ツール名と引数）

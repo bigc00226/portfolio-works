@@ -2,7 +2,7 @@
 
     python scripts/serve_llm.py
 
-モデル：Qwen3-4B（Apache-2.0）の Q4_K_M（GGUF・約 2.5 GB）。CPU だけ、4 スレッド、文脈 3,072 トークン。1 つだけ読み込む
+モデル：Qwen3-4B（Apache-2.0）の Q4_K_M（GGUF・約 2.5 GB）。CPU だけ、3 スレッド、文脈 3,072 トークン。1 つだけ読み込む
 """
 import ctypes
 import os
@@ -32,7 +32,7 @@ print(f"空きメモリ {free_gb():.1f} GB ／ モデル {size:.1f} GB（{os.pat
 if free_gb() < size + 0.8:  # 文脈（KV キャッシュ）と計算用に約 0.8 GB
     raise SystemExit("メモリが足りないので読み込まない")
 app = create_app(server_settings=ServerSettings(host="127.0.0.1", port=4832),
-                 model_settings=[ModelSettings(model=MODEL, model_alias="qwen3-4b", n_ctx=3072, n_threads=4, n_batch=256)])
+                 model_settings=[ModelSettings(model=MODEL, model_alias="qwen3-4b", n_ctx=3072, n_threads=3, n_batch=256)])
 
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=4832)

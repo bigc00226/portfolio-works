@@ -11,7 +11,7 @@ window.VIDEO = {
   title: '社内ヘルプデスク AI エージェントの開発（ローカル LLM・ツール呼び出し・評価） デモ',
   start: '2026-11-08T21:00',
   open: 'code', active: 'code',
-  steps: ['企画とツール', 'ローカル LLM', 'LangGraph のグラフ', '評価（40 問）', 'チャット画面', 'ガードレール', 'テスト'],
+  steps: ['企画とツール', 'ローカル LLM', 'LangGraph のグラフ', '評価（40 問）', 'チャット画面', 'ガードレール', '作り話の番号', 'テスト'],
   intro: {
     kicker: '自主開発 — 社内の IT・総務の問い合わせ窓口',
     brand: 'helpdesk-agent',

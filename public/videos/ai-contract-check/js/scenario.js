@@ -151,7 +151,7 @@
   scene('plan', async () => {
     Caption.step(1);
     Caption.set('自主開発：契約書チェック支援（Python・GiNZA）。契約書・会社・人はすべて架空。法的な助言ではありません');
-    await hoverLine('**法的な助言ではありません。**', { ax: 0.35, hold: 2200 });
+    await hoverLine('**法的な助言ではありません。**', { ax: 0.35, hold: 3400 });
     Caption.set('条・項・号に分ける → 個人情報を隠す → 係り受けのルールで「確かめる条項」に目印 → 注釈で評価');
     await hoverLine('- **条項の分割**', { ax: 0.3, hold: 1300 });
     await hoverLine('- **個人情報のマスキング**', { ax: 0.3, hold: 1300 });
@@ -237,7 +237,7 @@
     await Term.run('python -m contract.split', Out('split1'), { gap: 80 });
     Caption.fixed('4 通とも、条の番号は 1 から順に（秘密保持契約書は 12 条・13 項）');
     Issue.ok(termRows(/条\s+\d+ 項/, 900, 8), '番号どおり');
-    await readHold(2600);
+    await readHold(4000);
     Issue.hide();
   });
 
@@ -282,7 +282,7 @@
     await again('python -m contract.evaluate --pii', Out('pii2'), { gap: 60 });
     Caption.fixed(`金額の再現率 ${piiRow('pii2', '金額').r}・全体 ${piiRow('pii2', '全体').r}。隠した範囲の適合率 ${grab('pii2', /適合率 ([\d.]+)/)}（少し隠しすぎ）`);
     Issue.ok(termRows(/^\s+(人名|組織|住所|電話|口座|金額|日付|全体)\s/, 900, 12), '全部隠れた');
-    await readHold(3200);
+    await readHold(4400);
     Issue.hide();
     skip('07:32');
     await Term.run('python -m contract.mask data/contracts/web_seisaku.txt', Out('maskShow2'), { gap: 25 });
@@ -411,7 +411,7 @@
     await readHold(3400);
     Issue.hide();
     Caption.set('人が読むべき条項に目印をつけ、個人情報を隠して共有できる形に。判断は人が行う（法的な助言ではない）');
-    await wait(9000);
+    await wait(12000);
     Caption.hide();
   });
 

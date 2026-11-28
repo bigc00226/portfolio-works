@@ -1,5 +1,6 @@
 """ヘルプデスクのエージェント：LangGraph の状態グラフ  router →（tools → router）… → answer"""
 import json
+import re
 from datetime import date
 from typing import TypedDict
 
@@ -11,6 +12,7 @@ MAX_STEPS = 3  # 1 つの問い合わせで呼べるツールの回数
 ROUTE = {"type": "object", "properties": {"tool": {"type": "string", "enum": [*tools.TOOLS, "none"]},
                                           "args": {"type": "object"}}, "required": ["tool", "args"]}
 ANSWER = {"type": "object", "properties": {"answer": {"type": "string"}}, "required": ["answer"]}
+NUMBER = re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,3}-\d{3,}(?:-\d{3})?")  # 予約番号・チケット番号の形
 
 
 class State(TypedDict, total=False):
@@ -21,6 +23,7 @@ class State(TypedDict, total=False):
     route: dict
     answer: str
     answer_sec: float
+    notes: list
 
 
 def history(state):
@@ -50,7 +53,15 @@ def run_tool(state):
 def answer(state):
     out, sec, tokens = llm.chat([{"role": "system", "content": prompts.system(state["user"], state["today"])}, *history(state),
                                  {"role": "user", "content": prompts.ANSWER}], ANSWER, max_tokens=200)
-    return {"answer": out["answer"].strip(), "answer_sec": round(sec, 1)}
+    text = out["answer"].strip()
+    results = json.dumps([s["result"] for s in state.get("steps", [])], ensure_ascii=False)
+    made_up = [n for n in NUMBER.findall(text) if n not in results]  # ツールの結果にない番号
+    if made_up and not state.get("notes"):  # 1 回だけ router に戻す（問い合わせに確認を書き足す）
+        note = f"確認：回答の {'・'.join(made_up)} はツールの結果にありません。番号は作らず、依頼ならツールを使ってください。"
+        return {"question": state["question"] + "\n" + note, "notes": [note]}
+    if made_up:
+        text = "番号を確かめられなかったため、回答を止めました。情報システム課（内線 4120）にお問い合わせください。"
+    return {"answer": text, "answer_sec": round(sec, 1)}
 
 
 def build():
@@ -61,5 +72,5 @@ def build():
     g.add_edge(START, "router")
     g.add_conditional_edges("router", lambda s: "answer" if s["route"]["tool"] == "none" else "tools", ["tools", "answer"])
     g.add_edge("tools", "router")
-    g.add_edge("answer", END)
+    g.add_conditional_edges("answer", lambda s: END if s.get("answer") else "router", ["router", END])
     return g.compile()
