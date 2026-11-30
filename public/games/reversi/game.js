@@ -10,18 +10,23 @@
   const SANS = getComputedStyle(document.documentElement).getPropertyValue('--gk-sans').trim() || 'sans-serif';
   const MIN_THINK = [650, 600, 550, 400];
 
-  /* ---------- 対局相手（喫茶しろくろの人たち。すべてオリジナル） ---------- */
+  /* ---------- 対局相手（喫茶しろくろの人たち。すべてオリジナル） ----------
+     short: タイトルの相手選びに出す短い肩書き
+     face: 丸い枠に顔を大きく出すときの、顔の中心（絵の幅・高さに対する割合）と拡大率。絵を差し替えたらここを合わせます */
   const CPUS = [
-    { name: 'ひなた', role: 'マスターの孫・小学 2 年生', level: '入門', img: 'portrait-hinata', desc: 'カウンター席の常連（？）。好きなところに気ままに打ちますが、隅は何となく好き。',
+    { name: 'ひなた', role: 'マスターの孫・小学 2 年生', short: 'マスターの孫', level: '入門', img: 'portrait-hinata', face: [0.51, 0.375, 1.334], desc: 'カウンター席の常連（？）。好きなところに気ままに打ちますが、隅は何となく好き。',
       lines: { start: ['えへへ、おじいちゃんのまねっこ。よろしくね！', 'ひなた、黒も白もすきだよ！'], corner: ['すみっこ、とれた！'], lost: ['あっ、すみっこ……'], pass: ['うーん、置くところないよ〜'], win: ['やったぁ！ひなたの勝ち！'], lose: ['まけちゃった……でも楽しかった！'], draw: ['おんなじ数だ！すごーい！'] } },
-    { name: 'むぎ', role: '看板猫（茶トラ）', level: '初級', img: 'portrait-mugi', desc: 'いちばんたくさん返せる手が大好き。それと、角っこも大好き。',
+    { name: 'むぎ', role: '看板猫（茶トラ）', short: '茶トラの看板猫', level: '初級', img: 'portrait-mugi', face: [0.514, 0.335, 1.49], desc: 'いちばんたくさん返せる手が大好き。それと、角っこも大好き。',
       lines: { start: ['にゃあ。（カウンターから飛び降りてきた）'], corner: ['にゃっ。（角っこに陣取った）'], lost: ['……にゃ。（しっぽをぱたぱたさせている）'], pass: ['にゃ……。（あくびをした）'], win: ['にゃーん♪（満足げに丸くなった）'], lose: ['ふにゃ。（毛づくろいを始めた）'], draw: ['にゃ？'] } },
-    { name: '律子', role: '昼休みの常連・会社員', level: '中級', img: 'portrait-ritsuko', desc: '4 手先まで読み、打てる場所の数・隅・確定石をよく考えて打ちます。',
+    { name: '律子', role: '昼休みの常連・会社員', short: '昼休みの常連', level: '中級', img: 'portrait-ritsuko', face: [0.51, 0.365, 1.37], desc: '4 手先まで読み、打てる場所の数・隅・確定石をよく考えて打ちます。',
       lines: { start: ['昼休みの一局、付き合ってもらえますか？', 'コーヒーが来るまでに、決着をつけましょう。'], corner: ['角、いただきますね。'], lost: ['……そこを取られるとは。'], pass: ['パスです。打てる場所がありません。'], win: ['ごちそうさまでした。いい勝負でした。'], lose: ['参りました。午後の仕事、がんばれそうです。'], draw: ['引き分け……奇遇ですね。'] } },
-    { name: 'マスター', role: '喫茶しろくろの店主', level: '上級', img: 'portrait-master', desc: '6〜10 手先まで読み、残り 14 マスからは最後まで読み切って石差を最大にします。',
+    { name: 'マスター', role: '喫茶しろくろの店主', short: '喫茶の店主', level: '上級', img: 'portrait-master', face: [0.483, 0.335, 1.49], desc: '6〜10 手先まで読み、残り 14 マスからは最後まで読み切って石差を最大にします。',
       lines: { start: ['いらっしゃい。コーヒーが冷めないうちに、一局どうだい。', 'ゆっくりしていきなさい。……盤の上以外はね。'], corner: ['隅はもらっておこう。'], lost: ['ほう、いい隅だ。'], pass: ['おっと、パスだ。'], win: ['ふふ、今日のところは私の勝ちだね。おかわりはいるかい？'], lose: ['お見事。今日のコーヒーは私のおごりだ。'], draw: ['引き分けか。いい腕だ。'] } },
   ];
   const CORNERS = [11, 18, 81, 88];
+
+  /** 顔のまわりを大きく出した丸い枠（タイトル・対局中・結果・遊び方） */
+  const faceOf = (c, cls = '') => `<span class="face ${cls}" style="--fx:${c.face[0]};--fy:${c.face[1]};--zf:${c.face[2]}"><img src="img/${c.img}.webp" alt="" draggable="false"></span>`;
 
   const HELP = () => `
     <h3>操作</h3>
@@ -37,7 +42,7 @@
       <li>終局のとき、石の多い方が勝ち。空いたマスはどちらにも数えません。</li>
     </ul>
     <h3>対局相手</h3>
-    <table>${CPUS.map((c) => `<tr><th>${c.level}</th><td><b>${c.name}</b>（${c.role}）<br>${c.desc}</td></tr>`).join('')}</table>`;
+    <table>${CPUS.map((c) => `<tr><th>${faceOf(c)}${c.level}</th><td><b>${c.name}</b>（${c.role}）<br>${c.desc}</td></tr>`).join('')}</table>`;
 
   GK.init({ id: 'reversi', title: '喫茶しろくろ', help: HELP, menu: openMenu });
 
@@ -185,7 +190,7 @@
     const cnt = game ? game.count()[color - 1] : 2;
     const stone = `<i class="stone ${color === BLACK ? 'b' : 'w'}"></i>`;
     let av, nm, sub;
-    if (mode === 'cpu' && color === cpu) { av = `<img class="pc-av" src="img/${C().img}.webp" alt="">`; nm = C().name; sub = `${C().level}・${C().role}`; }
+    if (mode === 'cpu' && color === cpu) { av = faceOf(C(), 'pc-av'); nm = C().name; sub = `${C().level}・${C().role}`; }
     else { av = `<span class="pc-av stoneav">${stone.replace('stone', 'stone big')}</span>`; nm = mode === 'pvp' ? (color === BLACK ? 'プレイヤー 1' : 'プレイヤー 2') : 'あなた'; sub = color === BLACK ? '黒・先手' : '白・後手'; }
     return `<div class="pc-in">${av}<div class="pc-meta"><div class="pc-name">${nm}</div><div class="pc-sub">${sub}</div><span class="pc-think">考え中<b>.</b><b>.</b><b>.</b></span></div><div class="pc-count">${stone}<span class="n">${cnt}</span></div></div>`;
   }
@@ -238,7 +243,7 @@
 
   /* ---------- タイトル ---------- */
   function buildTitle() {
-    $('#opps').innerHTML = CPUS.map((c, i) => `<button type="button" class="opp" data-lv="${i}"><img src="img/${c.img}.webp" alt="" draggable="false"><span class="opp-txt"><span class="opp-lv">${c.level}</span><b>${c.name}</b><small>${c.role}</small><em class="opp-rec"></em></span></button>`).join('');
+    $('#opps').innerHTML = CPUS.map((c, i) => `<button type="button" class="opp" data-lv="${i}">${faceOf(c)}<span class="opp-txt"><span class="opp-lv">${c.level}</span><b>${c.name}</b><small>${c.short}</small><em class="opp-rec"></em></span></button>`).join('');
     $$('.opp').forEach((b) => b.addEventListener('click', () => { settings.level = +b.dataset.lv; GK.sfx('select'); refreshTitle(); }));
     $$('#modes .chip').forEach((b) => b.addEventListener('click', () => { settings.mode = b.dataset.mode; GK.sfx('select'); refreshTitle(); }));
     $$('#colors .chip').forEach((b) => b.addEventListener('click', () => { settings.color = +b.dataset.color; GK.sfx('select'); refreshTitle(); }));
@@ -258,7 +263,7 @@
     $('#pvp-note').hidden = settings.mode === 'cpu';
     const save = GK.store.get('save', null), rb = $('#btn-resume');
     rb.hidden = !save;
-    if (save) rb.textContent = `続きから（${save.mode === 'pvp' ? 'ふたりで' : CPUS[save.level].name}・${save.moves.filter((m) => m !== PASS).length} 手）`;
+    if (save) rb.innerHTML = `<span>続きから</span><small>${save.mode === 'pvp' ? 'ふたりで' : CPUS[save.level].name}・${save.moves.filter((m) => m !== PASS).length} 手</small>`;
     GK.store.set('settings', settings);
   }
   function toTitle() {
@@ -388,7 +393,8 @@
     let res;
     if (mode === 'pvp') res = x === o ? 'draw' : 'win';
     else { const mine = human === BLACK ? x : o, theirs = human === BLACK ? o : x; res = mine > theirs ? 'win' : mine < theirs ? 'lose' : 'draw'; }
-    result = { x, o, diff, res };
+    const words = mode === 'cpu' ? pick(res === 'win' ? C().lines.lose : res === 'lose' ? C().lines.win : C().lines.draw) : '';
+    result = { x, o, diff, res, words };
     if (mode === 'cpu' && !game.custom) {
       const recs = records(), r = recs[level];
       r[res === 'win' ? 0 : res === 'lose' ? 1 : 2]++;
@@ -401,17 +407,18 @@
     const label = mode === 'pvp' ? (x === o ? '引き分け' : x > o ? '黒の勝ち' : '白の勝ち') : res === 'win' ? '勝ち' : res === 'lose' ? '負け' : '引き分け';
     stamp(label, mode === 'pvp' ? (x === o ? 'draw' : 'win') : res);
     GK.sfx(res === 'lose' ? 'lose' : res === 'draw' ? 'ok' : 'win');
-    if (mode === 'cpu') say(res === 'win' ? C().lines.lose : res === 'lose' ? C().lines.win : C().lines.draw, 4200);
+    if (mode === 'cpu') say(words, 4200);
     await GK.wait(1500);
     if (screen === 'game' && over) showResult(label);
   }
   async function showResult(label) {
-    const { x, o, diff, res } = result;
+    const { x, o, diff, res, words } = result;
     const c = C(), rec = records()[level];
     const lead = mode === 'pvp' ? (x === o ? '同じ数で引き分けです。' : `${x > o ? '黒' : '白'}が ${diff} 石差で勝ちました。`)
       : res === 'win' ? `${diff} 石差で、あなたの勝ちです。` : res === 'lose' ? `${diff} 石差で、${c.name}の勝ちです。` : '同じ数で引き分けです。';
     const rows = mode === 'pvp' ? '' : `<tr><th>対局相手</th><td>${c.name}（${c.level}）</td></tr><tr><th>あなたの石</th><td>${human === BLACK ? '黒（先手）' : '白（後手）'}</td></tr><tr><th>待った・ヒント</th><td>${undos} 回・${hints} 回</td></tr><tr><th>${c.name}との成績</th><td>${rec[0]}勝 ${rec[1]}敗${rec[2] ? ` ${rec[2]}分` : ''}${rec[3] ? `（最大 ${rec[3]} 石差）` : ''}</td></tr>`;
-    const body = `<p class="final"><i class="stone b"></i> <b>${x}</b> 対 <b>${o}</b> <i class="stone w"></i></p><p>${lead}</p>${rows ? `<table>${rows}</table>` : ''}`;
+    const score = `<p class="final"><i class="stone b"></i> <b>${x}</b> 対 <b>${o}</b> <i class="stone w"></i></p><p>${lead}${words ? `<span class="words">${words}</span>` : ''}</p>`;
+    const body = `${mode === 'cpu' ? `<div class="res-head">${faceOf(c)}<div>${score}</div></div>` : score}${rows ? `<table>${rows}</table>` : ''}`;
     const v = await GK.modal({ title: mode === 'pvp' ? label : label + (res === 'win' ? '！' : ''), body, dismissable: false,
       buttons: [{ label: 'タイトルへ', value: 'title', ghost: true }, { label: '盤面を見る', value: 'look' }, { label: 'もう一局', value: 'again', primary: true }] });
     if (v === 'again') startGame(null);

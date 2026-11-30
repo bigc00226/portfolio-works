@@ -1,6 +1,6 @@
 # 喫茶しろくろ ― 画像の生成プロンプト
 
-ゲーム: `public/games/reversi/`（6 枚中 0 枚が生成済み、6 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/reversi/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/reversi/`（6 枚中 6 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- reversi` が `public/games/reversi/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -17,12 +17,12 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（全面）。右側に設定パネルが重なるので、主役は左寄りに | Ideogram（3.0） |
-| ⬜ | [`img/bg-cafe.webp`](#bg-cafe) | 1600×1000 | 背景 | 対局画面の背景（盤の後ろ。暗めのグラデーションを重ねて表示） | Midjourney（v7） |
-| ⬜ | [`img/portrait-hinata.webp`](#portrait-hinata) | 512×512 | 人物 | 入門の対局相手（マスターの孫娘） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/portrait-mugi.webp`](#portrait-mugi) | 512×512 | 人物 | 初級の対局相手（店の看板猫） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/portrait-ritsuko.webp`](#portrait-ritsuko) | 512×512 | 人物 | 中級の対局相手（昼休みに来る常連） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/portrait-master.webp`](#portrait-master) | 512×512 | 人物 | 上級の対局相手（喫茶しろくろの店主） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（全面）。右側に設定パネルが重なるので、主役は左寄りに | Ideogram（3.0） |
+| ✅ | [`img/bg-cafe.webp`](#bg-cafe) | 1600×1000 | 背景 | 対局画面の背景（盤の後ろ。暗めのグラデーションを重ねて表示） | Midjourney（v7） |
+| ✅ | [`img/portrait-hinata.webp`](#portrait-hinata) | 512×512 | 人物 | 入門の対局相手（マスターの孫娘） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/portrait-mugi.webp`](#portrait-mugi) | 512×512 | 人物 | 初級の対局相手（店の看板猫） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/portrait-ritsuko.webp`](#portrait-ritsuko) | 512×512 | 人物 | 中級の対局相手（昼休みに来る常連） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/portrait-master.webp`](#portrait-master) | 512×512 | 人物 | 上級の対局相手（喫茶しろくろの店主） | niji・journey（Midjourney の `--niji 6`） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 

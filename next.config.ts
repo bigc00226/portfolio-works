@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
     formats: ['image/webp'],
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920],
     imageSizes: [64, 128, 256, 384],
+    // previews and game pictures are replaced under the same file name (npm run capture): show the new one after a minute
+    // (Next.js 16 keeps resized copies for 4 hours by default)
+    minimumCacheTTL: 60,
   },
   // addresses of the earlier static version (index.html / watch.html?v=<id>)
   async redirects() {
