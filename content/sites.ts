@@ -115,7 +115,7 @@ export const demos: Site[] = [
 /**
  * ゲーム：public/games/<id>/ のゲーム（このサイトのページなので url は /games/<id>/index.html。
  * Next.js は public/ のフォルダーの URL では index.html を返さないので、index.html まで書きます）。
- * 作り方は docs/games/README.md、画像の生成プロンプトは docs/games/prompts/<id>.md（いまの画像は画像サンプル）。
+ * 作り方は docs/games/README.md、画像の生成プロンプトは docs/games/prompts/<id>.md（差し替え済みかどうかの一覧は同じフォルダの README.md）。
  */
 export const games: Site[] = [
   {

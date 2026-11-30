@@ -14,17 +14,20 @@
   const MIN_THINK = [700, 600, 350, 250];
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
-  /* ---------- 対局相手（オリジナルのキャラクター） ---------- */
+  /* ---------- 対局相手（オリジナルのキャラクター） ----------
+     face: 丸い枠に顔を大きく出すときの、顔の中心（絵の幅・高さに対する割合）と拡大率。絵を差し替えたらここを合わせます */
   const CPUS = [
-    { name: 'たま', role: '縁側の三毛猫', level: '入門', img: 'portrait-tama', desc: 'この家に住みついた三毛猫。駒をつつくのが好き。ほとんど気まぐれに指しますが、ただで取れる駒は見逃しません。',
+    { name: 'たま', role: '縁側の三毛猫', level: '入門', img: 'portrait-tama', face: [0.518, 0.352, 1.42], desc: 'この家に住みついた三毛猫。駒をつつくのが好き。ほとんど気まぐれに指しますが、ただで取れる駒は見逃しません。',
       lines: { start: ['にゃあ。（よろしく、と言っているようだ）', 'ふにゃ……（座布団の上で盤をのぞきこんだ）'], check: ['にゃっ！（前足で王様をつついた）'], checked: ['にゃ……？（しっぽがぴんと立った）'], win: ['にゃーん♪（しっぽがご機嫌だ）'], lose: ['ふにゃあ……（ごろんと転がった）'], draw: ['にゃ？'] } },
-    { name: 'そうた', role: '近所の小学生', level: '初級', desc: 'おじいちゃんに将棋を教わったばかりの小学 4 年生。2 手先まで読みますが、ときどき勢いで指します。', img: 'portrait-sota',
+    { name: 'そうた', role: '近所の小学生', level: '初級', desc: 'おじいちゃんに将棋を教わったばかりの小学 4 年生。2 手先まで読みますが、ときどき勢いで指します。', img: 'portrait-sota', face: [0.522, 0.366, 1.36],
       lines: { start: ['よーし、負けないぞ！', 'じいちゃんに教わったんだ。勝負！'], check: ['王手だっ！', 'へへっ、王手！'], checked: ['うわっ、王手か……', 'えっ、そこ！？'], win: ['やったー！ぼくの勝ち！'], lose: ['くやしい〜！もう一回！'], draw: ['引き分けかー。次は勝つ！'] } },
-    { name: '千景', role: '大学将棋部', level: '中級', desc: '大学の将棋部員。何手も先まで読み、駒の取り合いも正確です。考える時間は約 1.5 秒。', img: 'portrait-chikage',
+    { name: '千景', role: '大学将棋部', level: '中級', desc: '大学の将棋部員。何手も先まで読み、駒の取り合いも正確です。考える時間は約 1.5 秒。', img: 'portrait-chikage', face: [0.526, 0.368, 1.36],
       lines: { start: ['お手やわらかに。……なんて、手は抜きませんよ。', 'よろしくお願いします。'], check: ['王手です。', '王手、ですね。'], checked: ['……いい手ですね。', 'なるほど、そう来ますか。'], win: ['ありがとうございました。いい将棋でした。'], lose: ['参りました。お強いですね。'], draw: ['千日手……指し直しですね。'] } },
-    { name: '源三', role: '縁側の主', level: '上級', desc: 'この家のおじいさん。読みの深さは一番で、一度見た局面を覚えて効率よく読みます。考える時間は約 3 秒。', img: 'portrait-genzo',
+    { name: '源三', role: '縁側の主', level: '上級', desc: 'この家のおじいさん。読みの深さは一番で、一度見た局面を覚えて効率よく読みます。考える時間は約 3 秒。', img: 'portrait-genzo', face: [0.5, 0.336, 1.48],
       lines: { start: ['さて、一局お願いしようかの。', 'ほっほ、手加減はせんぞ。'], check: ['王手じゃ。', 'ほれ、王手。'], checked: ['ほう、やりおるわい。', 'むむ……。'], win: ['ほっほ、まだまだじゃな。またおいで。'], lose: ['参った。見事な指し回しじゃった。'], draw: ['千日手か。いい勝負じゃったな。'] } },
   ];
+
+  const faceOf = (c) => `<span class="opp-av" style="--fx:${c.face[0]};--fy:${c.face[1]};--z:${c.face[2]}"><img src="img/${c.img}.webp" alt="" draggable="false"></span>`;
 
   const HELP = () => `
     <h3>操作</h3>
@@ -45,7 +48,7 @@
     <h3>手合い</h3>
     <p>平手は先手・後手・振り駒から選べます。駒落ちは、駒を落とす側（上手）が先に指します。「下手」を選ぶと相手が駒を落とし、「上手」を選ぶとあなたが駒を落として指します。</p>
     <h3>対局相手</h3>
-    <table>${CPUS.map((c) => `<tr><th>${c.level}</th><td><b>${c.name}</b>（${c.role}）<br>${c.desc}</td></tr>`).join('')}</table>`;
+    <table>${CPUS.map((c) => `<tr><th>${faceOf(c)}${c.level}</th><td><b>${c.name}</b>（${c.role}）<br>${c.desc}</td></tr>`).join('')}</table>`;
 
   GK.init({ id: 'shogi', title: '縁側将棋', help: HELP, menu: openMenu });
 
@@ -395,12 +398,14 @@
     const active = !over && !reviewing && dispPos().side === cpu;
     rr(g, r.x, r.y, r.w, r.h, 12); g.strokeStyle = active ? `rgba(255,214,140,${0.6 + 0.35 * Math.sin(now * 3)})` : 'rgba(255,235,200,.35)'; g.lineWidth = active ? 2.5 : 1.5; g.stroke();
     if (L.sides) {
-      const n = L.oppName;
-      g.fillStyle = '#fff4e0'; g.textAlign = 'left'; g.textBaseline = 'middle';
-      g.font = `700 ${n.h * 0.56}px ${SERIF}`; g.fillText(c.name, n.x + 2, n.y + n.h / 2);
-      const nw = g.measureText(c.name).width;
-      g.font = `700 ${n.h * 0.34}px ${SANS}`; g.fillStyle = '#ffcf85';
-      g.fillText(`${c.level}・${sideLabel(cpu)}`, n.x + nw + 10, n.y + n.h / 2 + 1);
+      const n = L.oppName, side = `${c.level}・${sideLabel(cpu)}`, gap = n.h * 0.18;
+      rr(g, n.x, n.y, n.w, n.h, Math.min(12, n.h * 0.28)); g.fillStyle = 'rgba(25,15,8,.72)'; g.fill();
+      g.textAlign = 'left'; g.textBaseline = 'middle';
+      const f1 = `700 ${n.h * 0.52}px ${SERIF}`, f2 = `700 ${n.h * 0.31}px ${SANS}`;
+      g.font = f2; const w2 = g.measureText(side).width;
+      g.font = f1; const w1 = g.measureText(c.name).width, x = n.x + (n.w - w1 - gap - w2) / 2;
+      g.fillStyle = '#fff4e0'; g.fillText(c.name, x, n.y + n.h / 2 + 1);
+      g.font = f2; g.fillStyle = '#ffcf85'; g.fillText(side, x + w1 + gap, n.y + n.h / 2 + 2);
     }
     if (thinking) {
       const pw = Math.min(r.w * 0.8, 92), ph = Math.max(20, Math.min(26, r.h * 0.2)), px = r.x + (r.w - pw) / 2, py = r.y + 6;
@@ -512,7 +517,7 @@
 
   /* ---------- タイトル画面 ---------- */
   function buildTitle() {
-    $('#opps').innerHTML = CPUS.map((c, i) => `<button type="button" class="opp" data-lv="${i}" aria-pressed="false"><img src="img/${c.img}.webp" alt="" draggable="false"><span class="opp-txt"><span class="opp-lv">${c.level}</span><b>${c.name}</b><small>${c.role}</small><em class="opp-rec"></em></span></button>`).join('');
+    $('#opps').innerHTML = CPUS.map((c, i) => `<button type="button" class="opp" data-lv="${i}" aria-pressed="false">${faceOf(c)}<span class="opp-txt"><span class="opp-lv">${c.level}</span><b>${c.name}</b><small>${c.role}</small><em class="opp-rec"></em></span></button>`).join('');
     $('#hc').innerHTML = Object.entries(R.HANDICAPS).map(([k, h]) => `<button type="button" class="chip" data-hc="${k}" aria-pressed="false">${h.name}</button>`).join('');
     $$('.opp').forEach((b) => b.addEventListener('click', () => { settings.level = +b.dataset.lv; GK.sfx('select'); refreshTitle(); }));
     $$('#hc .chip').forEach((b) => b.addEventListener('click', () => { settings.handicap = b.dataset.hc; GK.sfx('select'); refreshTitle(); }));
@@ -534,7 +539,7 @@
     $$('#sides .chip').forEach((b) => b.addEventListener('click', () => { settings.side = b.dataset.side; GK.sfx('select'); refreshTitle(); }));
     const save = GK.store.get('save', null), rb = $('#btn-resume');
     rb.hidden = !save;
-    if (save && CPUS[save.level]) rb.textContent = `続きから（${CPUS[save.level].name}・${save.moves.length ? save.moves.length + " 手目" : "開始局面"}）`;
+    if (save && CPUS[save.level]) rb.innerHTML = `<span>続きから</span><small>${CPUS[save.level].name}・${save.moves.length ? save.moves.length + " 手目" : "開始局面"}</small>`;
     GK.store.set('settings', settings);
   }
   function toTitle() {
@@ -696,18 +701,19 @@
     deselect(); hint = null; drag = null;
     GK.store.del('save');
     const res = st.winner === human ? 'win' : st.winner === -1 ? 'draw' : 'lose';
-    result = { st, res };
+    const words = pick(res === 'win' ? C().lines.lose : res === 'lose' ? C().lines.win : C().lines.draw);
+    result = { st, res, words };
     if (!sfenCustom()) { const recs = records(); recs[level][res === 'win' ? 0 : res === 'lose' ? 1 : 2]++; GK.store.set('records', recs); }
     GK.music.stop();
     stamp(res === 'win' ? '勝ち' : res === 'lose' ? '負け' : '引き分け', res);
     GK.sfx(res === 'win' ? 'win' : res === 'lose' ? 'lose' : 'ok');
-    say(res === 'win' ? C().lines.lose : res === 'lose' ? C().lines.win : C().lines.draw, 4000);
+    say(words, 4000);
     updateControls();
     await GK.wait(1500);
     if (screen === 'game' && over && !reviewing) showResult();
   }
   async function showResult() {
-    const { st, res } = result, c = C(), rec = records()[level];
+    const { st, res, words } = result, c = C(), rec = records()[level];
     const reason = {
       mate: st.winner === human ? `${c.name}の玉を詰ませました。` : 'あなたの玉が詰まされました。',
       resign: 'あなたが投了しました。',
@@ -716,7 +722,7 @@
       perpetual: st.winner === human ? `${c.name}の連続王手の千日手で、あなたの勝ちです。` : '連続王手の千日手は、王手をかけ続けた側の負けです。',
       maxmoves: `${R.MAX_MOVES} 手に達したので、引き分けです。`,
     }[st.reason] || '';
-    const body = `<div class="result"><p>${reason}</p><table>
+    const body = `<div class="result"><div class="res-head">${faceOf(c)}<p>${reason}<span class="words">${words}</span></p></div><table>
       <tr><th>対局相手</th><td>${c.name}（${c.level}）</td></tr>
       <tr><th>手合い</th><td>${R.HANDICAPS[handicap].name}・あなたは${sideLabel(human)}</td></tr>
       <tr><th>手数</th><td>${game.moves.length} 手</td></tr>

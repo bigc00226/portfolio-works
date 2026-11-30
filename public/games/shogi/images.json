@@ -98,9 +98,10 @@
     },
     {
       "name": "item-furin",
-      "w": 240, "h": 400,
+      "w": 240, "h": 900,
       "kind": "item",
       "alpha": true,
+      "trim": true,
       "shape": "figure",
       "colors": ["#a9d8ee", "#c23b2b"],
       "label": "風鈴",
@@ -110,7 +111,7 @@
       "prompt": "Draw a single Japanese glass wind chime (furin): a clear glass bell hand-painted with two small red goldfish and blue water ripples, a red string with a small glass clapper, and a long plain pale-blue paper strip hanging below it (leave the paper strip completely blank, no writing). Soft watercolor-like anime illustration style, front view, the whole object centered and fully visible with a little margin. Transparent background PNG, portrait orientation 1024×1536.",
       "negative": "text, letters, kanji on the paper strip, background, shadow on the ground",
       "generic": "A single Japanese glass wind chime: clear glass bell painted with two red goldfish and blue ripples, red string, a long blank pale-blue paper strip hanging below (no writing). Soft watercolor anime illustration, front view, whole object centered. Transparent or plain white background, portrait 3:5.",
-      "notes": "透過 PNG で出せない場合は、真っ白な無地の背景で作れば game-images が切り抜きます。上端（ひもの先）が画像の上端の近くに来るように。"
+      "notes": "透過 PNG で出せない場合は、真っ白な無地の背景で作れば game-images が切り抜きます。上端（ひもの先）が画像の上端の近くに来るように。まわりの余白は取り込むときに自動で切り取ります（短冊の先まで入れた、幅 1：高さ 3.75 くらいの細長い形が合います）。"
     }
   ]
 }

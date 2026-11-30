@@ -22,9 +22,9 @@
 | [喫茶しろくろ](reversi.md) | 6 枚 | 0 枚 | Ideogram、Midjourney、niji・journey |
 | [花明かりの写真館](sakura-novel.md) | 27 枚 | 0 枚 | Midjourney、niji・journey、Gemini、Adobe Firefly |
 | [こしば日和](shiba-ikusei.md) | 14 枚 | 0 枚 | niji・journey、Midjourney、Stable Diffusion XL、ChatGPT |
-| [縁側将棋](shogi.md) | 7 枚 | 0 枚 | Midjourney、niji・journey、ChatGPT |
+| [縁側将棋](shogi.md) | 7 枚 | 7 枚 | Midjourney、niji・journey、ChatGPT |
 | [和菓子ころりん](wagashi-merge.md) | 14 枚 | 0 枚 | Leonardo.Ai、ChatGPT、Midjourney、Ideogram |
-| **合計** | **238 枚** | **12 枚** | |
+| **合計** | **238 枚** | **19 枚** | |
 
 ## ツールごとの使い分け
 

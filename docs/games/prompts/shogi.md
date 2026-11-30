@@ -1,6 +1,6 @@
 # 縁側将棋 ― 画像の生成プロンプト
 
-ゲーム: `public/games/shogi/`（7 枚中 0 枚が生成済み、7 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/shogi/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/shogi/`（7 枚中 7 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- shogi` が `public/games/shogi/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -17,13 +17,13 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（全面）。中央〜右に設定パネルが重なるので、主役の将棋盤は左寄りに | Midjourney（v7） |
-| ⬜ | [`img/bg-room.webp`](#bg-room) | 1600×1000 | 背景 | 対局画面の背景（盤の後ろ。暗めのグラデーションを重ねて表示） | Midjourney（v7） |
-| ⬜ | [`img/portrait-tama.webp`](#portrait-tama) | 512×512 | 人物 | 入門の対局相手（三毛猫）。対局画面とタイトルの相手選び | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/portrait-sota.webp`](#portrait-sota) | 512×512 | 人物 | 初級の対局相手（近所の小学生） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/portrait-chikage.webp`](#portrait-chikage) | 512×512 | 人物 | 中級の対局相手（大学の将棋部員） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/portrait-genzo.webp`](#portrait-genzo) | 512×512 | 人物 | 上級の対局相手（この家のおじいさん） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/item-furin.webp`](#item-furin) | 240×400（透過） | アイテム | タイトル画面の飾り（左上で風に揺れるアニメーション） | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（全面）。中央〜右に設定パネルが重なるので、主役の将棋盤は左寄りに | Midjourney（v7） |
+| ✅ | [`img/bg-room.webp`](#bg-room) | 1600×1000 | 背景 | 対局画面の背景（盤の後ろ。暗めのグラデーションを重ねて表示） | Midjourney（v7） |
+| ✅ | [`img/portrait-tama.webp`](#portrait-tama) | 512×512 | 人物 | 入門の対局相手（三毛猫）。対局画面とタイトルの相手選び | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/portrait-sota.webp`](#portrait-sota) | 512×512 | 人物 | 初級の対局相手（近所の小学生） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/portrait-chikage.webp`](#portrait-chikage) | 512×512 | 人物 | 中級の対局相手（大学の将棋部員） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/portrait-genzo.webp`](#portrait-genzo) | 512×512 | 人物 | 上級の対局相手（この家のおじいさん） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/item-furin.webp`](#item-furin) | 240×900（透過） | アイテム | タイトル画面の飾り（左上で風に揺れるアニメーション） | ChatGPT（画像生成 / GPT Image） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -203,11 +203,11 @@ Gentle anime-style bust-up portrait of a kind elderly Japanese man in his sevent
 
 ## 風鈴
 
-- ファイル: `public/games/shogi/img/item-furin.webp`（240×400px・背景は透過）
+- ファイル: `public/games/shogi/img/item-furin.webp`（240×900px・背景は透過）
 - 用途: タイトル画面の飾り（左上で風に揺れるアニメーション）
 - 内容: ガラスの風鈴を 1 つ。透明なガラスの鈴に金魚と水の波紋の絵、赤いひも、その下に長い短冊（短冊には何も書かない）。正面から、全体が入るように。背景は透過。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
-- メモ: 透過 PNG で出せない場合は、真っ白な無地の背景で作れば game-images が切り抜きます。上端（ひもの先）が画像の上端の近くに来るように。
+- メモ: 透過 PNG で出せない場合は、真っ白な無地の背景で作れば game-images が切り抜きます。上端（ひもの先）が画像の上端の近くに来るように。まわりの余白は取り込むときに自動で切り取ります（短冊の先まで入れた、幅 1：高さ 3.75 くらいの細長い形が合います）。
 
 **ChatGPT（画像生成 / GPT Image）用のプロンプト**
 

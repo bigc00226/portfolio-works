@@ -28,6 +28,7 @@
  *     "alpha": false,                         transparent background needed (sprites, portraits, items)
  *     "shape": "rect",                        sample's shape when alpha: circle | ellipse | round | figure | card | rect
  *     "fit": "cover",                         how a generated picture of another size is fitted: cover (crop) | contain
+ *     "trim": false,                          (optional, alpha) cut the transparent margin off first, so the object fills its slot
  *     "colors": ["#6b4f2a", "#2b1d10"],       sample's colours (match the game's palette)
  *     "label": "背景：縁側のある和室",          shown on the sample, heading of the sheet
  *     "short": "和室",                        (optional) shorter label for small samples
@@ -244,12 +245,27 @@ async function cutout(input) {
   return sharp(data, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
 }
 
+/** cuts off the transparent margin (and the faint haze some tools leave in it) */
+async function trimAlpha(input) {
+  const { data, info } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let i = 0; i < W * H; i++) {
+    if (data[i * 4 + 3] < 8) { data.fill(0, i * 4, i * 4 + 4); continue; }
+    const x = i % W, y = (i - x) / W;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x1 < 0) return input; // nothing but transparency
+  return sharp(data, { raw: { width: W, height: H, channels: 4 } }).extract({ left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 }).png().toBuffer();
+}
+
 async function importPicture(src, im, out) {
   let input = fs.readFileSync(src);
   const meta = await sharp(input).metadata();
   let cut = false;
   // needs transparency but every pixel is opaque (most tools cannot make transparent pictures): cut out the plain background
   if (im.alpha && (await sharp(input).stats()).isOpaque) { const c = await cutout(input); if (c) { input = c; cut = true; } }
+  if (im.alpha && im.trim) input = await trimAlpha(input);
   const fit = im.fit === 'contain' || im.alpha ? 'contain' : 'cover';
   const buf = await sharp(input)
     .resize(im.w, im.h, { fit, position: 'attention', background: { r: 0, g: 0, b: 0, alpha: 0 } })
