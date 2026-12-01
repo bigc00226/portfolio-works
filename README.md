@@ -475,7 +475,7 @@ movie/
 
 日本で親しまれている遊びをもとにしたオリジナルのゲームです（作り方は [docs/games/README.md](docs/games/README.md)）。将棋・花札・麻雀・大富豪・百人一首・リバーシは伝統的なルールのまま、名前・キャラクター・絵・音楽・ステージはすべて新しく作りました。BGM・効果音は WebAudio で合成しています（音のファイルはありません）。
 
-ゲームの中の画像（キービジュアル・背景・人物・札の絵柄など、計 238 枚）のうち、クレーン横丁（12 枚）・縁側将棋（7 枚）・喫茶しろくろ（6 枚）は生成した画像に差し替え済みで、残りの 213 枚はいまは **画像サンプル** です（一覧は [docs/games/prompts/README.md](docs/games/prompts/README.md)）。画像ごとに向いている AI ツール（Midjourney・niji・ChatGPT・Gemini・Stable Diffusion・FLUX・Firefly・Ideogram・Recraft・Leonardo）を選び、そのツール用のプロンプトと、どのツールでも使える英文のプロンプトを [docs/games/prompts/](docs/games/prompts/README.md) に用意しています。生成した画像を `public/games/<id>/img/<name>.png` に保存して `npm run game-images -- <id>` を実行すると差し替わり、`npm run capture -- <id>` でカードのプレビューも撮り直せます。駒・牌・トランプ・弾など、遊ぶのに欠かせない絵はコードで描いているので、画像サンプルのままでも遊べます。
+ゲームの中の画像（キービジュアル・背景・人物・札の絵柄など、計 238 枚）のうち、クレーン横丁（12 枚）・縁側将棋（7 枚）・喫茶しろくろ（6 枚）・花暦こいこい（53 枚）は生成した画像に差し替え済みで、残りの 160 枚はいまは **画像サンプル** です（一覧は [docs/games/prompts/README.md](docs/games/prompts/README.md)）。画像ごとに向いている AI ツール（Midjourney・niji・ChatGPT・Gemini・Stable Diffusion・FLUX・Firefly・Ideogram・Recraft・Leonardo）を選び、そのツール用のプロンプトと、どのツールでも使える英文のプロンプトを [docs/games/prompts/](docs/games/prompts/README.md) に用意しています。生成した画像を `public/games/<id>/img/<name>.png` に保存して `npm run game-images -- <id>` を実行すると差し替わり、`npm run capture -- <id>` でカードのプレビューも撮り直せます。駒・牌・トランプ・弾など、遊ぶのに欠かせない絵はコードで描いているので、画像サンプルのままでも遊べます。
 
 | ゲーム | URL | 画像 | 資料 |
 | --- | --- | --- | --- |

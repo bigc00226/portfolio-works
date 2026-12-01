@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>花暦こいこい ― 花札こいこい vs CPU</title>
   <meta name="description" content="四季の花札 48 枚で役をそろえる「こいこい」。こいこいか勝負か、駆け引きを楽しむ CPU 対戦。3・6・12 か月勝負、3 人の対戦相手、ローカルルールの切り替え付き。">
-  <meta name="theme-color" content="#2a0f0c">
+  <meta name="theme-color" content="#0b0d1e">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/key-visual.webp">
   <link rel="stylesheet" href="../../shared/games/kit.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -26,14 +27,17 @@
           <div class="row">
             <h2>対戦相手</h2>
             <div class="opps" id="opps" role="radiogroup" aria-label="対戦相手"></div>
+            <p class="opp-desc" id="oppDesc" aria-live="polite"></p>
           </div>
-          <div class="row row-inline">
-            <h2>勝負の長さ</h2>
-            <div class="seg" id="months" role="radiogroup" aria-label="月数"></div>
-          </div>
-          <div class="actions">
-            <button type="button" class="gk-btn" id="btnRules">ルール設定</button>
-            <button type="button" class="gk-btn primary lg" id="btnStart">対局をはじめる</button>
+          <div class="foot">
+            <div class="row row-inline">
+              <h2>勝負の長さ</h2>
+              <div class="seg" id="months" role="radiogroup" aria-label="月数"></div>
+            </div>
+            <div class="actions">
+              <button type="button" class="gk-btn" id="btnRules">ルール設定</button>
+              <button type="button" class="gk-btn primary lg" id="btnStart">対局をはじめる</button>
+            </div>
           </div>
           <p class="rec" id="recLine"></p>
         </div>
@@ -56,8 +60,13 @@
 
     <div class="ov" id="monthOv" hidden>
       <div class="sheet res-sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-        <p class="ov-kicker" id="mKicker">1か月目</p>
-        <h2 id="mTitle">あなたの勝ち</h2>
+        <div class="res-top">
+          <div>
+            <p class="ov-kicker" id="mKicker">1か月目</p>
+            <h2 id="mTitle">あなたの勝ち</h2>
+          </div>
+          <div class="res-who" id="mWho"></div>
+        </div>
         <div id="mBody"></div>
         <div class="score-wrap"><table class="score" id="mTable"></table></div>
         <div class="res-actions"><button type="button" class="gk-btn primary lg" id="btnNext">次の月へ</button></div>
@@ -66,9 +75,14 @@
 
     <div class="ov" id="finalOv" hidden>
       <div class="sheet res-sheet final" role="dialog" aria-modal="true" aria-labelledby="fTitle">
-        <p class="ov-kicker" id="fKicker">6か月勝負 ・ 結果</p>
-        <h2 id="fTitle">勝ち</h2>
-        <p class="final-pts" id="fPts"></p>
+        <div class="res-top">
+          <div>
+            <p class="ov-kicker" id="fKicker">6か月勝負 ・ 結果</p>
+            <h2 id="fTitle">勝ち</h2>
+            <p class="final-pts" id="fPts"></p>
+          </div>
+          <div class="res-who" id="fWho"></div>
+        </div>
         <div class="score-wrap"><table class="score" id="fTable"></table></div>
         <p class="final-rec" id="fRec"></p>
         <div class="res-actions">

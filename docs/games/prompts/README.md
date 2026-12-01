@@ -1,13 +1,13 @@
 # ゲームの画像 ― 生成プロンプトの一覧
 
-ゲームタブのゲームで使う画像は、いまはすべて「画像サンプル」です。各ゲームのシートにあるプロンプトで画像を生成し、`public/games/<id>/img/` に保存して `npm run game-images` を実行すると差し替わります。このファイルと各シートは `npm run game-images` が書き出します。
+ゲームタブのゲームで使う画像の一覧です。「生成済み」でない画像は「画像サンプル」のままです。各ゲームのシートにあるプロンプトで画像を生成し、`public/games/<id>/img/` に保存して `npm run game-images` を実行すると差し替わります。このファイルと各シートは `npm run game-images` が書き出します。
 
 | ゲーム | 画像 | 生成済み | 使うツール |
 |---|---|---|---|
 | [クレーン横丁](crane-game.md) | 12 枚 | 12 枚 | ChatGPT、Recraft、Midjourney、niji・journey |
 | [番狂わせ大富豪](daifugo.md) | 11 枚 | 0 枚 | Midjourney、Leonardo.Ai、niji・journey、Gemini |
 | [ことば花火 ― 打って打ち上げるタイピング](hanabi-typing.md) | 5 枚 | 0 枚 | Midjourney、Ideogram、Gemini |
-| [花暦こいこい](hanafuda-koikoi.md) | 53 枚 | 0 枚 | Midjourney、Ideogram、Adobe Firefly、niji・journey |
+| [花暦こいこい](hanafuda-koikoi.md) | 53 枚 | 53 枚 | Midjourney、Ideogram、Adobe Firefly、niji・journey |
 | [宵灯りのほこら](hokora-rpg.md) | 25 枚 | 0 枚 | niji・journey、Midjourney、Gemini、ChatGPT |
 | [夜空のアーチ](homerun-derby.md) | 8 枚 | 0 枚 | Midjourney、niji・journey |
 | [みやび札 ― 百人一首かるた](hyakunin-isshu.md) | 7 枚 | 0 枚 | Midjourney、Adobe Firefly、niji・journey |
@@ -24,7 +24,7 @@
 | [こしば日和](shiba-ikusei.md) | 14 枚 | 0 枚 | niji・journey、Midjourney、Stable Diffusion XL、ChatGPT |
 | [縁側将棋](shogi.md) | 7 枚 | 7 枚 | Midjourney、niji・journey、ChatGPT |
 | [和菓子ころりん](wagashi-merge.md) | 14 枚 | 0 枚 | Leonardo.Ai、ChatGPT、Midjourney、Ideogram |
-| **合計** | **238 枚** | **25 枚** | |
+| **合計** | **238 枚** | **78 枚** | |
 
 ## ツールごとの使い分け
 

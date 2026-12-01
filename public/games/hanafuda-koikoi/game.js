@@ -13,18 +13,19 @@
   const rng = GK.rng();
 
   /* ---------------- data ---------------- */
+  /* face: 顔を大きく出すときの、顔の中心（絵の幅・高さに対する割合）と拡大率。絵を差し替えたらここを合わせます */
   const OPPS = [
     {
-      id: 'koume', name: '小梅', yomi: 'こうめ', level: 0, levelName: 'やさしい', color: '#c4577a', img: 'cpu-koume', desc: '茶屋の看板娘。光る札に目がない',
-      lines: { start: ['よろしくお願いしますっ！', 'お手やわらかに〜'], koi: ['こいこい！ まだまだいきますよ〜', 'えいっ、こいこい！'], shobu: ['勝負です！', 'ここで上がりますっ'], ouch: ['あっ、それ欲しかったのに〜', 'うう、やられました…'], win: ['えへへ、勝っちゃいました！'], lose: ['参りました〜。またお願いしますね'], nice: ['わぁ、きれいな札！', 'いいなあ、その札'] },
+      id: 'koume', name: '小梅', yomi: 'こうめ', level: 0, levelName: 'やさしい', color: '#c4577a', img: 'cpu-koume', face: [0.5, 0.35, 1.4], desc: '茶屋の看板娘。光る札に目がない',
+      lines: { start: ['よろしくお願いしますっ！', 'お手やわらかに〜'], koi: ['こいこい！ まだまだいきますよ〜', 'えいっ、こいこい！'], shobu: ['勝負です！', 'ここで上がりますっ'], ouch: ['あっ、それ欲しかったのに〜', 'うう、やられました…'], tsuki: ['やったぁ、この月はわたしです！', 'えへへ、いただきましたっ'], win: ['えへへ、勝っちゃいました！'], draw: ['引き分けですね。もう一番、いかがですか？'], lose: ['参りました〜。またお願いしますね'], nice: ['わぁ、きれいな札！', 'いいなあ、その札'] },
     },
     {
-      id: 'ryusai', name: '柳斎', yomi: 'りゅうさい', level: 1, levelName: 'ふつう', color: '#4f7a46', img: 'cpu-ryusai', desc: '旅の絵師。札の流れを読む堅実派',
-      lines: { start: ['一局、手合わせ願おう', '札の巡りを見せてもらおうか'], koi: ['こいこい。まだ筆は止めぬ', 'もうひと筆、こいこいだ'], shobu: ['ここで勝負', '潮時だな。勝負'], ouch: ['ほう、見事な役だ', 'うむ、読み違えたか'], win: ['良い勝負だった'], lose: ['参った。腕を上げたな'], nice: ['ほう、いい札を取る', 'その一枚は痛いな'] },
+      id: 'ryusai', name: '柳斎', yomi: 'りゅうさい', level: 1, levelName: 'ふつう', color: '#4f7a46', img: 'cpu-ryusai', face: [0.48, 0.35, 1.4], desc: '旅の絵師。札の流れを読む堅実派',
+      lines: { start: ['一局、手合わせ願おう', '札の巡りを見せてもらおうか'], koi: ['こいこい。まだ筆は止めぬ', 'もうひと筆、こいこいだ'], shobu: ['ここで勝負', '潮時だな。勝負'], ouch: ['ほう、見事な役だ', 'うむ、読み違えたか'], tsuki: ['この月は、こちらが頂いた', '筆がのってきたようだ'], win: ['良い勝負だった'], draw: ['引き分けか。よい手合わせだった'], lose: ['参った。腕を上げたな'], nice: ['ほう、いい札を取る', 'その一枚は痛いな'] },
     },
     {
-      id: 'sogetsu', name: '宗月', yomi: 'そうげつ', level: 2, levelName: 'つよい', color: '#6a4a86', img: 'cpu-sogetsu', desc: '料亭の御隠居。引き際を知る名人',
-      lines: { start: ['ほっほ、お手柔らかにな', 'さて、今宵の札はどう巡るかの'], koi: ['こいこい。まだまだ伸びるわい', 'ほっほ、こいこいじゃ'], shobu: ['ここらで勝負といこう', '欲張らぬのも芸のうちじゃ'], ouch: ['やりおるのう', 'ほう、これは一本取られた'], win: ['まだまだ若い者には負けんよ'], lose: ['見事じゃ。久しぶりに唸ったわい'], nice: ['ふむ、いい手じゃ', 'その札を取るか。やるのう'] },
+      id: 'sogetsu', name: '宗月', yomi: 'そうげつ', level: 2, levelName: 'つよい', color: '#6a4a86', img: 'cpu-sogetsu', face: [0.52, 0.37, 1.36], desc: '料亭の御隠居。引き際を知る名人',
+      lines: { start: ['ほっほ、お手柔らかにな', 'さて、今宵の札はどう巡るかの'], koi: ['こいこい。まだまだ伸びるわい', 'ほっほ、こいこいじゃ'], shobu: ['ここらで勝負といこう', '欲張らぬのも芸のうちじゃ'], ouch: ['やりおるのう', 'ほう、これは一本取られた'], tsuki: ['この月はいただいたぞ', 'ほっほ、札に恵まれたわい'], win: ['まだまだ若い者には負けんよ'], draw: ['引き分けじゃな。もう一番、参ろうかの'], lose: ['見事じゃ。久しぶりに唸ったわい'], nice: ['ふむ、いい手じゃ', 'その札を取るか。やるのう'] },
     },
   ];
   const MONTH_CHOICES = [3, 6, 12];
@@ -41,10 +42,11 @@
   const records = () => GK.store.get('records', {}) || {};
 
   /* ---------------- help ---------------- */
+  const faceOf = (o, cls = '') => `<span class="face ${cls}" style="--fx:${o.face[0]};--fy:${o.face[1]};--zf:${o.face[2]}"><img src="img/${o.img}.webp" alt="" draggable="false"></span>`;
   const yakuRows = [
-    ['五光', '光札 5 枚すべて', '10 点'], ['四光', '「柳に小野道風」以外の光札 4 枚', '8 点'], ['雨四光', '「柳に小野道風」を含む光札 4 枚', '7 点'], ['三光', '「柳に小野道風」以外の光札 3 枚', '5 点'],
-    ['花見で一杯', '桜に幕 ＋ 菊に盃', '5 点'], ['月見で一杯', '芒に月 ＋ 菊に盃', '5 点'], ['猪鹿蝶', '萩に猪・紅葉に鹿・牡丹に蝶', '5 点（ほかのタネ 1 枚ごとに +1）'],
-    ['赤短', '松・梅・桜の赤短', '5 点（ほかの短冊 1 枚ごとに +1）'], ['青短', '牡丹・菊・紅葉の青短', '5 点（ほかの短冊 1 枚ごとに +1）'], ['赤短・青短の重複', '赤短と青短の 6 枚', '10 点（ほかの短冊 1 枚ごとに +1）'],
+    ['五光', '光札 5 枚すべて', '10 点', '01-1 03-1 08-1 11-1 12-1'], ['四光', '「柳に小野道風」以外の光札 4 枚', '8 点', '01-1 03-1 08-1 12-1'], ['雨四光', '「柳に小野道風」を含む光札 4 枚', '7 点', '11-1'], ['三光', '「柳に小野道風」以外の光札 3 枚', '5 点'],
+    ['花見で一杯', '桜に幕 ＋ 菊に盃', '5 点', '03-1 09-1'], ['月見で一杯', '芒に月 ＋ 菊に盃', '5 点', '08-1 09-1'], ['猪鹿蝶', '萩に猪・紅葉に鹿・牡丹に蝶', '5 点（ほかのタネ 1 枚ごとに +1）', '07-1 10-1 06-1'],
+    ['赤短', '松・梅・桜の赤短', '5 点（ほかの短冊 1 枚ごとに +1）', '01-2 02-2 03-2'], ['青短', '牡丹・菊・紅葉の青短', '5 点（ほかの短冊 1 枚ごとに +1）', '06-2 09-2 10-2'], ['赤短・青短の重複', '赤短と青短の 6 枚', '10 点（ほかの短冊 1 枚ごとに +1）'],
     ['タネ', 'タネ札 5 枚', '1 点（1 枚ごとに +1）'], ['タン', '短冊札 5 枚', '1 点（1 枚ごとに +1）'], ['カス', 'カス札 10 枚', '1 点（1 枚ごとに +1）'], ['手四・くっつき', '配られた手札で（設定）', '6 点'],
   ];
   const onoff = (k) => (settings.opt[k] ? 'あり' : 'なし');
@@ -61,8 +63,10 @@
     <li><b>キーボード</b>：<kbd>←</kbd> <kbd>→</kbd> か <kbd>1</kbd>〜<kbd>8</kbd> で選んで <kbd>Enter</kbd>。こいこいは <kbd>K</kbd>、勝負は <kbd>S</kbd>。</li></ul>
     <p>札の左上の数字が月、下の印が札の種類（光・タネ・赤短・青短・短冊・カス）です。</p>
     <h3>役の一覧</h3>
-    <table>${yakuRows.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+    <table>${yakuRows.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}${r[3] ? `<span class="minis">${r[3].split(' ').map(mini).join('')}</span>` : ''}</td><td>${r[2]}</td></tr>`).join('')}</table>
     <p>光の役は、いちばん高いものだけを数えます。猪鹿蝶・赤短・青短の「+1」で数えた札は、タネ・タンの役とは重ねて数えません。</p>
+    <h3>対戦相手</h3>
+    <table class="who">${OPPS.map((o) => `<tr><td>${faceOf(o)}</td><td><b>${o.name}</b>（${o.levelName}）<br>${o.desc}</td></tr>`).join('')}</table>
     <h3>このゲームのルール</h3>
     <ul><li>手札 8 枚ずつ、場に 8 枚。場に同じ月が 4 枚そろったら配り直します。</li>
     <li>最初の親は、札を 1 枚ずつ引いて早い月を引いたほうです（同じ月なら札の格が上のほう）。次の月からは、前の月に上がった人が親。流局のときは親はそのまま。親が先に打ちます。</li>
@@ -93,9 +97,10 @@
     const pad = (L.pad = clamp(u * 0.018, 5, 16));
     L.fs = clamp(u * 0.027, 10.5, 17);
     if (L.land) {
-      const leftW = clamp(W * 0.18, 128, 270), rightW = clamp(W * 0.26, 176, 390);
+      const leftW = clamp(W * 0.165, 128, 258), rightW = clamp(W * 0.235, 172, 372);
       const cx = leftW + pad * 1.5, cw = W - leftW - rightW - pad * 3;
-      const topH = clamp(H * 0.15, 50, 140), botH = clamp(H * 0.27, 92, 250);
+      const two = W / H < 1.48 && H >= 640; // tablets: the hand in two rows, so the cards are larger
+      const topH = clamp(H * (two ? 0.13 : 0.15), 50, 140), botH = two ? H * 0.4 : clamp(H * 0.27, 92, 250);
       L.cpuInfo = R4(pad, pad, leftW - pad, H / 2 - pad * 1.5);
       L.plInfo = R4(pad, H / 2 + pad * 0.5, leftW - pad, H / 2 - pad * 1.5);
       L.cpuHand = R4(cx, pad, cw, topH - pad);
@@ -105,8 +110,8 @@
       L.cpuCapt = R4(W - rightW - pad * 0.5, capTop, rightW - pad * 0.5, chh);
       L.plCapt = R4(W - rightW - pad * 0.5, capTop + chh + pad, rightW - pad * 0.5, chh);
       const g = pad * 0.8;
-      L.hcw = Math.min((L.plHand.w - 7 * g) / 8, (L.plHand.h * 0.9) / 1.6);
-      L.hrows = 1;
+      L.hcw = two ? Math.min((L.plHand.w - 3 * g) / 4, ((L.plHand.h - g) / 2 - 6) / 1.6) : Math.min((L.plHand.w - 7 * g) / 8, (L.plHand.h * 0.9) / 1.6);
+      L.hrows = two ? 2 : 1;
     } else {
       const W2 = W - pad * 2, gap = pad * 0.6;
       const b1 = clamp(H * 0.068, 44, 78), b2 = clamp(H * 0.09, 50, 104), b3 = clamp(H * 0.046, 28, 52), b6 = clamp(H * 0.044, 28, 48), b7 = clamp(H * 0.27, 150, 330);
@@ -145,9 +150,13 @@
     const deckW = cw * 1.3 + g;
     const gw = best.cols * cw + (best.cols - 1) * g, gh = best.rows * ch + (best.rows - 1) * g;
     const x0 = r.x + deckW + g + (r.w - deckW - g - gw) / 2, y0 = r.y + (H - gh) / 2;
+    // in two rows the slots fill column by column, from the middle outwards (the eight dealt cards are the middle four columns)
+    const mid = Array.from({ length: best.cols }, (_, c) => c).sort((a, b) => Math.abs(a - (best.cols - 1) / 2) - Math.abs(b - (best.cols - 1) / 2) || a - b);
+    const order = mid.slice(0, 4).sort((a, b) => a - b).concat(mid.slice(4));
+    const cell = (i) => (best.rows === 2 ? [order[Math.floor(i / 2)], i % 2] : [i % best.cols, Math.floor(i / best.cols)]);
     const out = {
       cw, cols: best.cols,
-      slot: (i) => ({ x: x0 + (i % best.cols) * (cw + g), y: y0 + Math.floor(i / best.cols) * (ch + g), w: cw }),
+      slot: (i) => { const [c, r2] = cell(i); return { x: x0 + c * (cw + g), y: y0 + r2 * (ch + g), w: cw }; },
       deck: { x: r.x + g, y: r.y + (H - ch) / 2, w: cw },
     };
     L.grid[cap] = out;
@@ -187,7 +196,7 @@
       groups.forEach((g, gi) => {
         const gw = r.w * weights[gi] - 5;
         const step = g.length > 1 ? Math.min(cw * 0.55, (gw - cw) / (g.length - 1)) : 0;
-        g.forEach((id, j) => { pos[id] = { x: x + j * step, y: r.y + labelH, w: cw, face: 1, z: 200 + gi * 30 + j }; });
+        g.forEach((id, j) => { pos[id] = { x: x + j * step, y: r.y + labelH, w: cw, face: 1, z: 200 + gi * 30 + j, cov: j < g.length - 1 }; });
         labels.push({ x, y: r.y, w: gw, h: r.h, t: GROUP_T[gi], n: g.length, cy: r.y + labelH, cw, ch: chh });
         x += r.w * weights[gi];
       });
@@ -197,7 +206,7 @@
       groups.forEach((g, gi) => {
         const y = r.y + headH + gi * rowH;
         const step = g.length > 1 ? Math.min(cw * 0.66, (aw - cw) / (g.length - 1)) : 0;
-        g.forEach((id, j) => { pos[id] = { x: r.x + lw + j * step, y: y + (rowH - chh) / 2, w: cw, face: 1, z: 200 + gi * 30 + j }; });
+        g.forEach((id, j) => { pos[id] = { x: r.x + lw + j * step, y: y + (rowH - chh) / 2, w: cw, face: 1, z: 200 + gi * 30 + j, cov: j < g.length - 1 }; });
         labels.push({ x: r.x, y, w: lw, h: rowH, t: GROUP_T[gi], n: g.length, row: true, cx: r.x + lw, cy: y + (rowH - chh) / 2, cw, ch: chh });
       });
     }
@@ -247,7 +256,7 @@
   const BADGE = { hikari: ['#e3b236', '#3a2606'], tane: ['#2f7d5b', '#fff'], aka: ['#c8302f', '#fff'], ao: ['#2a54a8', '#fff'], red: ['#d4692b', '#fff'], kasu: ['#5d5752', '#fff'] };
   const badgeKey = (c) => (c.type === 'tan' ? c.sub : c.type);
   function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
-  function drawFace(g, c, x, y, w, h) {
+  function drawFace(g, c, x, y, w, h, covered) {
     const r = Math.max(2, w * 0.07), b = Math.max(1, w * 0.04);
     rr(g, x, y, w, h, r); g.fillStyle = '#1d1411'; g.fill();
     const img = GK.images[c.img];
@@ -260,7 +269,10 @@
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = font(s * (c.m >= 10 ? 0.5 : 0.62), 800); g.fillText(String(c.m), mx, my + s * 0.04);
     const [bg, fg] = BADGE[badgeKey(c)];
-    if (w >= 30) {
+    if (covered) {
+      g.save(); rr(g, x + b, y + b, w - 2 * b, h - 2 * b, Math.max(1, r - b)); g.clip();
+      g.fillStyle = bg; g.fillRect(x + b, y + h - b - h * 0.075, w - 2 * b, h * 0.075); g.restore();
+    } else if (w >= 30) {
       const label = R.badgeOf(c), fs = clamp(w * 0.17, 8, 16);
       g.font = font(fs, 800);
       const tw = g.measureText(label).width + fs * 0.9, bh = fs * 1.35, bx = x + w / 2 - tw / 2, by = y + h - b - bh - h * 0.025;
@@ -300,6 +312,12 @@
     const iw = img.width, ih = img.height, s = Math.max(w / iw, h / ih), dw = iw * s, dh = ih * s;
     g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
   }
+  /** the opponent's face in a square frame (OPPS[].face: centre and zoom; the picture always fills the frame) */
+  function drawPortrait(g, o, x, y, s) {
+    const im = GK.images[o.img]; if (!im) return;
+    const [fx, fy, z] = o.face, d = Math.min(im.width, im.height) / z;
+    g.drawImage(im, clamp(im.width * fx - d / 2, 0, im.width - d), clamp(im.height * fy - d / 2, 0, im.height - d), d, d, x, y, s, s);
+  }
   function drawEmblem(g, x, y, s) {
     rr(g, x, y, s, s, s * 0.2);
     const gr = g.createLinearGradient(x, y, x + s, y + s); gr.addColorStop(0, '#c0392b'); gr.addColorStop(1, '#6d1510'); g.fillStyle = gr; g.fill();
@@ -326,10 +344,10 @@
   function drawInfo(g, p, now) {
     const r = p ? L.cpuInfo : L.plInfo;
     const active = G.active === p;
-    panel(g, r, active ? 0.5 : 0.32);
+    panel(g, r, active ? 0.62 : 0.5);
     if (active) glow(g, r.x + 1, r.y + 1, r.w - 2, r.h - 2, `rgba(232,196,106,${0.55 + 0.25 * Math.sin(now / 260)})`, 2, 12);
     const name = p ? M.opp.name : 'あなた';
-    const sub = p ? `${M.opp.levelName} ・ ${M.opp.desc.split('。')[0]}` : `${M.months}か月勝負`;
+    let sub = p ? `${M.opp.levelName} ・ ${M.opp.desc.split('。')[0]}` : `${M.months}か月勝負`;
     const total = M.totals[p];
     const cur = G.st ? R.yaku(G.st.capt[p], M.opt).total : 0;
     const badges = [];
@@ -337,16 +355,18 @@
     if (G.st && G.st.koi[p]) badges.push([`こいこい${G.st.koi[p] > 1 ? '×' + G.st.koi[p] : ''}`, '#b8860b']);
     if (active) badges.push(['手番', '#2f7d5b']);
     const ip = L.pad * 0.8, fs = L.fs;
-    const drawBadges = (x, y, h, maxX) => {
+    const drawBadges = (x0, y, h, maxX, wrap) => {
+      let x = x0, lines = 1;
       for (const [t, c] of badges) {
         g.font = font(h * 0.62, 800); const w = g.measureText(t).width + h * 0.8;
-        if (x + w > maxX) break;
+        if (x + w > maxX) { if (!wrap || x === x0) break; x = x0; y += h + 3; lines++; }
         rr(g, x, y, w, h, h / 2); g.fillStyle = c; g.fill(); text(g, t, x + w / 2, y + h / 2 + 0.5, { size: h * 0.62, weight: 800, align: 'center' });
         x += w + 4;
       }
+      return lines;
     };
     const portrait = (x, y, s) => {
-      if (p) { g.save(); rr(g, x, y, s, s, s * 0.18); g.clip(); const im = GK.images[M.opp.img]; if (im) drawCover(g, im, x, y, s, s); g.restore(); rr(g, x, y, s, s, s * 0.18); g.lineWidth = 1.5; g.strokeStyle = 'rgba(232,196,106,.6)'; g.stroke(); }
+      if (p) { g.save(); rr(g, x, y, s, s, s * 0.18); g.clip(); drawPortrait(g, M.opp, x, y, s); g.restore(); rr(g, x, y, s, s, s * 0.18); g.lineWidth = 1.5; g.strokeStyle = 'rgba(232,196,106,.6)'; g.stroke(); }
       else drawEmblem(g, x, y, s);
     };
     if (L.land) {
@@ -354,9 +374,11 @@
       portrait(r.x + ip, r.y + ip, s);
       const tx = r.x + ip * 2 + s, tw = r.x + r.w - ip - tx;
       text(g, name, tx, r.y + ip + fs * 0.75, { size: fs * 1.35, weight: 800, serif: true, max: tw });
-      text(g, sub, tx, r.y + ip + fs * 2.05, { size: fs * 0.72, weight: 500, color: 'rgba(251,241,220,.7)', max: tw });
-      drawBadges(tx, r.y + ip + fs * 2.75, fs * 1.25, r.x + r.w - ip);
-      let y = r.y + ip + Math.max(s, fs * 4.2) + fs * 0.6;
+      const ss = Math.max(fs * 0.76, 10);
+      g.font = font(ss, 600); if (p && g.measureText(sub).width > tw * 1.06) sub = M.opp.levelName;
+      text(g, sub, tx, r.y + ip + fs * 2.05, { size: ss, weight: 600, color: 'rgba(251,241,220,.82)', max: tw });
+      const lines = drawBadges(tx, r.y + ip + fs * 2.75, fs * 1.25, r.x + r.w - ip, true);
+      let y = r.y + ip + Math.max(s, fs * 4.2 + (lines - 1) * (fs * 1.25 + 3)) + fs * 0.6;
       text(g, '合計', r.x + ip, y + fs * 0.7, { size: fs * 0.8, color: 'rgba(251,241,220,.7)' });
       text(g, `${total}`, r.x + r.w - ip - fs * 1.2, y + fs * 0.7, { size: fs * 2, weight: 900, serif: true, align: 'right', color: '#ffe6a6' });
       text(g, '点', r.x + r.w - ip, y + fs * 0.95, { size: fs * 0.8, align: 'right' });
@@ -388,7 +410,7 @@
   }
   function drawCaptPanel(g, p) {
     const cl = captLayout(p), r = cl.r;
-    panel(g, r, 0.22);
+    panel(g, r, 0.42);
     const fs = L.fs;
     const pr = G.st ? R.progress(G.st.capt[p], M.opt) : [];
     const kasuN = (pr.find((x) => x.key === 'kasu') || {}).have || 0;
@@ -409,12 +431,13 @@
   function draw(now) {
     const g = view.ctx;
     view.clear();
+    g.imageSmoothingQuality = 'high'; // the cards are drawn much smaller than their pictures
     const W = L.W, H = L.H;
     const bg = GK.images['bg-table'];
     const base = g.createLinearGradient(0, 0, 0, H); base.addColorStop(0, '#7a1c15'); base.addColorStop(1, '#5a120d'); g.fillStyle = base; g.fillRect(0, 0, W, H);
-    if (bg) { g.globalAlpha = 0.5; drawCover(g, bg, 0, 0, W, H); g.globalAlpha = 1; }
+    if (bg) { g.globalAlpha = 0.82; drawCover(g, bg, 0, 0, W, H); g.globalAlpha = 1; }
     const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.2, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(60,8,6,.25)'); vg.addColorStop(1, 'rgba(20,4,3,.72)');
+    vg.addColorStop(0, 'rgba(60,6,6,.2)'); vg.addColorStop(1, 'rgba(22,4,4,.66)');
     g.fillStyle = vg; g.fillRect(0, 0, W, H);
     if (!placed) return;
     if (M) {
@@ -441,7 +464,7 @@
       if (s.rot) g.rotate(s.rot);
       g.scale(Math.max(0.02, sx), 1);
       rr(g, -w / 2 + w * 0.03, -h / 2 + w * 0.06, w, h, w * 0.07); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
-      if (s.f > 0.5) drawFace(g, c, -w / 2, -h / 2, w, h); else drawBack(g, -w / 2, -h / 2, w, h);
+      if (s.f > 0.5) drawFace(g, c, -w / 2, -h / 2, w, h, T[id] && T[id].cov); else drawBack(g, -w / 2, -h / 2, w, h);
       if (s.f > 0.5) {
         const isTarget = (G.mode === 'pick' || (G.mode === 'hand' && G.targets.length)) && G.targets.includes(id);
         if (isTarget) glow(g, -w / 2, -h / 2, w, h, `rgba(255,215,106,${pulse})`, G.kbd && G.targets[G.tsel] === id ? 5 : 3, 18);
@@ -710,6 +733,7 @@
     $('#mKicker').textContent = `${M.month}か月目の結果`;
     const t = $('#mTitle');
     t.textContent = w === 0 ? 'あなたの上がり' : w === 1 ? `${M.opp.name}の上がり` : '流局';
+    $('#mWho').innerHTML = w < 0 ? '' : `${faceOf(M.opp)}<span class="words">${w === 1 ? pickLine('tsuki') : (G.bubble && G.bubble.text) || pickLine('ouch')}</span>`;
     let body = '';
     if (res && res.list) {
       body += '<ol class="yaku-list" id="mYaku"></ol>';
@@ -938,11 +962,11 @@
     t.textContent = result === 'win' ? '勝ち' : result === 'lose' ? '負け' : '引き分け';
     t.className = result;
     $('#fPts').innerHTML = `あなた <b>${a}</b> 点 ・ ${M.opp.name} <b>${b}</b> 点`;
+    $('#fWho').innerHTML = `${faceOf(M.opp)}<span class="words">${pickLine(result === 'win' ? 'lose' : result === 'lose' ? 'win' : 'draw')}</span>`;
     scoreTable($('#fTable'), -1);
     $('#fRec').innerHTML = `${M.opp.name}との戦績：${r.w}勝 ${r.l}敗${r.d ? ` ${r.d}分` : ''} ・ 最高 ${r.best} 点${newBest && a > 0 ? '<span class="new">最高得点を更新</span>' : ''}`;
     $('#finalOv').hidden = false;
     G.bubble = null;
-    say(result === 'win' ? 'lose' : 'win', 3000);
     GK.sfx(result === 'win' ? 'win' : result === 'lose' ? 'lose' : 'ok');
     setTimeout(() => $('#btnAgain').focus({ preventScroll: true }), 60);
     renderTitle();
@@ -974,10 +998,11 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'opp'; b.dataset.i = i;
       b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(settings.opp === i));
-      b.innerHTML = `<img src="img/${o.img}.webp" alt=""><span class="on"><b>${o.name}</b><span class="lv" style="--c:${o.color}">${o.levelName}</span><small class="desc">${o.desc}</small><span class="wr">${r ? `${r.w}勝 ${r.l}敗${r.d ? ` ${r.d}分` : ''}` : '未対戦'}</span></span>`;
+      b.innerHTML = `${faceOf(o)}<span class="on"><span class="nm"><b>${o.name}</b><span class="lv" style="--c:${o.color}">${o.levelName}</span></span><small class="desc">${o.desc.replace('。', '。<br>')}</small><span class="wr">${r ? `${r.w}勝 ${r.l}敗${r.d ? ` ${r.d}分` : ''}` : '未対戦'}</span></span>`;
       b.onclick = () => { settings.opp = i; saveSettings(); GK.sfx('select'); renderTitle(); };
       opps.appendChild(b);
     });
+    $('#oppDesc').textContent = `${OPPS[settings.opp].name}：${OPPS[settings.opp].desc}`;
     const seg = $('#months');
     seg.innerHTML = '';
     MONTH_CHOICES.forEach((m) => {
@@ -988,7 +1013,7 @@
       seg.appendChild(b);
     });
     const ruleOn = RULES.filter((r) => settings.opt[r.key]).length;
-    $('#btnRules').textContent = `ルール設定（${ruleOn}/${RULES.length}）`;
+    $('#btnRules').innerHTML = `ルール設定<small>${ruleOn}/${RULES.length}</small>`;
     const played = rec.played || 0;
     $('#recLine').textContent = played ? `これまでの対局 ${played} 回 ・ 1 か月の最高 ${rec.bestMonth || 0} 点` : '最初の親は札を引いて決めます。遊び方は右上の ? から。';
   }
@@ -1028,7 +1053,7 @@
 
   /* ---------------- self-test (npm run game-check) ---------------- */
   const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await GK.wait(40); } return true; };
-  window.__hana = { G, get M() { return M; }, R, startMatch, toTitle, settings, showYaku, hideYaku, finishHuman, displayHand };
+  window.__hana = { G, get M() { return M; }, R, startMatch, toTitle, settings, showYaku, hideYaku, showMonth, finishMatch, finishHuman, displayHand };
   window.__gameSelfTest = async () => {
     const notes = [];
     let ok = true;

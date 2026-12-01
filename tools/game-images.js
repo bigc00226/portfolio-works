@@ -311,7 +311,7 @@ function sheet(id, spec, state) {
 function index(all) {
   const L = [];
   L.push('# ゲームの画像 ― 生成プロンプトの一覧', '');
-  L.push('ゲームタブのゲームで使う画像は、いまはすべて「画像サンプル」です。各ゲームのシートにあるプロンプトで画像を生成し、`public/games/<id>/img/` に保存して `npm run game-images` を実行すると差し替わります。このファイルと各シートは `npm run game-images` が書き出します。', '');
+  L.push('ゲームタブのゲームで使う画像の一覧です。「生成済み」でない画像は「画像サンプル」のままです。各ゲームのシートにあるプロンプトで画像を生成し、`public/games/<id>/img/` に保存して `npm run game-images` を実行すると差し替わります。このファイルと各シートは `npm run game-images` が書き出します。', '');
   L.push('| ゲーム | 画像 | 生成済み | 使うツール |', '|---|---|---|---|');
   let total = 0, done = 0;
   const byTool = {};

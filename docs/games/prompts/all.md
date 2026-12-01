@@ -907,7 +907,7 @@ The same apprentice fireworks-maker girl (indigo happi coat with no lettering, o
 
 # 花暦こいこい ― 画像の生成プロンプト
 
-ゲーム: `public/games/hanafuda-koikoi/`（53 枚中 0 枚が生成済み、53 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/hanafuda-koikoi/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/hanafuda-koikoi/`（53 枚中 53 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- hanafuda-koikoi` が `public/games/hanafuda-koikoi/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -924,59 +924,59 @@ The same apprentice fireworks-maker girl (indigo happi coat with no lettering, o
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/card-01-1.webp`](#hanafuda-koikoi-card-01-1) | 300×480 | カード | 札の絵柄（1月・松の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-01-2.webp`](#hanafuda-koikoi-card-01-2) | 300×480 | カード | 札の絵柄（1月・松の赤短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-01-3.webp`](#hanafuda-koikoi-card-01-3) | 300×480 | カード | 札の絵柄（1月・松のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-01-4.webp`](#hanafuda-koikoi-card-01-4) | 300×480 | カード | 札の絵柄（1月・松のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-02-1.webp`](#hanafuda-koikoi-card-02-1) | 300×480 | カード | 札の絵柄（2月・梅のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-02-2.webp`](#hanafuda-koikoi-card-02-2) | 300×480 | カード | 札の絵柄（2月・梅の赤短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-02-3.webp`](#hanafuda-koikoi-card-02-3) | 300×480 | カード | 札の絵柄（2月・梅のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-02-4.webp`](#hanafuda-koikoi-card-02-4) | 300×480 | カード | 札の絵柄（2月・梅のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-03-1.webp`](#hanafuda-koikoi-card-03-1) | 300×480 | カード | 札の絵柄（3月・桜の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-03-2.webp`](#hanafuda-koikoi-card-03-2) | 300×480 | カード | 札の絵柄（3月・桜の赤短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-03-3.webp`](#hanafuda-koikoi-card-03-3) | 300×480 | カード | 札の絵柄（3月・桜のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-03-4.webp`](#hanafuda-koikoi-card-03-4) | 300×480 | カード | 札の絵柄（3月・桜のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-04-1.webp`](#hanafuda-koikoi-card-04-1) | 300×480 | カード | 札の絵柄（4月・藤のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-04-2.webp`](#hanafuda-koikoi-card-04-2) | 300×480 | カード | 札の絵柄（4月・藤の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-04-3.webp`](#hanafuda-koikoi-card-04-3) | 300×480 | カード | 札の絵柄（4月・藤のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-04-4.webp`](#hanafuda-koikoi-card-04-4) | 300×480 | カード | 札の絵柄（4月・藤のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-05-1.webp`](#hanafuda-koikoi-card-05-1) | 300×480 | カード | 札の絵柄（5月・菖蒲のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-05-2.webp`](#hanafuda-koikoi-card-05-2) | 300×480 | カード | 札の絵柄（5月・菖蒲の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-05-3.webp`](#hanafuda-koikoi-card-05-3) | 300×480 | カード | 札の絵柄（5月・菖蒲のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-05-4.webp`](#hanafuda-koikoi-card-05-4) | 300×480 | カード | 札の絵柄（5月・菖蒲のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-06-1.webp`](#hanafuda-koikoi-card-06-1) | 300×480 | カード | 札の絵柄（6月・牡丹のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-06-2.webp`](#hanafuda-koikoi-card-06-2) | 300×480 | カード | 札の絵柄（6月・牡丹の青短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-06-3.webp`](#hanafuda-koikoi-card-06-3) | 300×480 | カード | 札の絵柄（6月・牡丹のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-06-4.webp`](#hanafuda-koikoi-card-06-4) | 300×480 | カード | 札の絵柄（6月・牡丹のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-07-1.webp`](#hanafuda-koikoi-card-07-1) | 300×480 | カード | 札の絵柄（7月・萩のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-07-2.webp`](#hanafuda-koikoi-card-07-2) | 300×480 | カード | 札の絵柄（7月・萩の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-07-3.webp`](#hanafuda-koikoi-card-07-3) | 300×480 | カード | 札の絵柄（7月・萩のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-07-4.webp`](#hanafuda-koikoi-card-07-4) | 300×480 | カード | 札の絵柄（7月・萩のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-08-1.webp`](#hanafuda-koikoi-card-08-1) | 300×480 | カード | 札の絵柄（8月・芒の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-08-2.webp`](#hanafuda-koikoi-card-08-2) | 300×480 | カード | 札の絵柄（8月・芒のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-08-3.webp`](#hanafuda-koikoi-card-08-3) | 300×480 | カード | 札の絵柄（8月・芒のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-08-4.webp`](#hanafuda-koikoi-card-08-4) | 300×480 | カード | 札の絵柄（8月・芒のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-09-1.webp`](#hanafuda-koikoi-card-09-1) | 300×480 | カード | 札の絵柄（9月・菊のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-09-2.webp`](#hanafuda-koikoi-card-09-2) | 300×480 | カード | 札の絵柄（9月・菊の青短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-09-3.webp`](#hanafuda-koikoi-card-09-3) | 300×480 | カード | 札の絵柄（9月・菊のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-09-4.webp`](#hanafuda-koikoi-card-09-4) | 300×480 | カード | 札の絵柄（9月・菊のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-10-1.webp`](#hanafuda-koikoi-card-10-1) | 300×480 | カード | 札の絵柄（10月・紅葉のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-10-2.webp`](#hanafuda-koikoi-card-10-2) | 300×480 | カード | 札の絵柄（10月・紅葉の青短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-10-3.webp`](#hanafuda-koikoi-card-10-3) | 300×480 | カード | 札の絵柄（10月・紅葉のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-10-4.webp`](#hanafuda-koikoi-card-10-4) | 300×480 | カード | 札の絵柄（10月・紅葉のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-11-1.webp`](#hanafuda-koikoi-card-11-1) | 300×480 | カード | 札の絵柄（11月・柳の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-11-2.webp`](#hanafuda-koikoi-card-11-2) | 300×480 | カード | 札の絵柄（11月・柳のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-11-3.webp`](#hanafuda-koikoi-card-11-3) | 300×480 | カード | 札の絵柄（11月・柳の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-11-4.webp`](#hanafuda-koikoi-card-11-4) | 300×480 | カード | 札の絵柄（11月・柳のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-12-1.webp`](#hanafuda-koikoi-card-12-1) | 300×480 | カード | 札の絵柄（12月・桐の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-12-2.webp`](#hanafuda-koikoi-card-12-2) | 300×480 | カード | 札の絵柄（12月・桐のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-12-3.webp`](#hanafuda-koikoi-card-12-3) | 300×480 | カード | 札の絵柄（12月・桐のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/card-12-4.webp`](#hanafuda-koikoi-card-12-4) | 300×480 | カード | 札の絵柄（12月・桐のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
-| ⬜ | [`img/key-visual.webp`](#hanafuda-koikoi-key-visual) | 1600×900 | キービジュアル | タイトル画面の背景（暗くして上にタイトルの文字と設定を重ねます） | Ideogram（3.0） |
-| ⬜ | [`img/bg-table.webp`](#hanafuda-koikoi-bg-table) | 1600×900 | 背景 | 対局画面の背景（全面。上に札と情報パネルを重ね、周りを暗くします） | Adobe Firefly（Image 4） |
-| ⬜ | [`img/cpu-koume.webp`](#hanafuda-koikoi-cpu-koume) | 512×512 | 人物 | 対戦相手「小梅」（やさしい）の顔。タイトルの相手選びと対局中の情報パネル（角丸の正方形に切り抜き） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-ryusai.webp`](#hanafuda-koikoi-cpu-ryusai) | 512×512 | 人物 | 対戦相手「柳斎」（ふつう）の顔。タイトルの相手選びと対局中の情報パネル | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-sogetsu.webp`](#hanafuda-koikoi-cpu-sogetsu) | 512×512 | 人物 | 対戦相手「宗月」（つよい）の顔。タイトルの相手選びと対局中の情報パネル | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/card-01-1.webp`](#hanafuda-koikoi-card-01-1) | 300×480 | カード | 札の絵柄（1月・松の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-01-2.webp`](#hanafuda-koikoi-card-01-2) | 300×480 | カード | 札の絵柄（1月・松の赤短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-01-3.webp`](#hanafuda-koikoi-card-01-3) | 300×480 | カード | 札の絵柄（1月・松のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-01-4.webp`](#hanafuda-koikoi-card-01-4) | 300×480 | カード | 札の絵柄（1月・松のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-02-1.webp`](#hanafuda-koikoi-card-02-1) | 300×480 | カード | 札の絵柄（2月・梅のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-02-2.webp`](#hanafuda-koikoi-card-02-2) | 300×480 | カード | 札の絵柄（2月・梅の赤短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-02-3.webp`](#hanafuda-koikoi-card-02-3) | 300×480 | カード | 札の絵柄（2月・梅のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-02-4.webp`](#hanafuda-koikoi-card-02-4) | 300×480 | カード | 札の絵柄（2月・梅のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-03-1.webp`](#hanafuda-koikoi-card-03-1) | 300×480 | カード | 札の絵柄（3月・桜の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-03-2.webp`](#hanafuda-koikoi-card-03-2) | 300×480 | カード | 札の絵柄（3月・桜の赤短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-03-3.webp`](#hanafuda-koikoi-card-03-3) | 300×480 | カード | 札の絵柄（3月・桜のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-03-4.webp`](#hanafuda-koikoi-card-03-4) | 300×480 | カード | 札の絵柄（3月・桜のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-04-1.webp`](#hanafuda-koikoi-card-04-1) | 300×480 | カード | 札の絵柄（4月・藤のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-04-2.webp`](#hanafuda-koikoi-card-04-2) | 300×480 | カード | 札の絵柄（4月・藤の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-04-3.webp`](#hanafuda-koikoi-card-04-3) | 300×480 | カード | 札の絵柄（4月・藤のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-04-4.webp`](#hanafuda-koikoi-card-04-4) | 300×480 | カード | 札の絵柄（4月・藤のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-05-1.webp`](#hanafuda-koikoi-card-05-1) | 300×480 | カード | 札の絵柄（5月・菖蒲のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-05-2.webp`](#hanafuda-koikoi-card-05-2) | 300×480 | カード | 札の絵柄（5月・菖蒲の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-05-3.webp`](#hanafuda-koikoi-card-05-3) | 300×480 | カード | 札の絵柄（5月・菖蒲のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-05-4.webp`](#hanafuda-koikoi-card-05-4) | 300×480 | カード | 札の絵柄（5月・菖蒲のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-06-1.webp`](#hanafuda-koikoi-card-06-1) | 300×480 | カード | 札の絵柄（6月・牡丹のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-06-2.webp`](#hanafuda-koikoi-card-06-2) | 300×480 | カード | 札の絵柄（6月・牡丹の青短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-06-3.webp`](#hanafuda-koikoi-card-06-3) | 300×480 | カード | 札の絵柄（6月・牡丹のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-06-4.webp`](#hanafuda-koikoi-card-06-4) | 300×480 | カード | 札の絵柄（6月・牡丹のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-07-1.webp`](#hanafuda-koikoi-card-07-1) | 300×480 | カード | 札の絵柄（7月・萩のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-07-2.webp`](#hanafuda-koikoi-card-07-2) | 300×480 | カード | 札の絵柄（7月・萩の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-07-3.webp`](#hanafuda-koikoi-card-07-3) | 300×480 | カード | 札の絵柄（7月・萩のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-07-4.webp`](#hanafuda-koikoi-card-07-4) | 300×480 | カード | 札の絵柄（7月・萩のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-08-1.webp`](#hanafuda-koikoi-card-08-1) | 300×480 | カード | 札の絵柄（8月・芒の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-08-2.webp`](#hanafuda-koikoi-card-08-2) | 300×480 | カード | 札の絵柄（8月・芒のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-08-3.webp`](#hanafuda-koikoi-card-08-3) | 300×480 | カード | 札の絵柄（8月・芒のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-08-4.webp`](#hanafuda-koikoi-card-08-4) | 300×480 | カード | 札の絵柄（8月・芒のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-09-1.webp`](#hanafuda-koikoi-card-09-1) | 300×480 | カード | 札の絵柄（9月・菊のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-09-2.webp`](#hanafuda-koikoi-card-09-2) | 300×480 | カード | 札の絵柄（9月・菊の青短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-09-3.webp`](#hanafuda-koikoi-card-09-3) | 300×480 | カード | 札の絵柄（9月・菊のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-09-4.webp`](#hanafuda-koikoi-card-09-4) | 300×480 | カード | 札の絵柄（9月・菊のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-10-1.webp`](#hanafuda-koikoi-card-10-1) | 300×480 | カード | 札の絵柄（10月・紅葉のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-10-2.webp`](#hanafuda-koikoi-card-10-2) | 300×480 | カード | 札の絵柄（10月・紅葉の青短札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-10-3.webp`](#hanafuda-koikoi-card-10-3) | 300×480 | カード | 札の絵柄（10月・紅葉のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-10-4.webp`](#hanafuda-koikoi-card-10-4) | 300×480 | カード | 札の絵柄（10月・紅葉のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-11-1.webp`](#hanafuda-koikoi-card-11-1) | 300×480 | カード | 札の絵柄（11月・柳の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-11-2.webp`](#hanafuda-koikoi-card-11-2) | 300×480 | カード | 札の絵柄（11月・柳のタネ札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-11-3.webp`](#hanafuda-koikoi-card-11-3) | 300×480 | カード | 札の絵柄（11月・柳の短冊札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-11-4.webp`](#hanafuda-koikoi-card-11-4) | 300×480 | カード | 札の絵柄（11月・柳のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-12-1.webp`](#hanafuda-koikoi-card-12-1) | 300×480 | カード | 札の絵柄（12月・桐の光札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-12-2.webp`](#hanafuda-koikoi-card-12-2) | 300×480 | カード | 札の絵柄（12月・桐のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-12-3.webp`](#hanafuda-koikoi-card-12-3) | 300×480 | カード | 札の絵柄（12月・桐のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/card-12-4.webp`](#hanafuda-koikoi-card-12-4) | 300×480 | カード | 札の絵柄（12月・桐のカス札）。ゲームが左上に月の数字、下に札の種類の印を重ねて描きます | Midjourney（v7） |
+| ✅ | [`img/key-visual.webp`](#hanafuda-koikoi-key-visual) | 1600×900 | キービジュアル | タイトル画面の背景（暗くして上にタイトルの文字と設定を重ねます） | Ideogram（3.0） |
+| ✅ | [`img/bg-table.webp`](#hanafuda-koikoi-bg-table) | 1600×900 | 背景 | 対局画面の背景（全面。上に札と情報パネルを重ね、周りを暗くします） | Adobe Firefly（Image 4） |
+| ✅ | [`img/cpu-koume.webp`](#hanafuda-koikoi-cpu-koume) | 512×512 | 人物 | 対戦相手「小梅」（やさしい）の顔。タイトルの相手選びと対局中の情報パネル（角丸の正方形に切り抜き） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-ryusai.webp`](#hanafuda-koikoi-cpu-ryusai) | 512×512 | 人物 | 対戦相手「柳斎」（ふつう）の顔。タイトルの相手選びと対局中の情報パネル | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-sogetsu.webp`](#hanafuda-koikoi-cpu-sogetsu) | 512×512 | 人物 | 対戦相手「宗月」（つよい）の顔。タイトルの相手選びと対局中の情報パネル | niji・journey（Midjourney の `--niji 6`） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
