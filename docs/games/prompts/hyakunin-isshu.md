@@ -1,6 +1,6 @@
 # みやび札 ― 百人一首かるた ― 画像の生成プロンプト
 
-ゲーム: `public/games/hyakunin-isshu/`（7 枚中 0 枚が生成済み、7 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/hyakunin-isshu/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/hyakunin-isshu/`（7 枚中 7 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- hyakunin-isshu` が `public/games/hyakunin-isshu/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -17,13 +17,13 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（中央にゲーム名を重ねるので、中央は暗めで空けておく）。スマホ縦では中央付近が切り出されます | Midjourney（v7） |
-| ⬜ | [`img/bg-tatami.webp`](#bg-tatami) | 1600×1000 | 背景 | 対戦・ちらし取りの盤面の背景（上に暗い膜を重ね、札を並べます） | Adobe Firefly（Image 4） |
-| ⬜ | [`img/reader.webp`](#reader) | 320×320 | 人物 | 読み上げの欄の丸いアイコン（52px 前後、丸く切り抜き） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-1.webp`](#cpu-1) | 320×320 | 人物 | 対戦の相手（いちばんやさしい）。上の欄の丸いアイコンと、相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-2.webp`](#cpu-2) | 320×320 | 人物 | 対戦の相手（ふつう）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-3.webp`](#cpu-3) | 320×320 | 人物 | 対戦の相手（強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-4.webp`](#cpu-4) | 320×320 | 人物 | 対戦の相手（いちばん強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（中央にゲーム名を重ねるので、中央は暗めで空けておく）。スマホ縦では中央付近が切り出されます | Midjourney（v7） |
+| ✅ | [`img/bg-tatami.webp`](#bg-tatami) | 1600×1000 | 背景 | 対戦・ちらし取りの盤面の背景（上に暗い膜を重ね、札を並べます） | Adobe Firefly（Image 4） |
+| ✅ | [`img/reader.webp`](#reader) | 320×320 | 人物 | 読み上げの欄の丸いアイコン（52px 前後、丸く切り抜き） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-1.webp`](#cpu-1) | 320×320 | 人物 | 対戦の相手（いちばんやさしい）。上の欄の丸いアイコンと、相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-2.webp`](#cpu-2) | 320×320 | 人物 | 対戦の相手（ふつう）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-3.webp`](#cpu-3) | 320×320 | 人物 | 対戦の相手（強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-4.webp`](#cpu-4) | 320×320 | 人物 | 対戦の相手（いちばん強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 

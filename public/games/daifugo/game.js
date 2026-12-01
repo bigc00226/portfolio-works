@@ -10,13 +10,14 @@
   const rng = GK.rng();
 
   /* ---------------- data ---------------- */
+  /* face: 丸い枠に顔を大きく出すときの、顔の中心（絵の幅・高さに対する割合）と拡大率。絵を差し替えたらここを合わせます */
   const CPUS = [
     null,
-    { id: 'hayate', name: 'ハヤテ', persona: 'hayate', color: '#e0782c', style: '速攻派', desc: '商店街の配達少年。弱い札からどんどん出して、いち早く上がりたい。',
+    { id: 'hayate', name: 'ハヤテ', persona: 'hayate', color: '#e0782c', style: '速攻派', face: [0.52, 0.44, 1.18], short: '弱い札からどんどん出す', desc: '商店街の配達少年。弱い札からどんどん出して、いち早く上がりたい。',
       lines: { start: ['よーし、速攻で上がるぞ！'], pass: ['ちぇっ、パス！', 'うーん、パス'], rev: ['革命だーっ！'], good: ['よっしゃ！', 'ほいっと！'], top: ['いっちばーん！'], bottom: ['くっそー、次は負けない！'], against: ['うわっ、マジで!?'], mid: ['まあまあかな！'] } },
-    { id: 'shion', name: 'シオン', persona: 'shion', color: '#7a64c8', style: '慎重派', desc: '眼鏡の大学生。強い札は最後まで温存し、場の流れを読む。',
+    { id: 'shion', name: 'シオン', persona: 'shion', color: '#7a64c8', style: '慎重派', face: [0.51, 0.45, 1.18], short: '強い札を最後まで温存', desc: '眼鏡の大学生。強い札は最後まで温存し、場の流れを読む。',
       lines: { start: ['よろしくお願いします。冷静にいきますね'], pass: ['……パスです', 'ここは見送ります'], rev: ['革命、です'], good: ['計算どおりです', 'ふふ'], top: ['読みどおりでした'], bottom: ['……想定外でした'], against: ['そう来ましたか'], mid: ['悪くない結果です'] } },
-    { id: 'gonzo', name: 'ゴンゾウ', persona: 'gonzo', color: '#3f9a6b', style: '一発逆転派', desc: '喫茶店のマスター。ペアと革命が大好き。',
+    { id: 'gonzo', name: 'ゴンゾウ', persona: 'gonzo', color: '#3f9a6b', style: '一発逆転派', face: [0.49, 0.4, 1.2], short: 'ペアと革命で大逆転', desc: '喫茶店のマスター。ペアと革命が大好き。',
       lines: { start: ['がっはっは、楽しくやろうや！'], pass: ['パスだ、パス！', '今は様子見だな'], rev: ['革命じゃーい！', 'ひっくり返してやる！'], good: ['がっはっは！', 'どうだ！'], top: ['今夜の大富豪はワシだ！'], bottom: ['ぐぬぬ……コーヒーでも淹れるか'], against: ['なにぃ!?'], mid: ['ま、こんなもんよ'] } },
   ];
   const LEVELS = ['やさしい', 'ふつう', 'つよい'];
@@ -42,6 +43,7 @@
   const POS_COLOR = ['#d4a017', '#5b8bd6', '#7c8a84', '#8a5a4a'];
   const nameOf = (p) => (p === 0 ? 'あなた' : CPUS[p].name);
 
+  const faceOf = (p, f = 'normal', cls = '') => { const c = CPUS[p]; return `<span class="face ${cls}" style="--fx:${c.face[0]};--fy:${c.face[1]};--zf:${c.face[2]};--c:${c.color}"><img src="img/cpu-${c.id}-${f}.webp" alt="" draggable="false"></span>`; };
   const onoff = (k) => (settings.opt[k] ? 'あり' : 'なし');
   const helpHTML = () => `
     <p>4 人で順番に札を出し、手札を早くなくした人から <b>大富豪・富豪・貧民・大貧民</b> になります。何試合か続けて、順位の点（3・2・1・0 点）の合計で最終順位を決めます。</p>
@@ -55,6 +57,8 @@
     <h3>操作</h3>
     <ul><li>手札をクリック／タップで選び（もう一度で解除）、<b>出す</b>。出せない札は暗くなります。</li>
     <li>キーボード：<kbd>←</kbd><kbd>→</kbd> で札を移動、<kbd>Space</kbd> か <kbd>↑</kbd> で選ぶ、<kbd>Enter</kbd> で出す、<kbd>P</kbd> でパス、<kbd>S</kbd> で並べ替え、<kbd>H</kbd> でヒント。</li></ul>
+    <h3>いっしょに遊ぶ 3 人</h3>
+    <table class="who">${[1, 2, 3].map((p) => `<tr><td>${faceOf(p)}</td><td><b>${CPUS[p].name}</b>（${CPUS[p].style}）<br>${CPUS[p].desc}</td></tr>`).join('')}</table>
     <h3>ローカルルール（いまの設定）</h3>
     <table>${RULES.map((r) => `<tr><td><b>${r.name}</b></td><td>${r.desc}</td><td>${onoff(r.key)}</td></tr>`).join('')}</table>
     <p>11バックと革命が重なると、元の順番に戻ります。しばりは、ジョーカーを含まない札が同じマーク同士で続いたときにかかり、ジョーカーはしばりの中でも出せます。</p>`;
@@ -293,11 +297,12 @@
     const T = {};
     if (!G.st) return T;
     const tr = G.trickView, r = L.trick, start = Math.max(0, tr.length - 4);
+    const head = L.fs * 1.4 + 10, low = r.h * 0.14 < head, room = r.h - head - 4; // low zones: the cards below the labels (しばり・革命中…)
     for (let k = start; k < tr.length; k++) {
       const { play } = tr[k], depth = tr.length - 1 - k, n = play.cards.length;
-      const base = Math.min((r.h * 0.66) / CR, r.w / (n + 1.6), L.hcw * 1.12);
+      const base = Math.min((low ? room : r.h * 0.66) / CR, r.w / (n + 1.6), L.hcw * 1.12);
       const w = base * (1 - depth * 0.12), step = w * 0.62, tw = w + step * (n - 1);
-      const cx = r.x + r.w / 2 + depth * w * 0.32 - (depth ? w * 0.2 : 0), cy = r.y + r.h * 0.47 - depth * w * 0.18;
+      const cx = r.x + r.w / 2 + depth * w * 0.32 - (depth ? w * 0.2 : 0), cy = low ? r.y + head + room / 2 - depth * w * 0.06 : r.y + r.h * 0.47 - depth * w * 0.18;
       play.cards.forEach((id, i) => { T[id] = { x: cx - tw / 2 + i * step, y: cy - (w * CR) / 2, w, face: 1, z: 600 + k * 10 + i, rot: (i - (n - 1) / 2) * 0.03 + depth * 0.05, dim: depth ? 0.25 + depth * 0.1 : 0 }; });
     }
     for (let k = 0; k < start; k++) tr[k].play.cards.forEach((id, i) => { T[id] = { x: r.x + r.w / 2 - 20 + i * 3, y: r.y + r.h * 0.4, w: L.hcw * 0.6, face: 1, z: 590, dim: 0.7 }; });
@@ -341,13 +346,18 @@
     return w;
   }
   function drawCover(g, img, x, y, w, h) { const s = Math.max(w / img.width, h / img.height); g.drawImage(img, x + (w - img.width * s) / 2, y + (h - img.height * s) / 2, img.width * s, img.height * s); }
+  /** the face in a square frame (CPUS[].face: centre and zoom; the picture always fills the frame) */
+  function drawFace(g, c, im, x, y, s) {
+    const [fx, fy, z] = c.face, d = Math.min(im.width, im.height) / z;
+    g.drawImage(im, clamp(im.width * fx - d / 2, 0, im.width - d), clamp(im.height * fy - d / 2, 0, im.height - d), d, d, x, y, s, s);
+  }
   function rankOf(p) { return M && M.prevPos ? M.prevPos[p] : -1; }
   function drawSeat(g, p, now) {
     const r = L.seat[p], st = G.st, active = G.active === p && st && !st.over;
     const fs = L.fs;
     if (p === 0) {
       const y = r.y;
-      rr(g, r.x, y, r.w, r.h, 10); g.fillStyle = active ? 'rgba(8,20,16,.7)' : 'rgba(8,20,16,.45)'; g.fill();
+      rr(g, r.x, y, r.w, r.h, 10); g.fillStyle = active ? 'rgba(6,18,14,.8)' : 'rgba(6,18,14,.62)'; g.fill();
       if (active) { g.save(); g.shadowColor = '#f0c35a'; g.shadowBlur = 12; g.lineWidth = 2; g.strokeStyle = `rgba(240,195,90,${0.6 + 0.3 * Math.sin(now / 250)})`; rr(g, r.x, y, r.w, r.h, 10); g.stroke(); g.restore(); }
       let x = r.x + 10;
       const rk = rankOf(0), cyy = y + r.h / 2;
@@ -366,21 +376,23 @@
       return;
     }
     const cpu = CPUS[p];
-    rr(g, r.x, r.y, r.w, r.h, 12); g.fillStyle = active ? 'rgba(8,20,16,.72)' : 'rgba(8,20,16,.48)'; g.fill();
+    rr(g, r.x, r.y, r.w, r.h, 12); g.fillStyle = active ? 'rgba(6,18,14,.8)' : 'rgba(6,18,14,.64)'; g.fill();
     if (active) { g.save(); g.shadowColor = '#f0c35a'; g.shadowBlur = 14; g.lineWidth = 2.5; g.strokeStyle = `rgba(240,195,90,${0.6 + 0.35 * Math.sin(now / 250)})`; rr(g, r.x, r.y, r.w, r.h, 12); g.stroke(); g.restore(); }
     const out = st && st.pos[p] >= 0;
-    const s = Math.min(r.h * 0.58, r.w * 0.4), ix = r.x + 6, iy = r.y + 6;
+    const off = r.h < 90 ? 3 : 6, s = Math.min(r.h * 0.6, r.w * 0.42, r.h * 0.66 - 5 - off), ix = r.x + off, iy = r.y + off; // above the fan of cards
     if (G.faceT[p] && now > G.faceT[p]) { G.faces[p] = 'normal'; G.faceT[p] = 0; }
     const im = GK.images[`cpu-${cpu.id}-${G.faces[p]}`] || GK.images[`cpu-${cpu.id}-normal`];
-    g.save(); g.beginPath(); g.arc(ix + s / 2, iy + s / 2, s / 2, 0, Math.PI * 2); g.clip(); if (im) drawCover(g, im, ix, iy, s, s); g.restore();
+    g.save(); g.beginPath(); g.arc(ix + s / 2, iy + s / 2, s / 2, 0, Math.PI * 2); g.clip(); if (im) drawFace(g, cpu, im, ix, iy, s); g.restore();
     g.lineWidth = 2; g.strokeStyle = cpu.color; g.beginPath(); g.arc(ix + s / 2, iy + s / 2, s / 2, 0, Math.PI * 2); g.stroke();
     const tx = ix + s + 6, tw = r.x + r.w - 6 - tx;
-    text(g, cpu.name, tx, iy + fs * 0.7, { size: fs * 1.05, weight: 800, max: tw - fs * 2.6 });
+    const cntS = out ? 'あがり' : `${st ? st.hands[p].length : 0}枚`;
+    g.font = font(fs * 0.9, 800); const cw = g.measureText(cntS).width;
+    g.font = font(fs * 1.05, 800); const one = g.measureText(cpu.name).width + cw + 4 <= tw; // the count beside the name, or on the third line of a narrow panel
+    text(g, cpu.name, tx, iy + fs * 0.7, { size: fs * 1.05, weight: 800, max: one ? tw - cw - 4 : tw });
     const rk = st && st.pos[p] >= 0 ? st.pos[p] : rankOf(p);
     if (rk >= 0) pill(g, R.POS_NAME[rk], tx, iy + fs * 1.35, fs * 1.1, POS_COLOR[rk]);
-    else text(g, cpu.style, tx, iy + fs * 1.9, { size: fs * 0.75, color: 'rgba(251,244,228,.65)', max: tw });
-    const cnt = st ? st.hands[p].length : 0;
-    text(g, out ? 'あがり' : `${cnt}枚`, r.x + r.w - 8, iy + fs * 0.7, { size: fs * 0.9, weight: 800, align: 'right', color: out ? '#ffd98a' : '#fff' });
+    else text(g, cpu.style, tx, iy + fs * 1.9, { size: Math.max(fs * 0.78, 9.5), color: 'rgba(251,244,228,.8)', max: tw });
+    text(g, cntS, one ? r.x + r.w - 6 : tx, one ? iy + fs * 0.7 : iy + fs * 3.2, { size: fs * 0.9, weight: 800, align: one ? 'right' : 'left', color: out ? '#ffd98a' : '#fff' });
     if (G.lastAct[p]) {
       const la = G.lastAct[p];
       g.font = font(fs * 0.85, 800); const lw = Math.min(r.w, g.measureText(la).width + fs * 1.2);
@@ -396,7 +408,7 @@
       else {
         const a = t < 0.1 ? t / 0.1 : t > 0.85 ? (1 - t) / 0.15 : 1, bs = fs * 0.9;
         g.font = font(bs, 700); const bw = Math.min(g.measureText(b.text).width + bs * 1.4, L.land ? 260 : L.W * 0.6), bh = bs * 2;
-        let bx = r.x + r.w / 2 - bw / 2, by = r.y + r.h + fs * 2.1;
+        let bx = r.x + r.w / 2 - bw / 2, by = r.y + r.h + fs * 2.1 + (L.land ? 0 : (p - 1) * (bh + 3)); // upright: one below the other
         if (L.land && p === 1) { bx = r.x + r.w + 8; by = r.y + 4; }
         if (L.land && p === 3) { bx = r.x - bw - 8; by = r.y + 4; }
         if (L.land && p === 2) { bx = r.x + r.w + 8; by = r.y + r.h * 0.3; }
@@ -410,19 +422,20 @@
   function draw(now) {
     const g = view.ctx, W = L.W, H = L.H, st = G.st;
     view.clear();
+    g.imageSmoothingQuality = 'high'; // the faces are drawn much smaller than their pictures
     const rev = st && R.isRev(st);
     const base = g.createRadialGradient(W / 2, H * 0.45, Math.min(W, H) * 0.1, W / 2, H * 0.45, Math.max(W, H) * 0.8);
     base.addColorStop(0, rev ? '#4a2f6e' : '#1f6a52'); base.addColorStop(1, rev ? '#1a0f2c' : '#0a2a20');
     g.fillStyle = base; g.fillRect(0, 0, W, H);
     const bg = GK.images['bg-table'];
-    if (bg) { g.globalAlpha = rev ? 0.18 : 0.32; drawCover(g, bg, 0, 0, W, H); g.globalAlpha = 1; }
+    if (bg) { g.globalAlpha = rev ? 0.22 : 0.78; drawCover(g, bg, 0, 0, W, H); g.globalAlpha = 1; }
     const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    vg.addColorStop(0, rev ? 'rgba(0,0,0,0)' : 'rgba(4,26,20,.16)'); vg.addColorStop(1, 'rgba(0,10,8,.62)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
     if (!M) return;
     // trick zone
     const tr = L.trick;
-    rr(g, tr.x + tr.w * 0.08, tr.y, tr.w * 0.84, tr.h, 24); g.fillStyle = 'rgba(0,0,0,.12)'; g.fill();
-    g.setLineDash([6, 6]); g.strokeStyle = 'rgba(240,195,90,.18)'; g.lineWidth = 1.5; g.stroke(); g.setLineDash([]);
+    rr(g, tr.x + tr.w * 0.08, tr.y, tr.w * 0.84, tr.h, 24); g.fillStyle = 'rgba(0,0,0,.14)'; g.fill();
+    g.setLineDash([6, 6]); g.strokeStyle = 'rgba(240,195,90,.26)'; g.lineWidth = 1.5; g.stroke(); g.setLineDash([]);
     // status chips
     if (st) {
       const chips = [];
@@ -707,8 +720,11 @@
     if (locked) { await wait(p === 0 ? 450 : 300, tk); pl = null; }
     else if (p === 0 && !G.auto) pl = await humanTurn(tk);
     else {
+      const was = G.faces[p];
+      if (p && was === 'normal') face(p, 'think', 2400);
       await wait(p === 0 ? 150 : 650 + Math.random() * 350, tk);
       pl = R.aiPlay(st, p, p === 0 ? 'plain' : CPUS[p].persona, p === 0 ? 1 : M.level, rng);
+      if (p && G.faces[p] === 'think') face(p, 'normal', 0);
     }
     if (!pl) {
       const ev = R.pass(st, p);
@@ -781,8 +797,13 @@
   }
 
   function rankRow(p, pos, gained, total, me) {
-    const img = p ? `<img src="img/cpu-${CPUS[p].id}-normal.webp" alt="">` : '';
+    const img = p ? faceOf(p, pos === 0 ? 'happy' : pos === 3 ? 'angry' : 'normal') : '<span class="me-dot">あ</span>';
     return `<li class="${me ? 'me' : ''}" style="animation-delay:${0.08 + pos * 0.12}s"><span class="rk" style="--rc:${POS_COLOR[pos]}">${R.POS_NAME[pos]}</span><span class="nm">${img}${nameOf(p)}${G.lastAct[p] === '反則上がり' ? '<small>反則上がり</small>' : G.lastAct[p] === '都落ち' ? '<small>都落ち</small>' : ''}</span><span class="pt">+${gained}</span><span class="tot">${total}点</span></li>`;
+  }
+  /** the one who talks on the result: the winner, or the last of the CPUs when you won */
+  function setWho(sel, order) {
+    const won = order[0] === 0, p = won ? order.slice().reverse().find((x) => x > 0) : order[0];
+    $(sel).innerHTML = `${faceOf(p, won ? 'angry' : 'happy')}<span class="words">${pick(CPUS[p].lines[won ? 'bottom' : 'top'])}</span>`;
   }
   function gameResult(tk) {
     const st = G.st;
@@ -795,6 +816,7 @@
     const order = [0, 1, 2, 3].sort((a, b) => st.pos[a] - st.pos[b]);
     $('#rKicker').textContent = `第 ${M.game} 試合の結果（全 ${M.games} 試合）`;
     $('#rTitle').textContent = `あなたは${R.POS_NAME[st.pos[0]]}${st.pos[0] === 0 ? '！' : ''}`;
+    setWho('#rWho', order);
     $('#rRanks').innerHTML = order.map((p) => rankRow(p, st.pos[p], R.POS_POINTS[st.pos[p]], M.points[p], p === 0)).join('');
     const last = M.game >= M.games;
     $('#rNote').textContent = last ? '' : '次の試合は、大貧民と大富豪・貧民と富豪でカード交換をしてから始めます。';
@@ -822,7 +844,8 @@
     const t = $('#fTitle');
     t.textContent = place === 0 ? '優勝！' : `${place + 1} 位`;
     t.className = place === 0 ? '' : 'low';
-    $('#fRanks').innerHTML = order.map((p, i) => `<li class="${p === 0 ? 'me' : ''}" style="animation-delay:${0.08 + i * 0.12}s"><span class="rk" style="--rc:${POS_COLOR[i]}">${i + 1} 位</span><span class="nm">${p ? `<img src="img/cpu-${CPUS[p].id}-${i === 0 ? 'happy' : i === 3 ? 'angry' : 'normal'}.webp" alt="">` : ''}${nameOf(p)}</span><span class="pt">大富豪 ${M.history.filter((h) => h[p] === 0).length} 回</span><span class="tot">${pts[p]}点</span></li>`).join('');
+    setWho('#fWho', order);
+    $('#fRanks').innerHTML = order.map((p, i) => `<li class="${p === 0 ? 'me' : ''}" style="animation-delay:${0.08 + i * 0.12}s"><span class="rk" style="--rc:${POS_COLOR[i]}">${i + 1} 位</span><span class="nm">${p ? faceOf(p, i === 0 ? 'happy' : i === 3 ? 'angry' : 'normal') : '<span class="me-dot">あ</span>'}${nameOf(p)}</span><span class="pt">大富豪 ${M.history.filter((h) => h[p] === 0).length} 回</span><span class="tot">${pts[p]}点</span></li>`).join('');
     $('#fNote').innerHTML = `${LEVELS[M.level]}での成績：${r.wins} 勝 / ${r.series} 回 ・ 最高 ${r.best} 点${newBest && pts[0] > 0 ? '<span class="new">最高点を更新</span>' : ''}`;
     $('#finOv').hidden = false;
     GK.sfx(place === 0 ? 'win' : 'lose');
@@ -860,7 +883,7 @@
   /* ---------------- title ---------------- */
   function renderTitle() {
     const chars = $('#chars');
-    chars.innerHTML = [1, 2, 3].map((p) => { const c = CPUS[p]; return `<div class="char" style="--c:${c.color}"><img src="img/cpu-${c.id}-normal.webp" alt=""><div><b>${c.name}<small style="color:${c.color}">${c.style}</small></b><span>${c.desc}</span></div></div>`; }).join('');
+    chars.innerHTML = [1, 2, 3].map((p) => { const c = CPUS[p]; return `<div class="char" style="--c:${c.color}">${faceOf(p)}<div><b>${c.name}</b><small>${c.style}</small><span>${c.short}</span></div></div>`; }).join('');
     const seg = (el, list, cur, lab, fn) => {
       el.innerHTML = '';
       list.forEach((v, i) => {
@@ -873,7 +896,7 @@
     };
     seg($('#segLevel'), LEVELS, (v, i) => settings.level === i, (v) => v, (v, i) => { settings.level = i; });
     seg($('#segGames'), GAME_CHOICES, (v) => settings.games === v, (v) => `${v}試合`, (v) => { settings.games = v; });
-    $('#btnRules').textContent = `ルール設定（${RULES.filter((r) => settings.opt[r.key]).length}/${RULES.length}）`;
+    $('#btnRules').innerHTML = `ルール設定<small>${RULES.filter((r) => settings.opt[r.key]).length}/${RULES.length}</small>`;
     const rec = records(), r = rec[settings.level];
     $('#recLine').textContent = r ? `${LEVELS[settings.level]}：優勝 ${r.wins} 回 / ${r.series} 回 ・ 最高 ${r.best} 点 ・ 大富豪 ${r.daifugo || 0} 回` : 'あなたの左隣から時計回りにハヤテ・シオン・ゴンゾウが座ります。遊び方は右上の ? から。';
   }
@@ -908,12 +931,12 @@
   renderTitle();
   updateBar();
   const IMG = ['bg-table'];
-  [1, 2, 3].forEach((p) => ['normal', 'happy', 'angry'].forEach((f) => IMG.push(`cpu-${CPUS[p].id}-${f}`)));
+  [1, 2, 3].forEach((p) => ['normal', 'happy', 'angry', 'think'].forEach((f) => IMG.push(`cpu-${CPUS[p].id}-${f}`)));
   const ready = GK.loadImages(IMG);
 
   /* ---------------- self-test ---------------- */
   const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await GK.wait(40); } return true; };
-  window.__daifugo = { G, get M() { return M; }, R, startSeries, toTitle, settings, myHand, resolveHuman };
+  window.__daifugo = { G, SP, get M() { return M; }, R, startSeries, toTitle, settings, myHand, resolveHuman, gameResult, finalResult };
   window.__gameSelfTest = async () => {
     const notes = [];
     let ok = true;

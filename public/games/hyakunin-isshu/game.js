@@ -19,12 +19,19 @@
     { label: 'はやい', mora: 0.15, rate: 0.95 },
   ];
   /* CPU の相手（オリジナルの人物）。know: 何字目で歌が分かるか（phrase 初句まで / static 決まり字 / dynamic 読まれた札を除いた決まり字） */
+  /* face: 丸い枠に顔を大きく出すときの、顔の中心（絵の幅・高さに対する割合）と拡大率。絵を差し替えたらここを合わせます
+     win / lose: 対戦の結果で言う言葉（相手が勝ったとき / 負けたとき） */
   const LEVELS = [
-    { name: '小春', kana: 'こはる', title: 'かるた歴半年の小学生', img: 'cpu-1', know: 'phrase', react: [0.7, 1.3], err: 0.1 },
-    { name: '文月', kana: 'ふみづき', title: '図書館で働く歌好きの青年', img: 'cpu-2', know: 'static', react: [0.55, 0.95], err: 0.07 },
-    { name: '宵', kana: 'よい', title: '藍の着物の上級者', img: 'cpu-3', know: 'dynamic', react: [0.38, 0.6], err: 0.05 },
-    { name: '白峰', kana: 'しらみね', title: 'かるた一筋六十年の老師', img: 'cpu-4', know: 'dynamic', react: [0.2, 0.36], err: 0.025 },
+    { name: '小春', kana: 'こはる', title: 'かるた歴半年の小学生', img: 'cpu-1', face: [0.51, 0.46, 1.24], win: ['やったー！ いっぱい取れた！', 'えへへ、毎日練習してるもん！'], lose: ['すごーい！ もう一回やろう！', 'わあ、どうしてそんなに速いの？'], know: 'phrase', react: [0.7, 1.3], err: 0.1 },
+    { name: '文月', kana: 'ふみづき', title: '図書館で働く歌好きの青年', img: 'cpu-2', face: [0.5, 0.42, 1.24], win: ['好きな歌が続いて、つい手が出ました', '図書館で鍛えた耳ですよ'], lose: ['お見事です。よく聞こえていますね', 'いい勝負でした。またお願いします'], know: 'static', react: [0.55, 0.95], err: 0.07 },
+    { name: '宵', kana: 'よい', title: '藍の着物の上級者', img: 'cpu-3', face: [0.49, 0.44, 1.24], win: ['静かに待てば、音は見えてきますよ', '今日は耳がよく澄みました'], lose: ['……見事な払いでした', 'その一枚、読まれていましたね'], know: 'dynamic', react: [0.38, 0.6], err: 0.05 },
+    { name: '白峰', kana: 'しらみね', title: 'かるた一筋六十年の老師', img: 'cpu-4', face: [0.5, 0.42, 1.24], win: ['ほっほ、まだまだじゃな', '六十年は、だてではないぞ'], lose: ['参った。よい耳をしておる', '見事じゃ。久しぶりに胸が鳴ったわい'], know: 'dynamic', react: [0.2, 0.36], err: 0.025 },
   ];
+  const READER = { name: '読手', img: 'reader', face: [0.51, 0.35, 1.42], best: ['お見事。よい響きでございました', 'お心が澄んでおいでですね'], ok: ['また一首ずつ、まいりましょう', 'ゆっくり、耳をすませて'] };
+  const faceVars = (o) => `--fx:${o.face[0]};--fy:${o.face[1]};--zf:${o.face[2]}`;
+  const faceOf = (o, cls = '') => `<span class="face ${cls}" style="${faceVars(o)}"><img src="img/${o.img}.webp" alt="" draggable="false"></span>`;
+  const setFace = (el, o) => { el.style.cssText = faceVars(o); el.firstElementChild.src = `img/${o.img}.webp`; el.hidden = false; };
+  const whoSays = (o, words) => `<div class="res-who">${faceOf(o)}<span class="words">${words}</span></div>`;
   const rec = {
     get vs() { return GK.store.get('vs', {}); },
     get chirashi() { return GK.store.get('chirashi', {}); },
@@ -110,7 +117,7 @@
     if (w + l) parts.push(`対戦 ${w}勝 ${l}敗`);
     if (bestKey) parts.push(`ちらし ${bestKey}枚 ${fmtT(ch[bestKey])}`);
     parts.push(`覚えた歌 ${mastered()} / 100`);
-    $('#ti-rec').textContent = parts.join('　・　');
+    $('#ti-rec').innerHTML = parts.map((x) => `<span>${x}</span>`).join('');
   }
 
   /* ---------------- reader (progressive 上の句, mora by mora) ---------------- */
@@ -130,6 +137,9 @@
         this.items.push({ el: i, t });
         t += mora;
       }
+      // the whole 上の句 in one line: smaller letters where the band is narrow (phones)
+      box.style.fontSize = '';
+      if (box.scrollWidth > box.clientWidth + 1) box.style.fontSize = (parseFloat(getComputedStyle(box).fontSize) * box.clientWidth / box.scrollWidth * 0.985).toFixed(2) + 'px';
       this.total = t; this.t = 0; this.done = false;
       this.wait = 0.32;
       if (voiceText && voiceOn() && !M.fast) {
@@ -302,9 +312,9 @@
     M.sides = { me: { grid: buildGrid(mine, R, C) }, cpu: { grid: buildGrid(theirs, R, C) } };
     const rest = rnd.shuffle(deck.slice(2 * N)).slice(0, 2 * N);
     M.order = rnd.shuffle(mine.concat(theirs, rest));
-    $('#mt-ava').src = `img/${M.lv.img}.webp`; $('#mt-ava').hidden = false;
+    setFace($('#mt-ava'), M.lv);
     $('#mt-oname').textContent = M.lv.name;
-    $('#rd-ava').src = 'img/reader.webp';
+    setFace($('#rd-ava'), READER);
     layout();
     Reader.state('序歌', '');
     Reader.start('なにはづに さくやこのはな ふゆごもり', 'なにわずに さくやこのはな ふゆごもり');
@@ -482,6 +492,7 @@
     if (!M.test) { all[M.lvi] = r; GK.store.set('vs', all); }
     const avg = M.st.react.length ? M.st.react.reduce((a, b) => a + b, 0) / M.st.react.length : null;
     const body = `<p class="res-big ${win ? 'win' : 'lose'}">${win ? '勝ち' : '負け'}</p>
+      ${whoSays(M.lv, rnd.pick(win ? M.lv.lose : M.lv.win))}
       <p style="text-align:center;margin:0 0 12px">${win ? `${M.lv.name}の陣に <b>${count('cpu')}枚</b> 残して勝ちました。` : `あなたの陣に <b>${count('me')}枚</b> 残りました。`}</p>
       <div class="res-stats">
         <div><span>取った札</span><b>${M.st.meTake}枚</b></div><div><span>${M.lv.name}が取った札</span><b>${M.st.cpuTake}枚</b></div>
@@ -506,7 +517,7 @@
     $('#mt-ava').hidden = true;
     $('#mt-oname').textContent = `ちらし取り ${N}枚`;
     $('#mt-ocount').textContent = '0.0秒';
-    $('#rd-ava').src = 'img/reader.webp';
+    setFace($('#rd-ava'), READER);
     layout();
     M.phase = 'count'; M.countT = M.fast ? 0.05 : 2.4;
     Reader.state('');
@@ -568,6 +579,7 @@
     GK.sfx(best ? 'win' : 'ok');
     const avg = M.st.react.length ? M.st.react.reduce((a, b) => a + b, 0) / M.st.react.length : null;
     const body = `<p class="res-big win">${fmtT(time)}</p>
+      ${whoSays(READER, rnd.pick(best ? READER.best : READER.ok))}
       <div class="res-stats">
         <div><span>取った札</span><b>${M.st.meTake}枚</b></div><div><span>お手つき</span><b>${M.st.meFault}回（+${M.st.meFault * 2}秒）</b></div>
         <div><span>決まり字からの反応</span><b>${avg == null ? '―' : avg.toFixed(2) + '秒'}</b></div><div><span>これまでの最速</span><b>${prev == null ? '―' : fmtT(prev)}</b></div>
@@ -693,6 +705,7 @@
     const avg = P.times.length ? P.times.reduce((a, b) => a + b, 0) / P.times.length : null;
     GK.sfx(P.ok >= 8 ? 'win' : 'ok');
     const body = `<p class="res-big ${P.ok >= 7 ? 'win' : 'lose'}">${P.ok} / ${P.total} 問正解</p>
+      ${whoSays(READER, rnd.pick(P.ok >= 8 ? READER.best : READER.ok))}
       <div class="res-stats">
         <div><span>正解の平均時間</span><b>${avg == null ? '―' : avg.toFixed(1) + '秒'}</b></div><div><span>覚えた歌（箱3以上）</span><b>${mastered()} / 100</b></div>
         <div><span>最高連続正解</span><b>${GK.store.get('streak', 0)}問</b></div><div><span>出題の範囲</span><b>${rangeLabel(SET.prange)}</b></div>
@@ -791,7 +804,7 @@
     let lv = SET.lv;
     const vs = rec.vs;
     const root = document.createElement('div');
-    root.innerHTML = `<div class="lv-list">${LEVELS.map((L, i) => { const r = vs[i]; return `<button type="button" class="lv ${i === lv ? 'on' : ''}" data-lv="${i}"><img src="img/${L.img}.webp" alt=""><span><b>${'★'.repeat(i + 1)} ${L.name}<small style="display:inline">（${L.kana}）</small></b><small>${L.title}</small><small class="rec">${r ? `${r.w}勝 ${r.l}敗` : 'まだ対戦していません'}</small></span></button>`; }).join('')}</div>
+    root.innerHTML = `<div class="lv-list">${LEVELS.map((L, i) => { const r = vs[i]; return `<button type="button" class="lv ${i === lv ? 'on' : ''}" data-lv="${i}">${faceOf(L)}<span><b>${'★'.repeat(i + 1)} ${L.name}<small style="display:inline">（${L.kana}）</small></b><small>${L.title}</small><small class="rec">${r ? `${r.w}勝 ${r.l}敗` : 'まだ対戦していません'}</small></span></button>`; }).join('')}</div>
       <div class="opt-row"><span>札の数（各陣）</span>${seg('count', [[25, '25枚（本式）'], [15, '15枚'], [12, '12枚'], [8, '8枚']], N, (x) => x > mc)}</div>
       <div class="opt-row"><span>相手の札</span>${seg('flip', [[0, 'こちら向き'], [1, '逆さ（本式）']], SET.flip ? 1 : 0)}</div>
       ${readingOpts()}
@@ -866,6 +879,7 @@
       <li>自分の陣の札が先になくなった方の勝ちです。</li>
       <li>相手は 4 人。強い相手ほど反応が速く、読まれ終わった歌を覚えて「決まり字の変化」も使ってきます。</li>
     </ul>
+    <table class="who">${LEVELS.map((L, i) => `<tr><td>${faceOf(L)}</td><td><b>${'★'.repeat(i + 1)} ${L.name}</b><br>${L.title}</td></tr>`).join('')}</table>
     <h3>ちらし取り</h3>
     <p>並べた札（10・20・30 枚）だけが読まれます。全部取るまでのタイムを競います。お手つきは 1 回 2 秒の加算です。</p>
     <h3>決まり字練習</h3>

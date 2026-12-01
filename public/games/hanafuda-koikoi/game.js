@@ -145,15 +145,20 @@
       const cw = Math.min((r.w - (cols + 2) * g) / (cols + 1.3), ((H - (rows - 1) * g) / rows) / 1.6);
       if (!best || cw > best.cw + 0.01) best = { cols, rows, cw };
     }
-    const cw = Math.min(best.cw, L.hcw * (L.land ? 1 : 0.95));
+    const cw = Math.min(best.cw, L.hcw * (!L.land ? 1 : L.hrows === 2 ? 0.95 : 1.12));
     const ch = cw * 1.6;
     const deckW = cw * 1.3 + g;
     const gw = best.cols * cw + (best.cols - 1) * g, gh = best.rows * ch + (best.rows - 1) * g;
     const x0 = r.x + deckW + g + (r.w - deckW - g - gw) / 2, y0 = r.y + (H - gh) / 2;
-    // in two rows the slots fill column by column, from the middle outwards (the eight dealt cards are the middle four columns)
+    // the eight dealt cards are a block of 4 × 2 in the middle; further cards go beside it (two rows) or below it (three rows)
     const mid = Array.from({ length: best.cols }, (_, c) => c).sort((a, b) => Math.abs(a - (best.cols - 1) / 2) - Math.abs(b - (best.cols - 1) / 2) || a - b);
-    const order = mid.slice(0, 4).sort((a, b) => a - b).concat(mid.slice(4));
-    const cell = (i) => (best.rows === 2 ? [order[Math.floor(i / 2)], i % 2] : [i % best.cols, Math.floor(i / best.cols)]);
+    const block = mid.slice(0, 4).sort((a, b) => a - b), cells = [];
+    if (best.cols >= 4 && best.rows >= 2) {
+      for (const c of block) cells.push([c, 0], [c, 1]);
+      for (const c of mid.slice(4)) cells.push([c, 0], [c, 1]);
+      for (let r2 = 2; r2 < best.rows; r2++) for (const c of mid) cells.push([c, r2]);
+    } else for (let i = 0; i < best.cols * best.rows; i++) cells.push([i % best.cols, Math.floor(i / best.cols)]);
+    const cell = (i) => cells[i] || [i % best.cols, Math.floor(i / best.cols)];
     const out = {
       cw, cols: best.cols,
       slot: (i) => { const [c, r2] = cell(i); return { x: x0 + c * (cw + g), y: y0 + r2 * (ch + g), w: cw }; },
@@ -162,7 +167,8 @@
     L.grid[cap] = out;
     return out;
   }
-  const fieldCap = () => Math.max(12, G.st ? G.st.field.length + (G.st.field.length % 2) : 12);
+  /** room for the cards on the field: 8 while they fit (larger cards), else 10, 12, … */
+  const fieldCap = () => { let n = 8; if (G.st) G.st.field.forEach((x, i) => { if (x && i >= n) n = i + 1; }); return n + (n % 2); };
   const displayHand = () => (G.st ? G.st.hands[0].slice().sort() : []);
 
   function handPos(i, n) {
@@ -171,8 +177,9 @@
       const tw = n * w + (n - 1) * g;
       return { x: r.x + (r.w - tw) / 2 + i * (w + g), y: r.y + (r.h - h) / 2 + h * 0.04, w };
     }
-    const row = i < 4 ? 0 : 1, inRow = row === 0 ? Math.min(n, 4) : n - 4, j = row === 0 ? i : i - 4;
-    const tw = inRow * w + (inRow - 1) * g, th = 2 * h + g;
+    const top = n <= 4 ? n : Math.ceil(n / 2); // two even rows; the last four in one row
+    const row = i < top ? 0 : 1, inRow = row === 0 ? top : n - top, j = row === 0 ? i : i - top;
+    const tw = inRow * w + (inRow - 1) * g, th = n <= 4 ? h : 2 * h + g;
     return { x: r.x + (r.w - tw) / 2 + j * (w + g), y: r.y + (r.h - th) / 2 + row * (h + g) + 4, w };
   }
   function cpuHandPos(i, n) {
@@ -377,8 +384,13 @@
       const ss = Math.max(fs * 0.76, 10);
       g.font = font(ss, 600); if (p && g.measureText(sub).width > tw * 1.06) sub = M.opp.levelName;
       text(g, sub, tx, r.y + ip + fs * 2.05, { size: ss, weight: 600, color: 'rgba(251,241,220,.82)', max: tw });
-      const lines = drawBadges(tx, r.y + ip + fs * 2.75, fs * 1.25, r.x + r.w - ip, true);
-      let y = r.y + ip + Math.max(s, fs * 4.2 + (lines - 1) * (fs * 1.25 + 3)) + fs * 0.6;
+      // beside the name when they fit there, else below the portrait in the full width of the panel
+      const bh = fs * 1.25, right = r.x + r.w - ip;
+      g.font = font(bh * 0.62, 800);
+      const widest = badges.reduce((m, b) => Math.max(m, g.measureText(b[0]).width + bh * 0.8), 0);
+      let y = r.y + ip;
+      if (widest <= tw) { const lines = drawBadges(tx, r.y + ip + fs * 2.75, bh, right, true); y += Math.max(s, fs * 4.2 + (lines - 1) * (bh + 3)) + fs * 0.6; }
+      else { const by = y + Math.max(s, fs * 2.7) + 6; y = by + drawBadges(r.x + ip, by, bh, right, true) * (bh + 3) + fs * 0.3; }
       text(g, '合計', r.x + ip, y + fs * 0.7, { size: fs * 0.8, color: 'rgba(251,241,220,.7)' });
       text(g, `${total}`, r.x + r.w - ip - fs * 1.2, y + fs * 0.7, { size: fs * 2, weight: 900, serif: true, align: 'right', color: '#ffe6a6' });
       text(g, '点', r.x + r.w - ip, y + fs * 0.95, { size: fs * 0.8, align: 'right' });
@@ -1053,7 +1065,7 @@
 
   /* ---------------- self-test (npm run game-check) ---------------- */
   const until = async (fn, ms = 20000) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await GK.wait(40); } return true; };
-  window.__hana = { G, get M() { return M; }, R, startMatch, toTitle, settings, showYaku, hideYaku, showMonth, finishMatch, finishHuman, displayHand };
+  window.__hana = { G, SP, get M() { return M; }, R, startMatch, toTitle, settings, showYaku, hideYaku, showMonth, finishMatch, finishHuman, displayHand };
   window.__gameSelfTest = async () => {
     const notes = [];
     let ok = true;

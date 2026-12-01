@@ -105,6 +105,27 @@
       "notes": "基準の「cpu-hayate-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。"
     },
     {
+      "name": "cpu-hayate-think",
+      "w": 512,
+      "h": 512,
+      "kind": "portrait",
+      "alpha": false,
+      "colors": [
+        "#e0782c",
+        "#4a2410"
+      ],
+      "label": "ハヤテ：考え中",
+      "short": "ハヤテ・考え中",
+      "use": "CPU「ハヤテ」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き）",
+      "ja": "商店街の配達少年ハヤテ（速攻派）。つんつんの茶髪に後ろ向きのオレンジの帽子、紺のウインドブレーカー、頬にばんそうこう。考えている表情（横を見る目、閉じた口、あごに手）。アニメ調のバストアップ、顔が中央、無地の暗い背景",
+      "tool": "gemini",
+      "prompt": "添付した画像の人物（ハヤテ）と同じキャラクター・同じ服装・同じ絵柄・同じ構図と背景のまま、表情だけを「考えている表情（横を見る目、閉じた口、あごに手）」に変えてください。正方形（1:1）、文字は入れないでください。 / Keep the attached character exactly the same (same face, hair, outfit, art style, framing and plain dark background) and change only the expression to: a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Square 1:1, no text.",
+      "negative": "text, letters, watermark, signature, extra people, hands covering face, cropped head",
+      "generic": "An anime-style head-and-shoulders portrait (square 1:1) of an energetic 16-year-old delivery boy with spiky brown hair, an orange cap worn backwards, a navy windbreaker over a white T-shirt, bandage on his cheek, a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.",
+      "ref": "cpu-hayate-normal",
+      "notes": "基準の「cpu-hayate-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。"
+    },
+    {
       "name": "cpu-shion-normal",
       "w": 512,
       "h": 512,
@@ -167,6 +188,27 @@
       "notes": "基準の「cpu-shion-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。"
     },
     {
+      "name": "cpu-shion-think",
+      "w": 512,
+      "h": 512,
+      "kind": "portrait",
+      "alpha": false,
+      "colors": [
+        "#7a64c8",
+        "#251c45"
+      ],
+      "label": "シオン：考え中",
+      "short": "シオン・考え中",
+      "use": "CPU「シオン」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き）",
+      "ja": "眼鏡の大学生シオン（慎重派）。低い位置でまとめた紫がかった長い黒髪、丸い銀縁眼鏡、ラベンダーのカーディガン。考えている表情（横を見る目、閉じた口、あごに手）。アニメ調のバストアップ、顔が中央、無地の暗い背景",
+      "tool": "gemini",
+      "prompt": "添付した画像の人物（シオン）と同じキャラクター・同じ服装・同じ絵柄・同じ構図と背景のまま、表情だけを「考えている表情（横を見る目、閉じた口、あごに手）」に変えてください。正方形（1:1）、文字は入れないでください。 / Keep the attached character exactly the same (same face, hair, outfit, art style, framing and plain dark background) and change only the expression to: a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Square 1:1, no text.",
+      "negative": "text, letters, watermark, signature, extra people, hands covering face, cropped head",
+      "generic": "An anime-style head-and-shoulders portrait (square 1:1) of a calm university student woman with long dark purple hair in a low ponytail, round silver glasses, a lavender cardigan over a white blouse, a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.",
+      "ref": "cpu-shion-normal",
+      "notes": "基準の「cpu-shion-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。"
+    },
+    {
       "name": "cpu-gonzo-normal",
       "w": 512,
       "h": 512,
@@ -225,6 +267,27 @@
       "prompt": "添付した画像の人物（ゴンゾウ）と同じキャラクター・同じ服装・同じ絵柄・同じ構図と背景のまま、表情だけを「くやしい表情（歯を食いしばる、汗）」に変えてください。正方形（1:1）、文字は入れないでください。 / Keep the attached character exactly the same (same face, hair, outfit, art style, framing and plain dark background) and change only the expression to: a frustrated, annoyed expression, gritted teeth, a drop of sweat. Square 1:1, no text.",
       "negative": "text, letters, watermark, signature, extra people, hands covering face, cropped head",
       "generic": "An anime-style head-and-shoulders portrait (square 1:1) of a big jovial coffee shop master in his fifties with a thick black moustache and short grey hair, a dark green apron over a white shirt with rolled sleeves, a towel on his shoulder, a frustrated, annoyed expression, gritted teeth, a drop of sweat. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.",
+      "ref": "cpu-gonzo-normal",
+      "notes": "基準の「cpu-gonzo-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。"
+    },
+    {
+      "name": "cpu-gonzo-think",
+      "w": 512,
+      "h": 512,
+      "kind": "portrait",
+      "alpha": false,
+      "colors": [
+        "#3f9a6b",
+        "#14301f"
+      ],
+      "label": "ゴンゾウ：考え中",
+      "short": "ゴンゾウ・考え中",
+      "use": "CPU「ゴンゾウ」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き）",
+      "ja": "喫茶店のマスター・ゴンゾウ（一発逆転派）。太い黒ひげ、短い白髪まじりの髪、白いシャツに深緑のエプロン、肩にタオル。考えている表情（横を見る目、閉じた口、あごに手）。アニメ調のバストアップ、顔が中央、無地の暗い背景",
+      "tool": "gemini",
+      "prompt": "添付した画像の人物（ゴンゾウ）と同じキャラクター・同じ服装・同じ絵柄・同じ構図と背景のまま、表情だけを「考えている表情（横を見る目、閉じた口、あごに手）」に変えてください。正方形（1:1）、文字は入れないでください。 / Keep the attached character exactly the same (same face, hair, outfit, art style, framing and plain dark background) and change only the expression to: a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Square 1:1, no text.",
+      "negative": "text, letters, watermark, signature, extra people, hands covering face, cropped head",
+      "generic": "An anime-style head-and-shoulders portrait (square 1:1) of a big jovial coffee shop master in his fifties with a thick black moustache and short grey hair, a dark green apron over a white shirt with rolled sleeves, a towel on his shoulder, a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.",
       "ref": "cpu-gonzo-normal",
       "notes": "基準の「cpu-gonzo-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。"
     }

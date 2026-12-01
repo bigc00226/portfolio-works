@@ -5,12 +5,12 @@
 | ゲーム | 画像 | 生成済み | 使うツール |
 |---|---|---|---|
 | [クレーン横丁](crane-game.md) | 12 枚 | 12 枚 | ChatGPT、Recraft、Midjourney、niji・journey |
-| [番狂わせ大富豪](daifugo.md) | 11 枚 | 0 枚 | Midjourney、Leonardo.Ai、niji・journey、Gemini |
+| [番狂わせ大富豪](daifugo.md) | 14 枚 | 14 枚 | Midjourney、Leonardo.Ai、niji・journey、Gemini |
 | [ことば花火 ― 打って打ち上げるタイピング](hanabi-typing.md) | 5 枚 | 0 枚 | Midjourney、Ideogram、Gemini |
 | [花暦こいこい](hanafuda-koikoi.md) | 53 枚 | 53 枚 | Midjourney、Ideogram、Adobe Firefly、niji・journey |
 | [宵灯りのほこら](hokora-rpg.md) | 25 枚 | 0 枚 | niji・journey、Midjourney、Gemini、ChatGPT |
 | [夜空のアーチ](homerun-derby.md) | 8 枚 | 0 枚 | Midjourney、niji・journey |
-| [みやび札 ― 百人一首かるた](hyakunin-isshu.md) | 7 枚 | 0 枚 | Midjourney、Adobe Firefly、niji・journey |
+| [みやび札 ― 百人一首かるた](hyakunin-isshu.md) | 7 枚 | 7 枚 | Midjourney、Adobe Firefly、niji・journey |
 | [筆まる漢字帖 ― 熟語クロス・四字熟語・難読漢字](jukugo-puzzle.md) | 5 枚 | 0 枚 | Recraft、FLUX.1、ChatGPT |
 | [宵祭り金魚すくい](kingyo-sukui.md) | 12 枚 | 0 枚 | Midjourney、Adobe Firefly、niji・journey、Gemini、Recraft |
 | [まちがい日和](machigai-sagashi.md) | 4 枚 | 0 枚 | ChatGPT、Midjourney、Recraft、Leonardo.Ai |
@@ -24,7 +24,7 @@
 | [こしば日和](shiba-ikusei.md) | 14 枚 | 0 枚 | niji・journey、Midjourney、Stable Diffusion XL、ChatGPT |
 | [縁側将棋](shogi.md) | 7 枚 | 7 枚 | Midjourney、niji・journey、ChatGPT |
 | [和菓子ころりん](wagashi-merge.md) | 14 枚 | 0 枚 | Leonardo.Ai、ChatGPT、Midjourney、Ideogram |
-| **合計** | **238 枚** | **78 枚** | |
+| **合計** | **241 枚** | **99 枚** | |
 
 ## ツールごとの使い分け
 
@@ -35,7 +35,7 @@
 | [Midjourney（v7）](https://www.midjourney.com/) | 87 枚 | `--ar 16:9` などの縦横比パラメーターで指定（解像度はアップスケールで調整） | 透過はできないので、単色の背景で作って背景を切り抜きます（このツールが自動で切り抜きます） |
 | [niji・journey（Midjourney の `--niji 6`）](https://nijijourney.com/) | 47 枚 | `--ar 2:3` などの縦横比パラメーター | 透過はできないので、単色の背景で作って背景を切り抜きます（自動で切り抜きます） |
 | [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) | 39 枚 | 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示 | 「背景を透明にした PNG で」と指示すると透過 PNG で出せます |
-| [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) | 23 枚 | 縦横比を文章で指示（16:9 など） | 透過はできないので、単色の背景で作ります（自動で切り抜きます）。同じキャラクターの表情違いは、元の画像を添付して「この人物の表情だけを変えて」と頼むと揃います |
+| [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) | 26 枚 | 縦横比を文章で指示（16:9 など） | 透過はできないので、単色の背景で作ります（自動で切り抜きます）。同じキャラクターの表情違いは、元の画像を添付して「この人物の表情だけを変えて」と頼むと揃います |
 | [Stable Diffusion XL（ComfyUI / Fooocus / AUTOMATIC1111）](https://stability.ai/) | 1 枚 | 幅・高さを直接指定（SDXL は 1024×1024・1344×768・768×1344 など約 100 万画素で） | 単色の背景で作って切り抜くか、rembg 等の背景除去を使います |
 | [FLUX.1（dev / pro）](https://bfl.ai/) | 1 枚 | 幅・高さを直接指定（64 の倍数） | 単色の背景で作って切り抜きます |
 | [Adobe Firefly（Image 4）](https://firefly.adobe.com/) | 6 枚 | 縦横比を画面で選択 | 生成後に Photoshop / Adobe Express の「背景を削除」で透過にできます |

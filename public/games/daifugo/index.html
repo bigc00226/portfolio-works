@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>番狂わせ大富豪 ― 大富豪（大貧民）vs 3 CPU</title>
   <meta name="description" content="個性の違う 3 人の CPU と遊ぶ大富豪（大貧民）。革命・8切り・11バック・しばり・スペ3返し・都落ちなどのローカルルールを切り替えて、何試合かの合計点で順位を競います。">
-  <meta name="theme-color" content="#123d31">
+  <meta name="theme-color" content="#04161a">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/key-visual.webp">
   <link rel="stylesheet" href="../../shared/games/kit.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -28,7 +29,7 @@
         <header class="logo">
           <p class="kicker">大富豪（大貧民）・ 3 人の CPU と対戦</p>
           <h1 id="titleName"><span class="sm">番狂わせ</span>大富豪</h1>
-          <p class="sub">革命でひっくり返せ。いちばん先に上がって、今夜の大富豪に。</p>
+          <p class="sub">革命でひっくり返せ。<br class="sp">いちばん先に上がって、<br class="sp">今夜の大富豪に。</p>
         </header>
         <div class="panel">
           <div class="chars" id="chars"></div>
@@ -47,8 +48,13 @@
 
     <div class="ov" id="resOv" hidden>
       <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
-        <p class="ov-kicker" id="rKicker">第 1 試合の結果</p>
-        <h2 id="rTitle">あなたは大富豪！</h2>
+        <div class="res-top">
+          <div>
+            <p class="ov-kicker" id="rKicker">第 1 試合の結果</p>
+            <h2 id="rTitle">あなたは大富豪！</h2>
+          </div>
+          <div class="res-who" id="rWho"></div>
+        </div>
         <ol class="ranks" id="rRanks"></ol>
         <p class="res-note" id="rNote"></p>
         <div class="res-actions"><button type="button" class="gk-btn primary lg" id="btnNext">次の試合へ</button></div>
@@ -57,8 +63,13 @@
 
     <div class="ov" id="finOv" hidden>
       <div class="sheet final" role="dialog" aria-modal="true" aria-labelledby="fTitle">
-        <p class="ov-kicker" id="fKicker">最終結果</p>
-        <h2 id="fTitle">優勝！</h2>
+        <div class="res-top">
+          <div>
+            <p class="ov-kicker" id="fKicker">最終結果</p>
+            <h2 id="fTitle">優勝！</h2>
+          </div>
+          <div class="res-who" id="fWho"></div>
+        </div>
         <ol class="ranks" id="fRanks"></ol>
         <p class="res-note" id="fNote"></p>
         <div class="res-actions">

@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>みやび札 ― 百人一首かるた</title>
   <meta name="description" content="小倉百人一首の 100 首で遊ぶかるた。CPU との対戦（競技かるた風）、ちらし取りのタイムアタック、決まり字の練習、百首一覧。読み上げは文字と音声で。">
-  <meta name="theme-color" content="#24432f">
+  <meta name="theme-color" content="#14170f">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/key.webp">
   <link rel="stylesheet" href="../../shared/games/kit.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,17 +17,23 @@
     <section class="screen on" id="sc-title" aria-label="タイトル">
       <div class="ti-bg"></div>
       <div class="ti-inner">
-        <p class="ti-kicker">小倉百人一首かるた</p>
-        <h1 class="ti-name"><span>みやび</span><span>札</span></h1>
-        <p class="ti-sub">百首の歌を聞き分けて、一枚でも早く。</p>
+        <header class="ti-logo">
+          <p class="ti-kicker">小倉百人一首かるた</p>
+          <h1 class="ti-name"><span>みやび</span><span>札</span></h1>
+          <p class="ti-sub">百首の歌を聞き分けて、<br class="sp">一枚でも早く。</p>
+        </header>
+        <div class="ti-panel">
         <div class="ti-menu">
           <button class="mbtn main" data-go="vs"><b>対戦</b><small>CPU と競技かるた風に</small></button>
           <button class="mbtn" data-go="chirashi"><b>ちらし取り</b><small>ひとりでタイムアタック</small></button>
           <button class="mbtn" data-go="practice"><b>決まり字練習</b><small>覚えるまでくり返す</small></button>
           <button class="mbtn" data-go="list"><b>百首一覧</b><small>歌と歌人を調べる</small></button>
         </div>
-        <p class="ti-rec" id="ti-rec"></p>
-        <button class="gk-btn sm ghost ti-set" id="ti-set" type="button">読み上げの設定</button>
+        <div class="ti-foot">
+          <p class="ti-rec" id="ti-rec"></p>
+          <button class="gk-btn sm ghost ti-set" id="ti-set" type="button">読み上げの設定</button>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -34,7 +41,7 @@
     <section class="screen" id="sc-match" aria-label="対戦">
       <header class="mt-top">
         <div class="mt-opp">
-          <img class="mt-ava" id="mt-ava" alt="">
+          <span class="mt-ava face" id="mt-ava" hidden><img alt=""></span>
           <div><b id="mt-oname">相手</b><span id="mt-ocount" class="cnt"></span></div>
         </div>
         <div class="mt-prog" id="mt-prog"></div>
@@ -42,7 +49,7 @@
       <div class="mt-field" id="mt-field">
         <div class="side cpu" id="side-cpu" aria-label="相手の陣"></div>
         <div class="reader" id="reader">
-          <img class="rd-ava" id="rd-ava" alt="読手">
+          <span class="rd-ava face" id="rd-ava"><img alt="読手"></span>
           <div class="rd-body">
             <div class="rd-kami" id="rd-kami" aria-live="off"></div>
             <div class="rd-shimo" id="rd-shimo"></div>

@@ -385,7 +385,7 @@ View through the glass of a claw crane machine: a soft mountain of cute round or
 
 # 番狂わせ大富豪 ― 画像の生成プロンプト
 
-ゲーム: `public/games/daifugo/`（11 枚中 0 枚が生成済み、11 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/daifugo/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/daifugo/`（14 枚中 14 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- daifugo` が `public/games/daifugo/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -402,17 +402,20 @@ View through the glass of a claw crane machine: a soft mountain of cute round or
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key-visual.webp`](#daifugo-key-visual) | 1600×900 | キービジュアル | タイトル画面の背景（暗くして、上にタイトルの文字と設定を重ねます） | Midjourney（v7） |
-| ⬜ | [`img/bg-table.webp`](#daifugo-bg-table) | 1600×900 | 背景 | 対局画面の背景（全面。上に札と情報を重ね、革命中は紫に色を変えて暗くします） | Leonardo.Ai（Phoenix） |
-| ⬜ | [`img/cpu-hayate-normal.webp`](#daifugo-cpu-hayate-normal) | 512×512 | 人物 | CPU「ハヤテ」の顔（ふつう）。卓の情報パネル（丸く切り抜き）と結果画面・タイトルの紹介 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-hayate-happy.webp`](#daifugo-cpu-hayate-happy) | 512×512 | 人物 | CPU「ハヤテ」の顔（うれしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/cpu-hayate-angry.webp`](#daifugo-cpu-hayate-angry) | 512×512 | 人物 | CPU「ハヤテ」の顔（くやしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/cpu-shion-normal.webp`](#daifugo-cpu-shion-normal) | 512×512 | 人物 | CPU「シオン」の顔（ふつう）。卓の情報パネル（丸く切り抜き）と結果画面・タイトルの紹介 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-shion-happy.webp`](#daifugo-cpu-shion-happy) | 512×512 | 人物 | CPU「シオン」の顔（うれしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/cpu-shion-angry.webp`](#daifugo-cpu-shion-angry) | 512×512 | 人物 | CPU「シオン」の顔（くやしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/cpu-gonzo-normal.webp`](#daifugo-cpu-gonzo-normal) | 512×512 | 人物 | CPU「ゴンゾウ」の顔（ふつう）。卓の情報パネル（丸く切り抜き）と結果画面・タイトルの紹介 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-gonzo-happy.webp`](#daifugo-cpu-gonzo-happy) | 512×512 | 人物 | CPU「ゴンゾウ」の顔（うれしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/cpu-gonzo-angry.webp`](#daifugo-cpu-gonzo-angry) | 512×512 | 人物 | CPU「ゴンゾウ」の顔（くやしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/key-visual.webp`](#daifugo-key-visual) | 1600×900 | キービジュアル | タイトル画面の背景（暗くして、上にタイトルの文字と設定を重ねます） | Midjourney（v7） |
+| ✅ | [`img/bg-table.webp`](#daifugo-bg-table) | 1600×900 | 背景 | 対局画面の背景（全面。上に札と情報を重ね、革命中は紫に色を変えて暗くします） | Leonardo.Ai（Phoenix） |
+| ✅ | [`img/cpu-hayate-normal.webp`](#daifugo-cpu-hayate-normal) | 512×512 | 人物 | CPU「ハヤテ」の顔（ふつう）。卓の情報パネル（丸く切り抜き）と結果画面・タイトルの紹介 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-hayate-happy.webp`](#daifugo-cpu-hayate-happy) | 512×512 | 人物 | CPU「ハヤテ」の顔（うれしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-hayate-angry.webp`](#daifugo-cpu-hayate-angry) | 512×512 | 人物 | CPU「ハヤテ」の顔（くやしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-hayate-think.webp`](#daifugo-cpu-hayate-think) | 512×512 | 人物 | CPU「ハヤテ」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き） | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-shion-normal.webp`](#daifugo-cpu-shion-normal) | 512×512 | 人物 | CPU「シオン」の顔（ふつう）。卓の情報パネル（丸く切り抜き）と結果画面・タイトルの紹介 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-shion-happy.webp`](#daifugo-cpu-shion-happy) | 512×512 | 人物 | CPU「シオン」の顔（うれしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-shion-angry.webp`](#daifugo-cpu-shion-angry) | 512×512 | 人物 | CPU「シオン」の顔（くやしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-shion-think.webp`](#daifugo-cpu-shion-think) | 512×512 | 人物 | CPU「シオン」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き） | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-gonzo-normal.webp`](#daifugo-cpu-gonzo-normal) | 512×512 | 人物 | CPU「ゴンゾウ」の顔（ふつう）。卓の情報パネル（丸く切り抜き）と結果画面・タイトルの紹介 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-gonzo-happy.webp`](#daifugo-cpu-gonzo-happy) | 512×512 | 人物 | CPU「ゴンゾウ」の顔（うれしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-gonzo-angry.webp`](#daifugo-cpu-gonzo-angry) | 512×512 | 人物 | CPU「ゴンゾウ」の顔（くやしい）。卓の情報パネル（丸く切り抜き）と結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/cpu-gonzo-think.webp`](#daifugo-cpu-gonzo-think) | 512×512 | 人物 | CPU「ゴンゾウ」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き） | Gemini（画像生成 / Imagen・Nano Banana） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -558,6 +561,35 @@ text, letters, watermark, signature, extra people, hands covering face, cropped 
 An anime-style head-and-shoulders portrait (square 1:1) of an energetic 16-year-old delivery boy with spiky brown hair, an orange cap worn backwards, a navy windbreaker over a white T-shirt, bandage on his cheek, a frustrated, annoyed expression, gritted teeth, a drop of sweat. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.
 ```
 
+<a id="daifugo-cpu-hayate-think"></a>
+
+## ハヤテ：考え中
+
+- ファイル: `public/games/daifugo/img/cpu-hayate-think.webp`（512×512px）
+- 用途: CPU「ハヤテ」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き）
+- 内容: 商店街の配達少年ハヤテ（速攻派）。つんつんの茶髪に後ろ向きのオレンジの帽子、紺のウインドブレーカー、頬にばんそうこう。考えている表情（横を見る目、閉じた口、あごに手）。アニメ調のバストアップ、顔が中央、無地の暗い背景
+- おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）
+- 参照画像: [`img/cpu-hayate-normal.webp`](#daifugo-cpu-hayate-normal) を先に作り、それを参照画像として添付すると、絵柄・人物がそろいます
+- メモ: 基準の「cpu-hayate-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。
+
+**Gemini（画像生成 / Imagen・Nano Banana）用のプロンプト**
+
+```text
+添付した画像の人物（ハヤテ）と同じキャラクター・同じ服装・同じ絵柄・同じ構図と背景のまま、表情だけを「考えている表情（横を見る目、閉じた口、あごに手）」に変えてください。正方形（1:1）、文字は入れないでください。 / Keep the attached character exactly the same (same face, hair, outfit, art style, framing and plain dark background) and change only the expression to: a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Square 1:1, no text.
+```
+
+**ネガティブプロンプト（入れたくないもの）**
+
+```text
+text, letters, watermark, signature, extra people, hands covering face, cropped head
+```
+
+**ほかのツール用（共通の英文プロンプト）**
+
+```text
+An anime-style head-and-shoulders portrait (square 1:1) of an energetic 16-year-old delivery boy with spiky brown hair, an orange cap worn backwards, a navy windbreaker over a white T-shirt, bandage on his cheek, a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.
+```
+
 <a id="daifugo-cpu-shion-normal"></a>
 
 ## シオン：ふつう
@@ -644,6 +676,35 @@ text, letters, watermark, signature, extra people, hands covering face, cropped 
 An anime-style head-and-shoulders portrait (square 1:1) of a calm university student woman with long dark purple hair in a low ponytail, round silver glasses, a lavender cardigan over a white blouse, a frustrated, annoyed expression, gritted teeth, a drop of sweat. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.
 ```
 
+<a id="daifugo-cpu-shion-think"></a>
+
+## シオン：考え中
+
+- ファイル: `public/games/daifugo/img/cpu-shion-think.webp`（512×512px）
+- 用途: CPU「シオン」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き）
+- 内容: 眼鏡の大学生シオン（慎重派）。低い位置でまとめた紫がかった長い黒髪、丸い銀縁眼鏡、ラベンダーのカーディガン。考えている表情（横を見る目、閉じた口、あごに手）。アニメ調のバストアップ、顔が中央、無地の暗い背景
+- おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）
+- 参照画像: [`img/cpu-shion-normal.webp`](#daifugo-cpu-shion-normal) を先に作り、それを参照画像として添付すると、絵柄・人物がそろいます
+- メモ: 基準の「cpu-shion-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。
+
+**Gemini（画像生成 / Imagen・Nano Banana）用のプロンプト**
+
+```text
+添付した画像の人物（シオン）と同じキャラクター・同じ服装・同じ絵柄・同じ構図と背景のまま、表情だけを「考えている表情（横を見る目、閉じた口、あごに手）」に変えてください。正方形（1:1）、文字は入れないでください。 / Keep the attached character exactly the same (same face, hair, outfit, art style, framing and plain dark background) and change only the expression to: a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Square 1:1, no text.
+```
+
+**ネガティブプロンプト（入れたくないもの）**
+
+```text
+text, letters, watermark, signature, extra people, hands covering face, cropped head
+```
+
+**ほかのツール用（共通の英文プロンプト）**
+
+```text
+An anime-style head-and-shoulders portrait (square 1:1) of a calm university student woman with long dark purple hair in a low ponytail, round silver glasses, a lavender cardigan over a white blouse, a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.
+```
+
 <a id="daifugo-cpu-gonzo-normal"></a>
 
 ## ゴンゾウ：ふつう
@@ -728,6 +789,35 @@ text, letters, watermark, signature, extra people, hands covering face, cropped 
 
 ```text
 An anime-style head-and-shoulders portrait (square 1:1) of a big jovial coffee shop master in his fifties with a thick black moustache and short grey hair, a dark green apron over a white shirt with rolled sleeves, a towel on his shoulder, a frustrated, annoyed expression, gritted teeth, a drop of sweat. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.
+```
+
+<a id="daifugo-cpu-gonzo-think"></a>
+
+## ゴンゾウ：考え中
+
+- ファイル: `public/games/daifugo/img/cpu-gonzo-think.webp`（512×512px）
+- 用途: CPU「ゴンゾウ」の顔（考え中）。自分の番で札を選んでいるあいだの、卓の情報パネル（丸く切り抜き）
+- 内容: 喫茶店のマスター・ゴンゾウ（一発逆転派）。太い黒ひげ、短い白髪まじりの髪、白いシャツに深緑のエプロン、肩にタオル。考えている表情（横を見る目、閉じた口、あごに手）。アニメ調のバストアップ、顔が中央、無地の暗い背景
+- おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）
+- 参照画像: [`img/cpu-gonzo-normal.webp`](#daifugo-cpu-gonzo-normal) を先に作り、それを参照画像として添付すると、絵柄・人物がそろいます
+- メモ: 基準の「cpu-gonzo-normal」を Gemini に添付し、表情だけを変える編集として頼むと、同じ人物のまま差分が作れます。顔の位置と大きさがずれないようにしてください。
+
+**Gemini（画像生成 / Imagen・Nano Banana）用のプロンプト**
+
+```text
+添付した画像の人物（ゴンゾウ）と同じキャラクター・同じ服装・同じ絵柄・同じ構図と背景のまま、表情だけを「考えている表情（横を見る目、閉じた口、あごに手）」に変えてください。正方形（1:1）、文字は入れないでください。 / Keep the attached character exactly the same (same face, hair, outfit, art style, framing and plain dark background) and change only the expression to: a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Square 1:1, no text.
+```
+
+**ネガティブプロンプト（入れたくないもの）**
+
+```text
+text, letters, watermark, signature, extra people, hands covering face, cropped head
+```
+
+**ほかのツール用（共通の英文プロンプト）**
+
+```text
+An anime-style head-and-shoulders portrait (square 1:1) of a big jovial coffee shop master in his fifties with a thick black moustache and short grey hair, a dark green apron over a white shirt with rolled sleeves, a towel on his shoulder, a thinking expression, eyes looking to the side, mouth closed, one hand at the chin. Clean line art, soft cel shading, warm cafe lamp light, facing the viewer, face centered, plain solid dark background. No text.
 ```
 
 
@@ -3550,7 +3640,7 @@ Anime-style upper-body portrait of a tall ace pitcher with sharp, focused eyes, 
 
 # みやび札 ― 百人一首かるた ― 画像の生成プロンプト
 
-ゲーム: `public/games/hyakunin-isshu/`（7 枚中 0 枚が生成済み、7 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/hyakunin-isshu/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/hyakunin-isshu/`（7 枚中 7 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- hyakunin-isshu` が `public/games/hyakunin-isshu/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -3567,13 +3657,13 @@ Anime-style upper-body portrait of a tall ace pitcher with sharp, focused eyes, 
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key.webp`](#hyakunin-isshu-key) | 1600×900 | キービジュアル | タイトル画面の背景（中央にゲーム名を重ねるので、中央は暗めで空けておく）。スマホ縦では中央付近が切り出されます | Midjourney（v7） |
-| ⬜ | [`img/bg-tatami.webp`](#hyakunin-isshu-bg-tatami) | 1600×1000 | 背景 | 対戦・ちらし取りの盤面の背景（上に暗い膜を重ね、札を並べます） | Adobe Firefly（Image 4） |
-| ⬜ | [`img/reader.webp`](#hyakunin-isshu-reader) | 320×320 | 人物 | 読み上げの欄の丸いアイコン（52px 前後、丸く切り抜き） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-1.webp`](#hyakunin-isshu-cpu-1) | 320×320 | 人物 | 対戦の相手（いちばんやさしい）。上の欄の丸いアイコンと、相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-2.webp`](#hyakunin-isshu-cpu-2) | 320×320 | 人物 | 対戦の相手（ふつう）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-3.webp`](#hyakunin-isshu-cpu-3) | 320×320 | 人物 | 対戦の相手（強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/cpu-4.webp`](#hyakunin-isshu-cpu-4) | 320×320 | 人物 | 対戦の相手（いちばん強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/key.webp`](#hyakunin-isshu-key) | 1600×900 | キービジュアル | タイトル画面の背景（中央にゲーム名を重ねるので、中央は暗めで空けておく）。スマホ縦では中央付近が切り出されます | Midjourney（v7） |
+| ✅ | [`img/bg-tatami.webp`](#hyakunin-isshu-bg-tatami) | 1600×1000 | 背景 | 対戦・ちらし取りの盤面の背景（上に暗い膜を重ね、札を並べます） | Adobe Firefly（Image 4） |
+| ✅ | [`img/reader.webp`](#hyakunin-isshu-reader) | 320×320 | 人物 | 読み上げの欄の丸いアイコン（52px 前後、丸く切り抜き） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-1.webp`](#hyakunin-isshu-cpu-1) | 320×320 | 人物 | 対戦の相手（いちばんやさしい）。上の欄の丸いアイコンと、相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-2.webp`](#hyakunin-isshu-cpu-2) | 320×320 | 人物 | 対戦の相手（ふつう）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-3.webp`](#hyakunin-isshu-cpu-3) | 320×320 | 人物 | 対戦の相手（強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/cpu-4.webp`](#hyakunin-isshu-cpu-4) | 320×320 | 人物 | 対戦の相手（いちばん強い）。丸いアイコンと相手を選ぶ画面 | niji・journey（Midjourney の `--niji 6`） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 

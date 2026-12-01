@@ -475,14 +475,14 @@ movie/
 
 日本で親しまれている遊びをもとにしたオリジナルのゲームです（作り方は [docs/games/README.md](docs/games/README.md)）。将棋・花札・麻雀・大富豪・百人一首・リバーシは伝統的なルールのまま、名前・キャラクター・絵・音楽・ステージはすべて新しく作りました。BGM・効果音は WebAudio で合成しています（音のファイルはありません）。
 
-ゲームの中の画像（キービジュアル・背景・人物・札の絵柄など、計 238 枚）のうち、クレーン横丁（12 枚）・縁側将棋（7 枚）・喫茶しろくろ（6 枚）・花暦こいこい（53 枚）は生成した画像に差し替え済みで、残りの 160 枚はいまは **画像サンプル** です（一覧は [docs/games/prompts/README.md](docs/games/prompts/README.md)）。画像ごとに向いている AI ツール（Midjourney・niji・ChatGPT・Gemini・Stable Diffusion・FLUX・Firefly・Ideogram・Recraft・Leonardo）を選び、そのツール用のプロンプトと、どのツールでも使える英文のプロンプトを [docs/games/prompts/](docs/games/prompts/README.md) に用意しています。生成した画像を `public/games/<id>/img/<name>.png` に保存して `npm run game-images -- <id>` を実行すると差し替わり、`npm run capture -- <id>` でカードのプレビューも撮り直せます。駒・牌・トランプ・弾など、遊ぶのに欠かせない絵はコードで描いているので、画像サンプルのままでも遊べます。
+ゲームの中の画像（キービジュアル・背景・人物・札の絵柄など、計 241 枚）のうち、クレーン横丁（12 枚）・縁側将棋（7 枚）・喫茶しろくろ（6 枚）・花暦こいこい（53 枚）・番狂わせ大富豪（14 枚）・みやび札（7 枚）は生成した画像に差し替え済みで、残りの 142 枚はいまは **画像サンプル** です（一覧は [docs/games/prompts/README.md](docs/games/prompts/README.md)）。画像ごとに向いている AI ツール（Midjourney・niji・ChatGPT・Gemini・Stable Diffusion・FLUX・Firefly・Ideogram・Recraft・Leonardo）を選び、そのツール用のプロンプトと、どのツールでも使える英文のプロンプトを [docs/games/prompts/](docs/games/prompts/README.md) に用意しています。生成した画像を `public/games/<id>/img/<name>.png` に保存して `npm run game-images -- <id>` を実行すると差し替わり、`npm run capture -- <id>` でカードのプレビューも撮り直せます。駒・牌・トランプ・弾など、遊ぶのに欠かせない絵はコードで描いているので、画像サンプルのままでも遊べます。
 
 | ゲーム | URL | 画像 | 資料 |
 | --- | --- | --- | --- |
 | 縁側将棋（本将棋 vs CPU（4 段階の強さ・駒落ち対応）） | `/games/shogi/index.html` | 7 枚 | [説明](docs/games/shogi.md)・[プロンプト](docs/games/prompts/shogi.md) |
 | 喫茶しろくろ（リバーシ（CPU 4 段階・ふたりで対局）） | `/games/reversi/index.html` | 6 枚 | [説明](docs/games/reversi.md)・[プロンプト](docs/games/prompts/reversi.md) |
 | 花暦こいこい（花札こいこい vs CPU） | `/games/hanafuda-koikoi/index.html` | 53 枚 | [説明](docs/games/hanafuda-koikoi.md)・[プロンプト](docs/games/prompts/hanafuda-koikoi.md) |
-| 番狂わせ大富豪（大富豪（大貧民）vs 3 CPU） | `/games/daifugo/index.html` | 11 枚 | [説明](docs/games/daifugo.md)・[プロンプト](docs/games/prompts/daifugo.md) |
+| 番狂わせ大富豪（大富豪（大貧民）vs 3 CPU） | `/games/daifugo/index.html` | 14 枚 | [説明](docs/games/daifugo.md)・[プロンプト](docs/games/prompts/daifugo.md) |
 | みやび札（百人一首かるた ― CPU 対戦・ちらし取り・決まり字練習） | `/games/hyakunin-isshu/index.html` | 7 枚 | [説明](docs/games/hyakunin-isshu.md)・[プロンプト](docs/games/prompts/hyakunin-isshu.md) |
 | ことば花火（打って打ち上げるローマ字タイピング） | `/games/hanabi-typing/index.html` | 5 枚 | [説明](docs/games/hanabi-typing.md)・[プロンプト](docs/games/prompts/hanabi-typing.md) |
 | 筆まる漢字帖（熟語クロス・四字熟語・難読漢字の漢字パズル） | `/games/jukugo-puzzle/index.html` | 5 枚 | [説明](docs/games/jukugo-puzzle.md)・[プロンプト](docs/games/prompts/jukugo-puzzle.md) |
