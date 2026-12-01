@@ -352,7 +352,7 @@
     <p>「6 つの景色をめぐる」で、縁日から桜の公園まで 6 つの景色を続けて遊び、合計タイムと星の数を記録します。景色ごとのベストと星も、むずかしさごとに残ります。</p>`;
   GK.init({ id: 'machigai-sagashi', title: 'まちがい日和', help: HELP, menu: openMenu });
   if (GK.hudEl) GK.hudEl.classList.add('light');
-  GK.loadImages(['key-visual', 'title-bg', 'result-cat']);
+  GK.loadImages(['key-visual', 'title-bg', 'result-cat', 'clear-deco']);
   fetch('img/title-bg.webp').then((r) => r.arrayBuffer()).then((b) => {
     const u = new Uint8Array(b), pat = 'game-images-sample';
     outer: for (let i = 0; i < u.length - pat.length; i++) { for (let k = 0; k < pat.length; k++) if (u[i + k] !== pat.charCodeAt(k)) continue outer; document.documentElement.classList.add('ms-sample-bg'); break; }

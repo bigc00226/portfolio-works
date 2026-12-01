@@ -17,11 +17,11 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ✅ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（半透明で重ね、中央にタイトルとメニューを置くので、中央は白い紙の余白に） | Recraft（V3） |
-| ✅ | [`img/bg-washi.webp`](#bg-washi) | 1600×1000 | 背景 | 問題の画面の背景（上に明るい膜を重ねて、文字を読みやすくします） | FLUX.1（dev / pro） |
-| ✅ | [`img/mascot-normal.webp`](#mascot-normal) | 500×820（透過） | 人物 | タイトル画面のキャラクター（表情の基準）、結果画面 | ChatGPT（画像生成 / GPT Image） |
-| ✅ | [`img/mascot-happy.webp`](#mascot-happy) | 500×820（透過） | 人物 | 正解したときの解説の欄・成績のよい結果 | ChatGPT（画像生成 / GPT Image） |
-| ✅ | [`img/mascot-sad.webp`](#mascot-sad) | 500×820（透過） | 人物 | 不正解のときの解説の欄・成績が低い結果 | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（中央の白紙にロゴとボタン、筆まるが重なります。膜は重ねません） | Recraft（V3） |
+| ✅ | [`img/bg-washi.webp`](#bg-washi) | 1600×1000 | 背景 | 問題の画面の背景（上に半紙のパネルを置きます） | FLUX.1（dev / pro） |
+| ✅ | [`img/mascot-normal.webp`](#mascot-normal) | 500×820（透過） | 人物 | タイトル・問題を考えているあいだ・結果・遊び方（体の中心と地面の高さを 3 枚でそろえます） | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/mascot-happy.webp`](#mascot-happy) | 500×820（透過） | 人物 | 正解したとき・成績のよい結果 | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/mascot-sad.webp`](#mascot-sad) | 500×820（透過） | 人物 | 不正解のとき・成績が低い結果 | ChatGPT（画像生成 / GPT Image） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -30,7 +30,7 @@
 ## キービジュアル：文机と筆・硯
 
 - ファイル: `public/games/jukugo-puzzle/img/key.webp`（1600×900px）
-- 用途: タイトル画面の背景（半透明で重ね、中央にタイトルとメニューを置くので、中央は白い紙の余白に）
+- 用途: タイトル画面の背景（中央の白紙にロゴとボタン、筆まるが重なります。膜は重ねません）
 - 内容: 真上から見た木の文机。中央に大きな白紙の和紙、左右に筆・硯・墨・文鎮・朱肉・梅の小枝。フラットで上品なイラスト。紙には何も書かない。
 - おすすめのツール: [Recraft（V3）](https://www.recraft.ai/) ― サイズ: 縦横比を画面で選択（ベクター / アイコンのスタイルが得意）
 - メモ: Recraft のスタイルは「Vector art」系のフラットなものを選びます。紙に文字が出たら、その部分を消してください。
@@ -58,7 +58,7 @@ A flat vector illustration seen from directly above: a traditional Japanese wood
 ## 背景：和紙の質感
 
 - ファイル: `public/games/jukugo-puzzle/img/bg-washi.webp`（1600×1000px）
-- 用途: 問題の画面の背景（上に明るい膜を重ねて、文字を読みやすくします）
+- 用途: 問題の画面の背景（上に半紙のパネルを置きます）
 - 内容: 生成りの手すき和紙の大きな一枚を真上から。こうぞの繊維がうっすら見え、端に向かってわずかに暗くなる。文字や模様はなし。
 - おすすめのツール: [FLUX.1（dev / pro）](https://bfl.ai/) ― サイズ: 幅・高さを直接指定（64 の倍数）
 - メモ: FLUX では 1600×1024 などの 64 の倍数で生成し、ツールが 1600×1000 に切り抜きます。
@@ -86,7 +86,7 @@ A high-resolution top-down photo of one large sheet of handmade Japanese washi p
 ## 筆まる（ふつう）
 
 - ファイル: `public/games/jukugo-puzzle/img/mascot-normal.webp`（500×820px・背景は透過）
-- 用途: タイトル画面のキャラクター（表情の基準）、結果画面
+- 用途: タイトル・問題を考えているあいだ・結果・遊び方（体の中心と地面の高さを 3 枚でそろえます）
 - 内容: オリジナルの筆の精「筆まる」。ずんぐりした太い筆の姿で、白い穂先が頭（墨が少しついて先が黒い）、竹の軸が体。くりっとした目と小さな手足、首に朱色の小さなスカーフ。にっこり笑って片手を上げてあいさつ。全身、正面。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
 - メモ: 3 枚（ふつう・正解・不正解）は同じ ChatGPT の会話で作ります。まずこの画像を作り、ほかの 2 枚はこの画像を添付して「同じキャラクター・同じ画風・同じ大きさのまま、表情とポーズだけを変えて、背景を透明にした PNG で」と頼みます。
@@ -114,7 +114,7 @@ An original cute mascot: a small chubby spirit of a Japanese calligraphy brush. 
 ## 筆まる（正解）
 
 - ファイル: `public/games/jukugo-puzzle/img/mascot-happy.webp`（500×820px・背景は透過）
-- 用途: 正解したときの解説の欄・成績のよい結果
+- 用途: 正解したとき・成績のよい結果
 - 内容: 同じ「筆まる」が両手を上げて跳びはね、目を細めて大喜び。穂先がうれしそうに跳ねている。小さな星の飾り。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
 - 参照画像: [`img/mascot-normal.webp`](#mascot-normal) を先に作り、それを参照画像として添付すると、絵柄・人物がそろいます
@@ -143,7 +143,7 @@ The same brush-spirit mascot (white brush-tip head with an inked end, bamboo bod
 ## 筆まる（不正解）
 
 - ファイル: `public/games/jukugo-puzzle/img/mascot-sad.webp`（500×820px・背景は透過）
-- 用途: 不正解のときの解説の欄・成績が低い結果
+- 用途: 不正解のとき・成績が低い結果
 - 内容: 同じ「筆まる」が、穂先をしょんぼり垂らして困り顔。片手で頭をかき、汗のしずくを一つ。悲しすぎず、「次はがんばる」雰囲気。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
 - 参照画像: [`img/mascot-normal.webp`](#mascot-normal) を先に作り、それを参照画像として添付すると、絵柄・人物がそろいます

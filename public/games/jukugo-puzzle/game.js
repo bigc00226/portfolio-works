@@ -9,6 +9,16 @@
   const N = 10;
   const OK_SAY = ['お見事！', 'さすがだね', '冴えてる！', 'その調子！', 'いい筆さばき！', '正解だよ'];
   const NG_SAY = ['おしい！', '次はきっと大丈夫', 'これで覚えたね', 'ここが勉強のしどころ', 'もう一度見ておこう'];
+  // what 筆まる says while you think
+  const THINK = {
+    cross: ['矢印の向きに読んでみよう', '四つとも作れる字はひとつだけ！', '声に出すとひらめくかも'],
+    yoji: ['意味を思いうかべてみよう', 'ひびきで覚えているかな？', '書きまちがえやすい字に注意だよ'],
+    '魚': ['海や川の生きものだよ', 'お寿司屋さんの湯のみで見たかも'],
+    '野菜・植物': ['畑や庭を思いうかべて', '八百屋さんにあるかな？'],
+    '動物': ['どんな姿かな？', '漢字の形に手がかりがあるよ'],
+    '地名': ['旅したことはある？', '日本のどこかの町だよ'],
+    '食べ物': ['おなかがすいてきたね', '食べたことはあるかな？'],
+  };
 
   /* ---------------- records ---------------- */
   const best = () => GK.store.get('best', {});
@@ -65,6 +75,18 @@
     GK.hudEl && GK.hudEl.classList.add('light');
     if (id === 'title') { refreshTitle(); music(true); }
   }
+  /* ---------------- 筆まる ---------------- */
+  for (const n of ['happy', 'sad']) { const im = new Image(); im.src = `img/mascot-${n}.webp`; }
+  /** 筆まる in the quiz: pose, the big word (正解！ …) and the line */
+  function fude(pose, res, say) {
+    const im = $('#ex-mascot');
+    im.src = `img/mascot-${pose}.webp`;
+    im.className = '';
+    if (res) { void im.offsetWidth; im.className = pose === 'happy' ? 'hop' : 'droop'; }
+    $('#ex-res').textContent = res;
+    $('#ex-res').className = pose === 'happy' ? 'ok' : 'ng';
+    $('#ex-say').textContent = say;
+  }
   function refreshTitle() {
     const b = best();
     const cr = [1, 2, 3].map((l) => b['cross' + l]).filter((x) => x != null);
@@ -75,13 +97,14 @@
     const d = GK.store.get('daily', {}), st = GK.store.get('dailyStreak', { last: '', count: 0 });
     const t = d[today()];
     $('#daily-info').textContent = t != null ? `今日の記録 ${t.score}点（${t.ok}/10 問正解）${st.count > 1 ? `・${st.count}日連続` : ''}　もう一度挑戦できます` : `毎日かわる 10 問（クロス・四字熟語・難読漢字）${st.count > 0 && st.last ? `・連続 ${st.count}日` : ''}`;
+    $('#ti-say').textContent = t != null ? `今日は ${GK.fmt(t.score)}点！ ${t.ok >= 9 ? 'お見事だね' : 'まだ伸びるよ'}` : st.count > 1 ? `${st.count}日連続！ 今日もやろう` : '今日の10問、いっしょに解こう！';
   }
 
   /* ---------------- quiz ---------------- */
   const Q = { list: [], i: 0, score: 0, ok: 0, streak: 0, maxStreak: 0, times: [], answered: false, t0: 0, total0: 0 };
   function startQuiz(mode, opt, seed) {
     const r = GK.rng(seed == null ? undefined : seed);
-    Object.assign(Q, { mode, opt, list: buildSet(mode, opt, r), i: -1, score: 0, ok: 0, streak: 0, maxStreak: 0, times: [], total0: performance.now() });
+    Object.assign(Q, { mode, opt, list: buildSet(mode, opt, r), i: -1, score: 0, ok: 0, streak: 0, maxStreak: 0, times: [], marks: [], total0: performance.now() });
     $('#qz-mode').textContent = modeLabel(mode, opt);
     show('quiz');
     music(true);
@@ -94,6 +117,10 @@
     const q = Q.list[Q.i];
     $('#qz-step').textContent = `${Q.i + 1} / ${Q.list.length}`;
     $('#qz-exp').hidden = true;
+    $('#sc-quiz').classList.remove('answered');
+    $('#sc-quiz').dataset.type = q.type;
+    $('#qz-dots').innerHTML = Q.list.map((_, k) => `<i class="${k === Q.i ? 'now' : Q.marks[k] == null ? '' : Q.marks[k] ? 'ok' : 'ng'}"></i>`).join('');
+    fude('normal', '', GK.random.pick(THINK[q.type === 'nandoku' ? q.item[0] : q.type]));
     const area = $('#qz-area'), opts = $('#qz-opts');
     opts.style.display = '';
     if (q.type === 'cross') {
@@ -139,6 +166,8 @@
     const btns = $$('#qz-opts .opt');
     btns.forEach((b, i) => { b.disabled = true; if (q.options[i] === q.answer) b.classList.add('ok'); else if (i === k) b.classList.add('ng'); else b.classList.add('dim'); });
     let gain = 0;
+    Q.marks[Q.i] = ok;
+    $('#qz-dots').children[Q.i].className = ok ? 'ok' : 'ng';
     if (ok) {
       Q.ok++; Q.streak++; Q.maxStreak = Math.max(Q.maxStreak, Q.streak); Q.times.push(dt);
       gain = 100 + Math.round(Math.max(0, 10 - dt) * 5) + Math.min(Q.streak - 1, 5) * 10;
@@ -151,13 +180,10 @@
     if (q.type === 'yoji') $('#yoji-read').textContent = q.item[1];
     if (q.type === 'nandoku') $('#nd-read').textContent = q.item[2];
     // explanation
-    $('#ex-res').textContent = ok ? `正解！ +${gain}` : '残念…';
-    $('#ex-res').className = ok ? 'ok' : 'ng';
-    $('#ex-say').textContent = (ok ? GK.random.pick(OK_SAY) : GK.random.pick(NG_SAY)) + (ok ? `（${dt.toFixed(1)}秒）` : `　正解は「${q.answer}」`);
-    $('#ex-mascot').src = `img/mascot-${ok ? 'happy' : 'sad'}.webp`;
+    fude(ok ? 'happy' : 'sad', ok ? `正解！ +${gain}` : '残念…', ok ? `${GK.random.pick(OK_SAY)}（${dt.toFixed(1)}秒）` : `正解は「${q.answer}」。${GK.random.pick(NG_SAY)}`);
     let body = '';
     if (q.type === 'cross') {
-      body = '<ul>' + q.item[2].map((w) => `<li><b>${w}</b><small>${DICT[w][0]}</small><br>${DICT[w][1]}</li>`).join('') + '</ul>';
+      body = '<ul>' + q.item[2].map((w) => `<li><b>${w}</b><small>${DICT[w][0]}</small><br><span>${DICT[w][1]}</span></li>`).join('') + '</ul>';
     } else if (q.type === 'yoji') {
       body = `<div><span class="big">${q.item[0]}</span><span class="yomi">${q.item[1]}</span></div><div>${q.item[2]}</div>`;
     } else {
@@ -165,7 +191,7 @@
     }
     $('#ex-body').innerHTML = body;
     $('#btn-next').textContent = Q.i + 1 >= Q.list.length ? '結果を見る' : '次へ';
-    setTimeout(() => { if (Q.answered && cur === 'quiz') { $('#qz-exp').hidden = false; $('#qz-opts').style.display = 'none'; } }, 380);
+    setTimeout(() => { if (Q.answered && cur === 'quiz') { $('#qz-exp').hidden = false; $('#qz-opts').style.display = 'none'; $('#sc-quiz').classList.add('answered'); } }, 380);
     updateHud();
   }
   function finish() {
@@ -191,8 +217,10 @@
     const avg = Q.times.length ? Q.times.reduce((a, b) => a + b, 0) / Q.times.length : null;
     const face = Q.ok >= 7 ? 'happy' : Q.ok >= 4 ? 'normal' : 'sad';
     GK.sfx(Q.ok >= 7 ? 'win' : 'ok');
-    const body = `<img class="res-mascot" src="img/mascot-${face}.webp" alt="">
-      <p class="res-big">${GK.fmt(Q.score)}点</p>
+    const words = Q.ok === Q.list.length ? '全問正解！ きみは漢字名人だね' : Q.ok >= 7 ? 'いい筆さばきだったよ！' : Q.ok >= 4 ? 'あと少し！ もう一度どう？' : 'だいじょうぶ、いっしょに覚えよう';
+    const body = `<div class="res-top"><img class="res-mascot" src="img/mascot-${face}.webp" width="500" height="820" alt="">
+      <div><p class="say">${words}</p><p class="res-big">${GK.fmt(Q.score)}<small>点</small></p>
+      <div class="res-dots" aria-hidden="true">${Q.list.map((_, k) => `<i class="${Q.marks[k] ? 'ok' : 'ng'}"></i>`).join('')}</div></div></div>
       <p class="res-sub">${Q.ok} / ${Q.list.length} 問正解　${Q.ok === Q.list.length ? '― 全問正解、お見事！' : Q.ok >= 7 ? '― よくできました' : Q.ok >= 4 ? '― あと少し' : '― 解説で覚えて、もう一度'}</p>
       <div class="res-stats">
         <div><span>正解の平均時間</span><b>${avg == null ? '―' : avg.toFixed(1) + '秒'}</b></div>
@@ -201,7 +229,7 @@
         <div><span>${key ? 'これまでの最高' : '今日の挑戦'}</span><b>${key ? (prev == null ? '―' : prev + '点') : '記録しました'}</b></div>
       </div>
       <p class="res-best">${dailyNote || (isBest ? (prev == null ? '初めての記録です！' : '最高点を更新しました！') : '')}</p>`;
-    GK.modal({ title: modeLabel(Q.mode, Q.opt) + ' の結果', body, dismissable: false, buttons: [{ label: 'タイトルへ', value: 'title', ghost: true }, { label: 'もう一度', value: 'again', primary: true }] })
+    GK.modal({ title: modeLabel(Q.mode, Q.opt) + ' の結果', body, cls: 'res', dismissable: false, buttons: [{ label: 'タイトルへ', value: 'title', ghost: true }, { label: 'もう一度', value: 'again', primary: true }] })
       .then((v) => { if (v === 'again') startQuiz(Q.mode, Q.opt, Q.mode === 'daily' ? daySeed(today()) : undefined); else show('title'); });
   }
 
@@ -209,6 +237,7 @@
   $('#btn-next').addEventListener('click', () => { GK.sfx('click'); next(); });
   addEventListener('keydown', (e) => {
     if (document.querySelector('.gk-modal-back') || cur !== 'quiz') return;
+    if (e.repeat) return; // a key held down must not run through the questions
     if (/^[1-8]$/.test(e.key)) answer(+e.key - 1);
     else if ((e.key === 'Enter' || e.key === ' ') && Q.answered && !$('#qz-exp').hidden) { e.preventDefault(); next(); }
     else if (e.key === 'Escape') openMenu();
@@ -250,6 +279,7 @@
       .then((v) => { if (v === 'title') show('title'); else if (v === 'retry') startQuiz(Q.mode, Q.opt, Q.mode === 'daily' ? daySeed(today()) : undefined); });
   }
   const HELP = `
+    <div class="who"><img src="img/mascot-normal.webp" width="500" height="820" alt=""><p><b>筆まる</b><br>筆から生まれた漢字好きの精。となりでいっしょに考えて、答えのあとに読みと意味を教えてくれます。</p></div>
     <p>漢字の問題を 1 回 10 問。答えると、読みと意味の解説が出ます。速く答えるほど、続けて正解するほど得点が上がります。</p>
     <h3>熟語クロス</h3>
     <p>真ん中の「？」に一字を入れて、上・左・右・下の漢字とそれぞれ二字の熟語を作ります。<b>矢印の向きに読みます</b>（例: 上に「大」、↓ なら「大＋？」、右に「校」、→ なら「？＋校」）。8 つの候補から選びます。初級・中級・上級の 3 つの級があります。</p>
@@ -265,6 +295,12 @@
     <p>候補をクリック / タップ。キーボードでは <kbd>1</kbd>〜<kbd>8</kbd> で答え、<kbd>Enter</kbd> で次へ、<kbd>Esc</kbd> でメニュー。</p>`;
   GK.init({ id: 'jukugo-puzzle', title: '筆まる漢字帖', help: HELP, menu: openMenu });
   show('title');
+
+  // for the checks: answers the current question right / wrong, ends the round with n right answers
+  window.__fude = {
+    Q, answer(ok) { const q = Q.list[Q.i], k = q.options.indexOf(q.answer); answer(ok ? k : (k + 1) % q.options.length); },
+    end(n) { Q.test = true; Q.ok = n; Q.score = n * 128; Q.maxStreak = n; Q.times = Array(n).fill(3.4); Q.marks = Q.list.map((_, k) => k < n); Q.i = Q.list.length - 1; next(); },
+  };
 
   /* ---------------- self-test (npm run game-check) ---------------- */
   const until = async (fn, ms = 4000) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await GK.wait(25); } return true; };

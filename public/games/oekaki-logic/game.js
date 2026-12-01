@@ -284,9 +284,10 @@
     const { gx, gy, cs, W, H } = geo;
     // target rectangle: the free area above (or left of) the result card
     const land = innerWidth > innerHeight * 1.1, small = land && innerHeight <= 520;
-    const cardW = small ? 320 : 400 + Math.max(28, innerWidth * 0.04) + 16 - (innerWidth - W);
-    const area = land ? { x: 0, y: 0, w: W - cardW, h: H } : { x: 0, y: 0, w: W, h: Math.max(H * 0.45, H - 250) };
-    const ts = Math.min(area.w - 40, area.h - 40, 520);
+    const big = innerWidth >= 1700 && innerHeight >= 860; // the result card is larger there (style.css)
+    const cardW = small ? 320 : (big ? 560 : 400) + Math.max(28, innerWidth * 0.04) + 16 - (innerWidth - W);
+    const area = land ? { x: 0, y: 0, w: W - cardW, h: H } : { x: 0, y: 0, w: W, h: Math.max(H * 0.4, H - 250) };
+    const ts = Math.min(area.w - 40, area.h - 40, big ? Math.max(520, H * 0.68) : 520);
     const tx = area.x + (area.w - ts) / 2, ty = area.y + (area.h - ts) / 2 + (land ? 0 : 10);
     const mv = GK.ease.inOutCubic(GK.clamp((t - 1.7) / 0.7, 0, 1));
     const x0 = GK.lerp(gx, tx, mv), y0 = GK.lerp(gy, ty, mv), s = GK.lerp(cs, ts / N, mv);
@@ -439,7 +440,7 @@
     S.showCur = false;
     const cell = cellAt(p.x, p.y);
     if (e.button === 1 || S.mode === 'pan' || !cell) { gesture = { type: 'pan', x: p.x, y: p.y, px: S.panX, py: S.panY }; return; }
-    closeHint();
+    S.hint = null; // the box itself closes at the end of the stroke: the board must not move under the finger
     startStroke(cell, e.button === 2 ? 'mark' : S.mode);
   });
   cv.addEventListener('pointermove', (e) => {
@@ -465,7 +466,7 @@
   const up = (e) => {
     pts.delete(e.pointerId);
     if (!gesture) return;
-    if (gesture.type === 'stroke') endStroke();
+    if (gesture.type === 'stroke') { endStroke(); if (!S.hint) closeHint(); }
     else if (gesture.type === 'pinch') gesture = pts.size ? { type: 'idle' } : null;
     else if (!pts.size) gesture = null;
     if (!pts.size && gesture && gesture.type === 'idle') gesture = null;
@@ -577,12 +578,12 @@
     for (let i = 0; i < N * N; i++) if ((S.grid[i] === 1 && !sol[i]) || (S.grid[i] === 2 && sol[i])) wrong.push(i);
     S.hints++;
     GK.sfx('select');
-    let text;
+    let text, at = 0;
     if (wrong.length) {
       S.hint = { wrong: true, cells: wrong.map((i) => [i, 0]) };
       text = `赤い枠のマス（${wrong.length} か所）がまちがっています。「消す」で元に戻せます。`;
       $('#hintApply').textContent = '消す';
-      scrollToCell((wrong[0] / N) | 0, wrong[0] % N);
+      at = wrong[0];
     } else {
       const h = OL.hintStep(S.p.cl.rows, S.p.cl.cols, S.grid);
       if (!h) return;
@@ -596,21 +597,27 @@
       else text = `${name}（ヒント ${cs}）と、いま分かっているマスを合わせると、光っているマスが決まります（■ ${h.fills}${h.marks ? `・× ${h.marks}` : ''}）。`;
       S.hint = { kind: h.kind, index: h.index, cells: h.cells };
       $('#hintApply').textContent = '反映する';
-      const [i0] = h.cells[0];
-      scrollToCell((i0 / N) | 0, i0 % N);
+      at = h.cells[0][0];
     }
     $('#hintText').textContent = text;
-    $('#hintBox').hidden = false;
-    dirty = true;
+    hintBox(true);
+    scrollToCell((at / N) | 0, at % N);
     saveProg();
   }
-  function closeHint() { if (S) S.hint = null; $('#hintBox').hidden = true; dirty = true; }
+  /** the hint stands beside the board (the board makes room), so the glowing cells are never covered */
+  function hintBox(on) {
+    dirty = true;
+    if ($('#hintBox').hidden === !on) return;
+    $('#hintBox').hidden = !on;
+    $('#play').classList.toggle('hinting', on);
+    if (S && screen === 'play' && !$('#play').hidden) { view.resize(); computeGeo(); updateTools(); }
+  }
+  function closeHint() { if (S) S.hint = null; hintBox(false); }
   function applyHint() {
     if (!S || !S.hint) return;
     const h = S.hint, ch = new Map();
     for (const [i, v] of h.cells) setCell(i, h.wrong ? 0 : v, ch);
-    S.hint = null;
-    $('#hintBox').hidden = true;
+    closeHint();
     GK.sfx('pop');
     commit(ch);
   }
@@ -798,7 +805,7 @@
   show('title');
 
   /* ---------------- self test ---------------- */
-  window.__ol = { get state() { return S; }, openPuzzle, PZ, tap(r, c, button = 0) { computeGeo(); const rect = cv.getBoundingClientRect(); const o = { clientX: rect.left + geo.gx + (c + 0.5) * geo.cs, clientY: rect.top + geo.gy + (r + 0.5) * geo.cs, pointerId: 9, button, buttons: 1, pointerType: 'mouse', bubbles: true }; cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); } };
+  window.__ol = { get state() { return S; }, openPuzzle, PZ, at(r, c) { computeGeo(); const b = cv.getBoundingClientRect(); return { x: b.left + geo.gx + (c + 0.5) * geo.cs, y: b.top + geo.gy + (r + 0.5) * geo.cs }; }, tap(r, c, button = 0) { computeGeo(); const rect = cv.getBoundingClientRect(); const o = { clientX: rect.left + geo.gx + (c + 0.5) * geo.cs, clientY: rect.top + geo.gy + (r + 0.5) * geo.cs, pointerId: 9, button, buttons: 1, pointerType: 'mouse', bubbles: true }; cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); } };
   window.__gameSelfTest = async function () {
     const notes = [];
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));

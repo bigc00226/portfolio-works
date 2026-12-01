@@ -18,7 +18,7 @@
       "tool": "midjourney",
       "prompt": "an unrolled Japanese handscroll on a low wooden desk, the scroll paper painted as a mosaic of small square colour tiles forming Mount Fuji, a red rising sun, a flying crane and cherry blossoms, an ink brush and small dishes of mineral pigments beside it, soft overhead daylight, warm cream, vermilion and ink-black palette, calm still life, top-down three-quarter view, crisp detail --ar 4:3 --v 7 --style raw --no text, letters, numbers, calligraphy, seal stamps, logos, people",
       "generic": "Still life of an unrolled Japanese handscroll on a low wooden desk. The scroll paper shows a mosaic of small square colour tiles that together form Mount Fuji, a red rising sun, a flying crane and cherry blossoms. An ink brush and small dishes of pigment lie beside it. Soft daylight, warm cream, vermilion and ink-black colours. No text, letters, numbers, seals or people. Landscape 4:3.",
-      "notes": "モザイクの四角が大きめにはっきり見えるものを選ぶと、ゲームの内容が伝わります。スマホでは中央の正方形に近い部分が使われます。"
+      "notes": "いまの絵は、紙（bg-paper）と金雲（deco-kumo）の上にタイルの絵をコードで描いたもので、生成した画像ではありません。モザイクの四角が大きめにはっきり見えるものを選ぶと、ゲームの内容が伝わります。スマホでは中央が横長に切り抜かれます。"
     },
     {
       "name": "bg-paper",
@@ -31,7 +31,7 @@
       ],
       "label": "背景：生成りの紙と木の机",
       "short": "背景",
-      "use": "一覧・プレイ画面の背景（50% の濃さで重ねます）",
+      "use": "一覧・プレイ画面の背景（92% の濃さで重ねます）",
       "ja": "生成りの和紙を敷いた木の机を真上から写した、明るくやわらかい写真風の背景。端のほうにうっすら木目。中央は無地に近く、物は置かない。",
       "tool": "firefly",
       "prompt": "Top-down photo of a sheet of warm cream handmade washi paper laid on a light wooden desk, wood grain visible only near the edges, soft diffused daylight, very low contrast, minimal, empty centre, no objects",
@@ -50,7 +50,7 @@
       ],
       "label": "背景：絵を飾る床の間",
       "short": "床の間",
-      "use": "「絵巻」（完成した絵のギャラリー）の背景（明るい色を重ねます）",
+      "use": "「絵巻」（完成した絵のギャラリー）と、問題を解いたときの背景（完成した絵が壁にかかります）",
       "ja": "何も飾られていない、明るい和室の床の間の壁。土壁の質感、床柱、やわらかな横からの光。絵を並べて飾る前の、静かで広い余白。",
       "tool": "gemini",
       "prompt": "Create a wide 16:9 image of an empty tokonoma alcove in a bright traditional Japanese room: a plain warm clay plaster wall with soft texture, a polished wooden alcove post on one side, tatami edge at the bottom, gentle side light from a paper screen. The wall should be mostly empty and calm, like a gallery wall waiting for pictures. No hanging scroll, no text, no people.",

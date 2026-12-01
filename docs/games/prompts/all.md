@@ -3889,11 +3889,11 @@ A bust portrait of a dignified elderly Japanese man with white hair and a short 
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ✅ | [`img/key.webp`](#jukugo-puzzle-key) | 1600×900 | キービジュアル | タイトル画面の背景（半透明で重ね、中央にタイトルとメニューを置くので、中央は白い紙の余白に） | Recraft（V3） |
-| ✅ | [`img/bg-washi.webp`](#jukugo-puzzle-bg-washi) | 1600×1000 | 背景 | 問題の画面の背景（上に明るい膜を重ねて、文字を読みやすくします） | FLUX.1（dev / pro） |
-| ✅ | [`img/mascot-normal.webp`](#jukugo-puzzle-mascot-normal) | 500×820（透過） | 人物 | タイトル画面のキャラクター（表情の基準）、結果画面 | ChatGPT（画像生成 / GPT Image） |
-| ✅ | [`img/mascot-happy.webp`](#jukugo-puzzle-mascot-happy) | 500×820（透過） | 人物 | 正解したときの解説の欄・成績のよい結果 | ChatGPT（画像生成 / GPT Image） |
-| ✅ | [`img/mascot-sad.webp`](#jukugo-puzzle-mascot-sad) | 500×820（透過） | 人物 | 不正解のときの解説の欄・成績が低い結果 | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/key.webp`](#jukugo-puzzle-key) | 1600×900 | キービジュアル | タイトル画面の背景（中央の白紙にロゴとボタン、筆まるが重なります。膜は重ねません） | Recraft（V3） |
+| ✅ | [`img/bg-washi.webp`](#jukugo-puzzle-bg-washi) | 1600×1000 | 背景 | 問題の画面の背景（上に半紙のパネルを置きます） | FLUX.1（dev / pro） |
+| ✅ | [`img/mascot-normal.webp`](#jukugo-puzzle-mascot-normal) | 500×820（透過） | 人物 | タイトル・問題を考えているあいだ・結果・遊び方（体の中心と地面の高さを 3 枚でそろえます） | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/mascot-happy.webp`](#jukugo-puzzle-mascot-happy) | 500×820（透過） | 人物 | 正解したとき・成績のよい結果 | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/mascot-sad.webp`](#jukugo-puzzle-mascot-sad) | 500×820（透過） | 人物 | 不正解のとき・成績が低い結果 | ChatGPT（画像生成 / GPT Image） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -3902,7 +3902,7 @@ A bust portrait of a dignified elderly Japanese man with white hair and a short 
 ## キービジュアル：文机と筆・硯
 
 - ファイル: `public/games/jukugo-puzzle/img/key.webp`（1600×900px）
-- 用途: タイトル画面の背景（半透明で重ね、中央にタイトルとメニューを置くので、中央は白い紙の余白に）
+- 用途: タイトル画面の背景（中央の白紙にロゴとボタン、筆まるが重なります。膜は重ねません）
 - 内容: 真上から見た木の文机。中央に大きな白紙の和紙、左右に筆・硯・墨・文鎮・朱肉・梅の小枝。フラットで上品なイラスト。紙には何も書かない。
 - おすすめのツール: [Recraft（V3）](https://www.recraft.ai/) ― サイズ: 縦横比を画面で選択（ベクター / アイコンのスタイルが得意）
 - メモ: Recraft のスタイルは「Vector art」系のフラットなものを選びます。紙に文字が出たら、その部分を消してください。
@@ -3930,7 +3930,7 @@ A flat vector illustration seen from directly above: a traditional Japanese wood
 ## 背景：和紙の質感
 
 - ファイル: `public/games/jukugo-puzzle/img/bg-washi.webp`（1600×1000px）
-- 用途: 問題の画面の背景（上に明るい膜を重ねて、文字を読みやすくします）
+- 用途: 問題の画面の背景（上に半紙のパネルを置きます）
 - 内容: 生成りの手すき和紙の大きな一枚を真上から。こうぞの繊維がうっすら見え、端に向かってわずかに暗くなる。文字や模様はなし。
 - おすすめのツール: [FLUX.1（dev / pro）](https://bfl.ai/) ― サイズ: 幅・高さを直接指定（64 の倍数）
 - メモ: FLUX では 1600×1024 などの 64 の倍数で生成し、ツールが 1600×1000 に切り抜きます。
@@ -3958,7 +3958,7 @@ A high-resolution top-down photo of one large sheet of handmade Japanese washi p
 ## 筆まる（ふつう）
 
 - ファイル: `public/games/jukugo-puzzle/img/mascot-normal.webp`（500×820px・背景は透過）
-- 用途: タイトル画面のキャラクター（表情の基準）、結果画面
+- 用途: タイトル・問題を考えているあいだ・結果・遊び方（体の中心と地面の高さを 3 枚でそろえます）
 - 内容: オリジナルの筆の精「筆まる」。ずんぐりした太い筆の姿で、白い穂先が頭（墨が少しついて先が黒い）、竹の軸が体。くりっとした目と小さな手足、首に朱色の小さなスカーフ。にっこり笑って片手を上げてあいさつ。全身、正面。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
 - メモ: 3 枚（ふつう・正解・不正解）は同じ ChatGPT の会話で作ります。まずこの画像を作り、ほかの 2 枚はこの画像を添付して「同じキャラクター・同じ画風・同じ大きさのまま、表情とポーズだけを変えて、背景を透明にした PNG で」と頼みます。
@@ -3986,7 +3986,7 @@ An original cute mascot: a small chubby spirit of a Japanese calligraphy brush. 
 ## 筆まる（正解）
 
 - ファイル: `public/games/jukugo-puzzle/img/mascot-happy.webp`（500×820px・背景は透過）
-- 用途: 正解したときの解説の欄・成績のよい結果
+- 用途: 正解したとき・成績のよい結果
 - 内容: 同じ「筆まる」が両手を上げて跳びはね、目を細めて大喜び。穂先がうれしそうに跳ねている。小さな星の飾り。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
 - 参照画像: [`img/mascot-normal.webp`](#jukugo-puzzle-mascot-normal) を先に作り、それを参照画像として添付すると、絵柄・人物がそろいます
@@ -4015,7 +4015,7 @@ The same brush-spirit mascot (white brush-tip head with an inked end, bamboo bod
 ## 筆まる（不正解）
 
 - ファイル: `public/games/jukugo-puzzle/img/mascot-sad.webp`（500×820px・背景は透過）
-- 用途: 不正解のときの解説の欄・成績が低い結果
+- 用途: 不正解のとき・成績が低い結果
 - 内容: 同じ「筆まる」が、穂先をしょんぼり垂らして困り顔。片手で頭をかき、汗のしずくを一つ。悲しすぎず、「次はがんばる」雰囲気。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
 - 参照画像: [`img/mascot-normal.webp`](#jukugo-puzzle-mascot-normal) を先に作り、それを参照画像として添付すると、絵柄・人物がそろいます
@@ -4436,10 +4436,10 @@ A field guide watercolor illustration of a tancho goldfish: pure pearly white bo
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ✅ | [`img/key-visual.webp`](#machigai-sagashi-key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC は左上の横長の絵、スマホは左上の正方形。中央付近が切り抜かれます） | ChatGPT（画像生成 / GPT Image） |
-| ✅ | [`img/title-bg.webp`](#machigai-sagashi-title-bg) | 1500×1000 | 背景 | タイトル画面の背景（55% の濃さで重ねます。上に文字やカードが重なります） | Midjourney（v7） |
+| ✅ | [`img/key-visual.webp`](#machigai-sagashi-key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC はカードの上、スマホは上いっぱいの横長。中央付近が切り抜かれます） | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/title-bg.webp`](#machigai-sagashi-title-bg) | 1500×1000 | 背景 | タイトル画面の背景、プレイ画面の背景（白い膜を重ねます） | Midjourney（v7） |
 | ✅ | [`img/result-cat.webp`](#machigai-sagashi-result-cat) | 641×720（透過） | アイテム | 「めぐり」の結果画面のいちばん上（透過） | Recraft（V3） |
-| ✅ | [`img/clear-deco.webp`](#machigai-sagashi-clear-deco) | 1200×800（透過） | UI 部品 | クリアのカードの上部に重ねる飾り（透過） | Leonardo.Ai（Phoenix） |
+| ✅ | [`img/clear-deco.webp`](#machigai-sagashi-clear-deco) | 1200×800（透過） | UI 部品 | クリアのカードの上と左右に降る飾り（透過。下にいくほど消えます） | Leonardo.Ai（Phoenix） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -4448,7 +4448,7 @@ A field guide watercolor illustration of a tancho goldfish: pure pearly white bo
 ## キービジュアル：虫めがねと和の町
 
 - ファイル: `public/games/machigai-sagashi/img/key-visual.webp`（1500×1000px）
-- 用途: タイトル画面（PC は左上の横長の絵、スマホは左上の正方形。中央付近が切り抜かれます）
+- 用途: タイトル画面（PC はカードの上、スマホは上いっぱいの横長。中央付近が切り抜かれます）
 - 内容: 大きな虫めがねが、夏祭りの提灯・のれん・金魚・風鈴が並ぶにぎやかな和の町並みをのぞいている、フラットなイラスト。虫めがねのレンズの中だけ少し色が鮮やか。文字や看板の文字は入れない。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示
 - メモ: 看板やのれんに文字が出てしまったら「文字をすべて消して、無地にして」と追加で指示してください。
@@ -4470,7 +4470,7 @@ A cheerful flat illustration (3:2): a large magnifying glass over a lively tradi
 ## 背景：淡い和の町のパノラマ
 
 - ファイル: `public/games/machigai-sagashi/img/title-bg.webp`（1500×1000px）
-- 用途: タイトル画面の背景（55% の濃さで重ねます。上に文字やカードが重なります）
+- 用途: タイトル画面の背景、プレイ画面の背景（白い膜を重ねます）
 - 内容: 淡い水彩のような、和の町並みと遠くの山・海・桜が横に続くパノラマ。全体にとても明るく、コントラストは低め。中央は空と余白が多い。
 - おすすめのツール: [Midjourney（v7）](https://www.midjourney.com/) ― サイズ: `--ar 16:9` などの縦横比パラメーターで指定（解像度はアップスケールで調整）
 - メモ: 文字やカードが上に重なるので、できるだけ淡く、ごちゃごちゃしていないものを選んでください。
@@ -4514,7 +4514,7 @@ A cute flat vector illustration of a white beckoning cat (maneki-neko) raising o
 ## 飾り：紙吹雪と桜の花びら
 
 - ファイル: `public/games/machigai-sagashi/img/clear-deco.webp`（1200×800px・背景は透過）
-- 用途: クリアのカードの上部に重ねる飾り（透過）
+- 用途: クリアのカードの上と左右に降る飾り（透過。下にいくほど消えます）
 - 内容: 横長の帯に、色とりどりの紙吹雪・桜の花びら・小さな星がふんわり散っている飾り。中央の下側は少し空けておく。背景は透明。
 - おすすめのツール: [Leonardo.Ai（Phoenix）](https://leonardo.ai/) ― サイズ: 幅・高さを画面で選択。透過: 「Transparency」をオンにすると透過 PNG で出せます
 - メモ: Leonardo の Transparency をオンにして生成（1536×384 など横長）。
@@ -4992,10 +4992,10 @@ Square album cover in a flat woodblock-print poster style: several giant chrysan
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ✅ | [`img/key-visual.webp`](#nanpure-key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC は左の大きな絵、スマホは上の帯。中央付近が切り抜かれて表示されます） | Midjourney（v7） |
-| ✅ | [`img/bg-washi.webp`](#nanpure-bg-washi) | 1024×1024 | タイル | ページ全体の背景（640px のタイルとして敷き詰め、32% の濃さで重ねます） | Leonardo.Ai（Phoenix） |
+| ✅ | [`img/key-visual.webp`](#nanpure-key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC は左側いっぱい、スマホは上いっぱい。ロゴの側は和紙に溶けこみます。中央付近が切り抜かれて表示されます） | Midjourney（v7） |
+| ✅ | [`img/bg-washi.webp`](#nanpure-bg-washi) | 1024×1024 | タイル | ページ全体の背景（640px のタイルとして敷き詰め、60% の濃さで重ねます。端がつながる絵が必要です） | Leonardo.Ai（Phoenix） |
 | ✅ | [`img/clear-illust.webp`](#nanpure-clear-illust) | 1280×720 | イベント絵 | 問題を解いたときの結果カードの上部（16:9） | niji・journey（Midjourney の `--niji 6`） |
-| ✅ | [`img/pause-tea.webp`](#nanpure-pause-tea) | 756×560（透過） | アイテム | 一時停止中に盤面の上に表示（透過） | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/pause-tea.webp`](#nanpure-pause-tea) | 756×560（透過） | アイテム | 一時停止中に盤面の上に表示、横長のプレイ画面の右下にも表示（透過） | ChatGPT（画像生成 / GPT Image） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -5004,7 +5004,7 @@ Square album cover in a flat woodblock-print poster style: several giant chrysan
 ## キービジュアル：朝の文机と和紙
 
 - ファイル: `public/games/nanpure/img/key-visual.webp`（1500×1000px）
-- 用途: タイトル画面（PC は左の大きな絵、スマホは上の帯。中央付近が切り抜かれて表示されます）
+- 用途: タイトル画面（PC は左側いっぱい、スマホは上いっぱい。ロゴの側は和紙に溶けこみます。中央付近が切り抜かれて表示されます）
 - 内容: 朝の光が障子ごしに差しこむ和室の文机。和紙の束、硯と筆、湯のみのお茶。障子の桟の影が、ナンプレのマス目のような格子になって机に落ちている。藍と生成りの落ち着いた色。文字や数字は入れない。
 - おすすめのツール: [Midjourney（v7）](https://www.midjourney.com/) ― サイズ: `--ar 16:9` などの縦横比パラメーターで指定（解像度はアップスケールで調整）
 - メモ: 紙の上に文字が出たら Vary (Region) で消してください。スマホでは中央が横長に切り抜かれるので、主役（湯のみと格子の影）は中央に。
@@ -5026,7 +5026,7 @@ A calm still life of a Japanese study corner in the morning: a low wooden desk w
 ## 背景：和紙のテクスチャ（タイル）
 
 - ファイル: `public/games/nanpure/img/bg-washi.webp`（1024×1024px）
-- 用途: ページ全体の背景（640px のタイルとして敷き詰め、32% の濃さで重ねます）
+- 用途: ページ全体の背景（640px のタイルとして敷き詰め、60% の濃さで重ねます。端がつながる絵が必要です）
 - 内容: 手すきの和紙を真上からスキャンしたような、継ぎ目なく並べられるテクスチャ。生成り色で、楮（こうぞ）の繊維がうっすら見える程度。影・折り目・しみはなし。
 - おすすめのツール: [Leonardo.Ai（Phoenix）](https://leonardo.ai/) ― サイズ: 幅・高さを画面で選択
 - メモ: Leonardo の「Tiling」をオンにして 1024×1024 で生成。コントラストが強いと数字が読みにくくなるので、できるだけ淡いものを選んでください。
@@ -5076,7 +5076,7 @@ Anime-style background painting of a traditional Japanese wooden veranda (engawa
 ## 一時停止の絵：お茶と和菓子
 
 - ファイル: `public/games/nanpure/img/pause-tea.webp`（756×560px・背景は透過）
-- 用途: 一時停止中に盤面の上に表示（透過）
+- 用途: 一時停止中に盤面の上に表示、横長のプレイ画面の右下にも表示（透過）
 - 内容: 湯のみに入った緑茶と、小皿にのった桜色の練り切り（和菓子）ひとつ。やさしい水彩風のフラットなイラスト。背景は透明。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
 - メモ: 透過 PNG が出せない場合は、白の無地の背景で作ってください（自動で切り抜きます）。
@@ -5116,8 +5116,8 @@ A single centred illustration of a cup of Japanese green tea in an indigo-glazed
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
 | ✅ | [`img/key-visual.webp`](#oekaki-logic-key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC は左の大きな絵、スマホは左上の小さな絵。中央付近が切り抜かれます） | Midjourney（v7） |
-| ✅ | [`img/bg-paper.webp`](#oekaki-logic-bg-paper) | 1500×1000 | 背景 | 一覧・プレイ画面の背景（50% の濃さで重ねます） | Adobe Firefly（Image 4） |
-| ✅ | [`img/gallery-bg.webp`](#oekaki-logic-gallery-bg) | 1500×1000 | 背景 | 「絵巻」（完成した絵のギャラリー）の背景（明るい色を重ねます） | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/bg-paper.webp`](#oekaki-logic-bg-paper) | 1500×1000 | 背景 | 一覧・プレイ画面の背景（92% の濃さで重ねます） | Adobe Firefly（Image 4） |
+| ✅ | [`img/gallery-bg.webp`](#oekaki-logic-gallery-bg) | 1500×1000 | 背景 | 「絵巻」（完成した絵のギャラリー）と、問題を解いたときの背景（完成した絵が壁にかかります） | Gemini（画像生成 / Imagen・Nano Banana） |
 | ✅ | [`img/deco-kumo.webp`](#oekaki-logic-deco-kumo) | 1152×220（透過） | UI 部品 | 完成画面のカードの上と、絵巻の見出しの飾り（透過） | Recraft（V3） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
@@ -5130,7 +5130,7 @@ A single centred illustration of a cup of Japanese green tea in an indigo-glazed
 - 用途: タイトル画面（PC は左の大きな絵、スマホは左上の小さな絵。中央付近が切り抜かれます）
 - 内容: 低い文机の上に広げられた絵巻。絵巻の紙には、小さな色の四角（升目）が集まって、富士山・赤い太陽・鶴・桜が描かれている。墨と筆、小皿の絵の具。上からのやわらかな光。文字は入れない。
 - おすすめのツール: [Midjourney（v7）](https://www.midjourney.com/) ― サイズ: `--ar 16:9` などの縦横比パラメーターで指定（解像度はアップスケールで調整）
-- メモ: モザイクの四角が大きめにはっきり見えるものを選ぶと、ゲームの内容が伝わります。スマホでは中央の正方形に近い部分が使われます。
+- メモ: いまの絵は、紙（bg-paper）と金雲（deco-kumo）の上にタイルの絵をコードで描いたもので、生成した画像ではありません。モザイクの四角が大きめにはっきり見えるものを選ぶと、ゲームの内容が伝わります。スマホでは中央が横長に切り抜かれます。
 
 **Midjourney（v7）用のプロンプト**
 
@@ -5149,7 +5149,7 @@ Still life of an unrolled Japanese handscroll on a low wooden desk. The scroll p
 ## 背景：生成りの紙と木の机
 
 - ファイル: `public/games/oekaki-logic/img/bg-paper.webp`（1500×1000px）
-- 用途: 一覧・プレイ画面の背景（50% の濃さで重ねます）
+- 用途: 一覧・プレイ画面の背景（92% の濃さで重ねます）
 - 内容: 生成りの和紙を敷いた木の机を真上から写した、明るくやわらかい写真風の背景。端のほうにうっすら木目。中央は無地に近く、物は置かない。
 - おすすめのツール: [Adobe Firefly（Image 4）](https://firefly.adobe.com/) ― サイズ: 縦横比を画面で選択
 - メモ: Firefly の「写真」スタイル・縦横比 16:10 程度。盤面の数字が読みにくくならないよう、明るく淡いものを。
@@ -5177,7 +5177,7 @@ A top-down photograph of warm cream handmade Japanese paper on a light wooden de
 ## 背景：絵を飾る床の間
 
 - ファイル: `public/games/oekaki-logic/img/gallery-bg.webp`（1500×1000px）
-- 用途: 「絵巻」（完成した絵のギャラリー）の背景（明るい色を重ねます）
+- 用途: 「絵巻」（完成した絵のギャラリー）と、問題を解いたときの背景（完成した絵が壁にかかります）
 - 内容: 何も飾られていない、明るい和室の床の間の壁。土壁の質感、床柱、やわらかな横からの光。絵を並べて飾る前の、静かで広い余白。
 - おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）
 - メモ: 壁の部分に完成した絵の額が並ぶので、中央は無地に近いものを選んでください。

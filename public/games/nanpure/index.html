@@ -7,6 +7,7 @@
   <meta name="description" content="縦・横・ブロックに 1〜9 をひとつずつ。答えがひとつだけの問題をその場で作る、4 段階の難易度と今日の一問、解き方を教えてくれるヒント付きのナンプレ（ナンバープレース）。">
   <meta name="theme-color" content="#f3ede0">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/key-visual.webp">
   <link rel="stylesheet" href="../../shared/games/kit.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -56,7 +57,7 @@
         <div class="board" id="board" role="grid" aria-label="ナンプレの盤面"></div>
         <svg class="lines" id="lines" viewBox="0 0 9 9" preserveAspectRatio="none" aria-hidden="true"></svg>
         <div class="pause-cover" id="pauseCover" hidden>
-          <img src="img/pause-tea.webp" alt="" draggable="false">
+          <img src="img/pause-tea.webp" width="756" height="560" alt="" draggable="false">
           <p>ひと休み</p>
           <small>時計は止まっています</small>
           <button class="gk-btn primary" id="resumePlay" type="button">再開する</button>
@@ -64,6 +65,7 @@
       </div>
       <div class="tools" id="tools"></div>
       <div class="pad" id="pad"></div>
+      <img class="side-tea" src="img/pause-tea.webp" width="756" height="560" alt="" draggable="false">
       <div class="hintbox" id="hintBox" hidden>
         <p class="hint-name" id="hintName"></p>
         <p class="hint-text" id="hintText"></p>

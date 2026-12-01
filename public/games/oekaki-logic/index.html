@@ -7,6 +7,7 @@
   <meta name="description" content="数字を手がかりにマスを塗ると、富士山・招き猫・だるま・提灯など和の絵が浮かびあがる。5×5 から 20×20 まで 31 問のお絵かきロジック。">
   <meta name="theme-color" content="#f4ecdc">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/key-visual.webp">
   <link rel="stylesheet" href="../../shared/games/kit.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -52,7 +53,7 @@
   <section id="gallery" class="screen" hidden>
     <header class="g-head">
       <button class="back" id="gBack" type="button" aria-label="一覧へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div><h2>絵巻</h2><p id="gCount">完成した絵 0 / 31</p></div>
+      <div class="g-name"><h2>絵巻</h2><p id="gCount">完成した絵 0 / 31</p></div>
       <img class="g-kumo" src="img/deco-kumo.webp" alt="" draggable="false">
     </header>
     <div class="g-scroll" id="gScroll"></div>

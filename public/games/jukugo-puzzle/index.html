@@ -7,6 +7,7 @@
   <meta name="description" content="真ん中に入る漢字で四つの熟語を完成させる「熟語クロス」、四字熟語の穴埋め、魚・野菜・動物・地名・食べ物の難読漢字。毎日変わる「今日の10問」も。">
   <meta name="theme-color" content="#f3ead6">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/key.webp">
   <link rel="stylesheet" href="../../shared/games/kit.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,6 +15,7 @@
   <main id="app">
     <section class="screen on" id="sc-title" aria-label="タイトル">
       <div class="ti-bg"></div>
+      <div class="ti-stage">
       <div class="ti-wrap">
         <div class="ti-head">
           <p class="ti-kicker">漢字パズル</p>
@@ -30,13 +32,18 @@
           <button class="mbtn" data-mode="nandoku" type="button"><b>難読漢字</b><small>魚・野菜・動物・地名…</small><i id="rec-nandoku"></i></button>
         </div>
       </div>
-      <img class="ti-mascot" src="img/mascot-normal.webp" alt="筆の精の筆まる">
+      <div class="ti-fude">
+        <p class="say" id="ti-say"></p>
+        <img class="ti-mascot" src="img/mascot-normal.webp" width="500" height="820" alt="筆の精の筆まる">
+      </div>
+      </div>
     </section>
 
     <section class="screen" id="sc-quiz" aria-label="問題">
       <header class="qz-top">
         <span class="qz-mode" id="qz-mode"></span>
         <span class="qz-step" id="qz-step"></span>
+        <span class="qz-dots" id="qz-dots" aria-hidden="true"></span>
         <span class="qz-num"><small>得点</small><b id="qz-score">0</b></span>
         <span class="qz-num"><small>連続</small><b id="qz-streak">0</b></span>
         <span class="qz-num"><small>時間</small><b id="qz-time">0.0</b></span>
@@ -47,12 +54,12 @@
           <div class="qz-area" id="qz-area"></div>
         </div>
         <div class="qz-a">
+          <div class="fude" id="fude">
+            <img id="ex-mascot" src="img/mascot-normal.webp" width="500" height="820" alt="">
+            <div class="say" aria-live="polite"><b id="ex-res"></b><span id="ex-say"></span></div>
+          </div>
           <div class="qz-opts" id="qz-opts"></div>
           <div class="qz-exp" id="qz-exp" hidden>
-            <div class="ex-top">
-              <img class="ex-mascot" id="ex-mascot" src="img/mascot-happy.webp" alt="">
-              <div class="ex-bubble"><b id="ex-res"></b><span id="ex-say"></span></div>
-            </div>
             <div class="ex-body" id="ex-body"></div>
             <button class="gk-btn primary" id="btn-next" type="button">次へ</button>
           </div>
