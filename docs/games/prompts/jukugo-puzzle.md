@@ -1,6 +1,6 @@
 # 筆まる漢字帖 ― 熟語クロス・四字熟語・難読漢字 ― 画像の生成プロンプト
 
-ゲーム: `public/games/jukugo-puzzle/`（5 枚中 0 枚が生成済み、5 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/jukugo-puzzle/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/jukugo-puzzle/`（5 枚中 5 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- jukugo-puzzle` が `public/games/jukugo-puzzle/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -17,11 +17,11 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（半透明で重ね、中央にタイトルとメニューを置くので、中央は白い紙の余白に） | Recraft（V3） |
-| ⬜ | [`img/bg-washi.webp`](#bg-washi) | 1600×1000 | 背景 | 問題の画面の背景（上に明るい膜を重ねて、文字を読みやすくします） | FLUX.1（dev / pro） |
-| ⬜ | [`img/mascot-normal.webp`](#mascot-normal) | 480×480（透過） | 人物 | タイトル画面のキャラクター（表情の基準）、結果画面 | ChatGPT（画像生成 / GPT Image） |
-| ⬜ | [`img/mascot-happy.webp`](#mascot-happy) | 480×480（透過） | 人物 | 正解したときの解説の欄・成績のよい結果 | ChatGPT（画像生成 / GPT Image） |
-| ⬜ | [`img/mascot-sad.webp`](#mascot-sad) | 480×480（透過） | 人物 | 不正解のときの解説の欄・成績が低い結果 | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/key.webp`](#key) | 1600×900 | キービジュアル | タイトル画面の背景（半透明で重ね、中央にタイトルとメニューを置くので、中央は白い紙の余白に） | Recraft（V3） |
+| ✅ | [`img/bg-washi.webp`](#bg-washi) | 1600×1000 | 背景 | 問題の画面の背景（上に明るい膜を重ねて、文字を読みやすくします） | FLUX.1（dev / pro） |
+| ✅ | [`img/mascot-normal.webp`](#mascot-normal) | 500×820（透過） | 人物 | タイトル画面のキャラクター（表情の基準）、結果画面 | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/mascot-happy.webp`](#mascot-happy) | 500×820（透過） | 人物 | 正解したときの解説の欄・成績のよい結果 | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/mascot-sad.webp`](#mascot-sad) | 500×820（透過） | 人物 | 不正解のときの解説の欄・成績が低い結果 | ChatGPT（画像生成 / GPT Image） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -85,7 +85,7 @@ A high-resolution top-down photo of one large sheet of handmade Japanese washi p
 
 ## 筆まる（ふつう）
 
-- ファイル: `public/games/jukugo-puzzle/img/mascot-normal.webp`（480×480px・背景は透過）
+- ファイル: `public/games/jukugo-puzzle/img/mascot-normal.webp`（500×820px・背景は透過）
 - 用途: タイトル画面のキャラクター（表情の基準）、結果画面
 - 内容: オリジナルの筆の精「筆まる」。ずんぐりした太い筆の姿で、白い穂先が頭（墨が少しついて先が黒い）、竹の軸が体。くりっとした目と小さな手足、首に朱色の小さなスカーフ。にっこり笑って片手を上げてあいさつ。全身、正面。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
@@ -113,7 +113,7 @@ An original cute mascot: a small chubby spirit of a Japanese calligraphy brush. 
 
 ## 筆まる（正解）
 
-- ファイル: `public/games/jukugo-puzzle/img/mascot-happy.webp`（480×480px・背景は透過）
+- ファイル: `public/games/jukugo-puzzle/img/mascot-happy.webp`（500×820px・背景は透過）
 - 用途: 正解したときの解説の欄・成績のよい結果
 - 内容: 同じ「筆まる」が両手を上げて跳びはね、目を細めて大喜び。穂先がうれしそうに跳ねている。小さな星の飾り。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます
@@ -142,7 +142,7 @@ The same brush-spirit mascot (white brush-tip head with an inked end, bamboo bod
 
 ## 筆まる（不正解）
 
-- ファイル: `public/games/jukugo-puzzle/img/mascot-sad.webp`（480×480px・背景は透過）
+- ファイル: `public/games/jukugo-puzzle/img/mascot-sad.webp`（500×820px・背景は透過）
 - 用途: 不正解のときの解説の欄・成績が低い結果
 - 内容: 同じ「筆まる」が、穂先をしょんぼり垂らして困り顔。片手で頭をかき、汗のしずくを一つ。悲しすぎず、「次はがんばる」雰囲気。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます

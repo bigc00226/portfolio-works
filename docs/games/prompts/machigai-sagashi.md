@@ -1,6 +1,6 @@
 # まちがい日和 ― 画像の生成プロンプト
 
-ゲーム: `public/games/machigai-sagashi/`（4 枚中 0 枚が生成済み、4 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/machigai-sagashi/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/machigai-sagashi/`（4 枚中 4 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- machigai-sagashi` が `public/games/machigai-sagashi/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -17,10 +17,10 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key-visual.webp`](#key-visual) | 1200×800 | キービジュアル | タイトル画面（PC は左上の横長の絵、スマホは左上の正方形。中央付近が切り抜かれます） | ChatGPT（画像生成 / GPT Image） |
-| ⬜ | [`img/title-bg.webp`](#title-bg) | 1600×900 | 背景 | タイトル画面の背景（55% の濃さで重ねます。上に文字やカードが重なります） | Midjourney（v7） |
-| ⬜ | [`img/result-cat.webp`](#result-cat) | 512×512（透過） | アイテム | 「めぐり」の結果画面のいちばん上（透過） | Recraft（V3） |
-| ⬜ | [`img/clear-deco.webp`](#clear-deco) | 960×240（透過） | UI 部品 | クリアのカードの上部に重ねる飾り（透過） | Leonardo.Ai（Phoenix） |
+| ✅ | [`img/key-visual.webp`](#key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC は左上の横長の絵、スマホは左上の正方形。中央付近が切り抜かれます） | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/title-bg.webp`](#title-bg) | 1500×1000 | 背景 | タイトル画面の背景（55% の濃さで重ねます。上に文字やカードが重なります） | Midjourney（v7） |
+| ✅ | [`img/result-cat.webp`](#result-cat) | 641×720（透過） | アイテム | 「めぐり」の結果画面のいちばん上（透過） | Recraft（V3） |
+| ✅ | [`img/clear-deco.webp`](#clear-deco) | 1200×800（透過） | UI 部品 | クリアのカードの上部に重ねる飾り（透過） | Leonardo.Ai（Phoenix） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -28,7 +28,7 @@
 
 ## キービジュアル：虫めがねと和の町
 
-- ファイル: `public/games/machigai-sagashi/img/key-visual.webp`（1200×800px）
+- ファイル: `public/games/machigai-sagashi/img/key-visual.webp`（1500×1000px）
 - 用途: タイトル画面（PC は左上の横長の絵、スマホは左上の正方形。中央付近が切り抜かれます）
 - 内容: 大きな虫めがねが、夏祭りの提灯・のれん・金魚・風鈴が並ぶにぎやかな和の町並みをのぞいている、フラットなイラスト。虫めがねのレンズの中だけ少し色が鮮やか。文字や看板の文字は入れない。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示
@@ -50,7 +50,7 @@ A cheerful flat illustration (3:2): a large magnifying glass over a lively tradi
 
 ## 背景：淡い和の町のパノラマ
 
-- ファイル: `public/games/machigai-sagashi/img/title-bg.webp`（1600×900px）
+- ファイル: `public/games/machigai-sagashi/img/title-bg.webp`（1500×1000px）
 - 用途: タイトル画面の背景（55% の濃さで重ねます。上に文字やカードが重なります）
 - 内容: 淡い水彩のような、和の町並みと遠くの山・海・桜が横に続くパノラマ。全体にとても明るく、コントラストは低め。中央は空と余白が多い。
 - おすすめのツール: [Midjourney（v7）](https://www.midjourney.com/) ― サイズ: `--ar 16:9` などの縦横比パラメーターで指定（解像度はアップスケールで調整）
@@ -72,7 +72,7 @@ A very soft, pale watercolor panorama of a small Japanese seaside town with tile
 
 ## 結果の絵：虫めがねの招き猫
 
-- ファイル: `public/games/machigai-sagashi/img/result-cat.webp`（512×512px・背景は透過）
+- ファイル: `public/games/machigai-sagashi/img/result-cat.webp`（641×720px・背景は透過）
 - 用途: 「めぐり」の結果画面のいちばん上（透過）
 - 内容: 片手を上げた白い招き猫が、もう片方の手で虫めがねを持ってにっこりしている。赤い首輪と金の鈴。フラットなベクター風。背景は透明。
 - おすすめのツール: [Recraft（V3）](https://www.recraft.ai/) ― サイズ: 縦横比を画面で選択（ベクター / アイコンのスタイルが得意）。透過: 背景の削除機能で透過にできます
@@ -94,7 +94,7 @@ A cute flat vector illustration of a white beckoning cat (maneki-neko) raising o
 
 ## 飾り：紙吹雪と桜の花びら
 
-- ファイル: `public/games/machigai-sagashi/img/clear-deco.webp`（960×240px・背景は透過）
+- ファイル: `public/games/machigai-sagashi/img/clear-deco.webp`（1200×800px・背景は透過）
 - 用途: クリアのカードの上部に重ねる飾り（透過）
 - 内容: 横長の帯に、色とりどりの紙吹雪・桜の花びら・小さな星がふんわり散っている飾り。中央の下側は少し空けておく。背景は透明。
 - おすすめのツール: [Leonardo.Ai（Phoenix）](https://leonardo.ai/) ― サイズ: 幅・高さを画面で選択。透過: 「Transparency」をオンにすると透過 PNG で出せます

@@ -1,6 +1,6 @@
 # ロジック絵巻 ― 画像の生成プロンプト
 
-ゲーム: `public/games/oekaki-logic/`（4 枚中 0 枚が生成済み、4 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/oekaki-logic/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/oekaki-logic/`（4 枚中 4 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- oekaki-logic` が `public/games/oekaki-logic/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -17,10 +17,10 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key-visual.webp`](#key-visual) | 1200×900 | キービジュアル | タイトル画面（PC は左の大きな絵、スマホは左上の小さな絵。中央付近が切り抜かれます） | Midjourney（v7） |
-| ⬜ | [`img/bg-paper.webp`](#bg-paper) | 1600×1000 | 背景 | 一覧・プレイ画面の背景（50% の濃さで重ねます） | Adobe Firefly（Image 4） |
-| ⬜ | [`img/gallery-bg.webp`](#gallery-bg) | 1600×900 | 背景 | 「絵巻」（完成した絵のギャラリー）の背景（明るい色を重ねます） | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/deco-kumo.webp`](#deco-kumo) | 800×240（透過） | UI 部品 | 完成画面のカードの上と、絵巻の見出しの飾り（透過） | Recraft（V3） |
+| ✅ | [`img/key-visual.webp`](#key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC は左の大きな絵、スマホは左上の小さな絵。中央付近が切り抜かれます） | Midjourney（v7） |
+| ✅ | [`img/bg-paper.webp`](#bg-paper) | 1500×1000 | 背景 | 一覧・プレイ画面の背景（50% の濃さで重ねます） | Adobe Firefly（Image 4） |
+| ✅ | [`img/gallery-bg.webp`](#gallery-bg) | 1500×1000 | 背景 | 「絵巻」（完成した絵のギャラリー）の背景（明るい色を重ねます） | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/deco-kumo.webp`](#deco-kumo) | 1152×220（透過） | UI 部品 | 完成画面のカードの上と、絵巻の見出しの飾り（透過） | Recraft（V3） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -28,7 +28,7 @@
 
 ## キービジュアル：升目でできた絵巻
 
-- ファイル: `public/games/oekaki-logic/img/key-visual.webp`（1200×900px）
+- ファイル: `public/games/oekaki-logic/img/key-visual.webp`（1500×1000px）
 - 用途: タイトル画面（PC は左の大きな絵、スマホは左上の小さな絵。中央付近が切り抜かれます）
 - 内容: 低い文机の上に広げられた絵巻。絵巻の紙には、小さな色の四角（升目）が集まって、富士山・赤い太陽・鶴・桜が描かれている。墨と筆、小皿の絵の具。上からのやわらかな光。文字は入れない。
 - おすすめのツール: [Midjourney（v7）](https://www.midjourney.com/) ― サイズ: `--ar 16:9` などの縦横比パラメーターで指定（解像度はアップスケールで調整）
@@ -50,7 +50,7 @@ Still life of an unrolled Japanese handscroll on a low wooden desk. The scroll p
 
 ## 背景：生成りの紙と木の机
 
-- ファイル: `public/games/oekaki-logic/img/bg-paper.webp`（1600×1000px）
+- ファイル: `public/games/oekaki-logic/img/bg-paper.webp`（1500×1000px）
 - 用途: 一覧・プレイ画面の背景（50% の濃さで重ねます）
 - 内容: 生成りの和紙を敷いた木の机を真上から写した、明るくやわらかい写真風の背景。端のほうにうっすら木目。中央は無地に近く、物は置かない。
 - おすすめのツール: [Adobe Firefly（Image 4）](https://firefly.adobe.com/) ― サイズ: 縦横比を画面で選択
@@ -78,7 +78,7 @@ A top-down photograph of warm cream handmade Japanese paper on a light wooden de
 
 ## 背景：絵を飾る床の間
 
-- ファイル: `public/games/oekaki-logic/img/gallery-bg.webp`（1600×900px）
+- ファイル: `public/games/oekaki-logic/img/gallery-bg.webp`（1500×1000px）
 - 用途: 「絵巻」（完成した絵のギャラリー）の背景（明るい色を重ねます）
 - 内容: 何も飾られていない、明るい和室の床の間の壁。土壁の質感、床柱、やわらかな横からの光。絵を並べて飾る前の、静かで広い余白。
 - おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）
@@ -100,7 +100,7 @@ Wide 16:9 interior: an empty tokonoma alcove in a bright Japanese room — plain
 
 ## 飾り：金のすやり霞（雲）
 
-- ファイル: `public/games/oekaki-logic/img/deco-kumo.webp`（800×240px・背景は透過）
+- ファイル: `public/games/oekaki-logic/img/deco-kumo.webp`（1152×220px・背景は透過）
 - 用途: 完成画面のカードの上と、絵巻の見出しの飾り（透過）
 - 内容: 絵巻や屏風に描かれる、横に長くたなびく金色の雲（すやり霞）。フラットなベクター風で、金の濃淡 2〜3 色。背景は透明。
 - おすすめのツール: [Recraft（V3）](https://www.recraft.ai/) ― サイズ: 縦横比を画面で選択（ベクター / アイコンのスタイルが得意）。透過: 背景の削除機能で透過にできます

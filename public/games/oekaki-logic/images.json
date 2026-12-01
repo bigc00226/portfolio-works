@@ -4,8 +4,8 @@
   "images": [
     {
       "name": "key-visual",
-      "w": 1200,
-      "h": 900,
+      "w": 1500,
+      "h": 1000,
       "kind": "key",
       "colors": [
         "#e8d9bd",
@@ -22,7 +22,7 @@
     },
     {
       "name": "bg-paper",
-      "w": 1600,
+      "w": 1500,
       "h": 1000,
       "kind": "bg",
       "colors": [
@@ -41,8 +41,8 @@
     },
     {
       "name": "gallery-bg",
-      "w": 1600,
-      "h": 900,
+      "w": 1500,
+      "h": 1000,
       "kind": "bg",
       "colors": [
         "#cdb48c",
@@ -59,8 +59,8 @@
     },
     {
       "name": "deco-kumo",
-      "w": 800,
-      "h": 240,
+      "w": 1152,
+      "h": 220,
       "kind": "ui",
       "alpha": true,
       "shape": "ellipse",

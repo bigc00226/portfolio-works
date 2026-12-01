@@ -1,6 +1,6 @@
 # ナンプレ帖 ― 画像の生成プロンプト
 
-ゲーム: `public/games/nanpure/`（4 枚中 0 枚が生成済み、4 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/nanpure/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/nanpure/`（4 枚中 4 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- nanpure` が `public/games/nanpure/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -17,10 +17,10 @@
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/key-visual.webp`](#key-visual) | 1200×900 | キービジュアル | タイトル画面（PC は左の大きな絵、スマホは上の帯。中央付近が切り抜かれて表示されます） | Midjourney（v7） |
-| ⬜ | [`img/bg-washi.webp`](#bg-washi) | 1024×1024 | タイル | ページ全体の背景（640px のタイルとして敷き詰め、32% の濃さで重ねます） | Leonardo.Ai（Phoenix） |
-| ⬜ | [`img/clear-illust.webp`](#clear-illust) | 960×540 | イベント絵 | 問題を解いたときの結果カードの上部（16:9） | niji・journey（Midjourney の `--niji 6`） |
-| ⬜ | [`img/pause-tea.webp`](#pause-tea) | 512×512（透過） | アイテム | 一時停止中に盤面の上に表示（透過） | ChatGPT（画像生成 / GPT Image） |
+| ✅ | [`img/key-visual.webp`](#key-visual) | 1500×1000 | キービジュアル | タイトル画面（PC は左の大きな絵、スマホは上の帯。中央付近が切り抜かれて表示されます） | Midjourney（v7） |
+| ✅ | [`img/bg-washi.webp`](#bg-washi) | 1024×1024 | タイル | ページ全体の背景（640px のタイルとして敷き詰め、32% の濃さで重ねます） | Leonardo.Ai（Phoenix） |
+| ✅ | [`img/clear-illust.webp`](#clear-illust) | 1280×720 | イベント絵 | 問題を解いたときの結果カードの上部（16:9） | niji・journey（Midjourney の `--niji 6`） |
+| ✅ | [`img/pause-tea.webp`](#pause-tea) | 756×560（透過） | アイテム | 一時停止中に盤面の上に表示（透過） | ChatGPT（画像生成 / GPT Image） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -28,7 +28,7 @@
 
 ## キービジュアル：朝の文机と和紙
 
-- ファイル: `public/games/nanpure/img/key-visual.webp`（1200×900px）
+- ファイル: `public/games/nanpure/img/key-visual.webp`（1500×1000px）
 - 用途: タイトル画面（PC は左の大きな絵、スマホは上の帯。中央付近が切り抜かれて表示されます）
 - 内容: 朝の光が障子ごしに差しこむ和室の文机。和紙の束、硯と筆、湯のみのお茶。障子の桟の影が、ナンプレのマス目のような格子になって机に落ちている。藍と生成りの落ち着いた色。文字や数字は入れない。
 - おすすめのツール: [Midjourney（v7）](https://www.midjourney.com/) ― サイズ: `--ar 16:9` などの縦横比パラメーターで指定（解像度はアップスケールで調整）
@@ -78,7 +78,7 @@ A seamless, tileable texture of handmade Japanese washi paper scanned from direc
 
 ## クリアの絵：夕暮れの縁側
 
-- ファイル: `public/games/nanpure/img/clear-illust.webp`（960×540px）
+- ファイル: `public/games/nanpure/img/clear-illust.webp`（1280×720px）
 - 用途: 問題を解いたときの結果カードの上部（16:9）
 - 内容: 一問解き終えたあとの、ほっとする夕暮れの縁側。障子を開けた和室から小さな庭が見え、紅葉の木と石灯籠。縁側には湯のみと、閉じた帳面と筆。人物はいない。あたたかい夕日の色。
 - おすすめのツール: [niji・journey（Midjourney の `--niji 6`）](https://nijijourney.com/) ― サイズ: `--ar 2:3` などの縦横比パラメーター
@@ -100,7 +100,7 @@ Anime-style background painting of a traditional Japanese wooden veranda (engawa
 
 ## 一時停止の絵：お茶と和菓子
 
-- ファイル: `public/games/nanpure/img/pause-tea.webp`（512×512px・背景は透過）
+- ファイル: `public/games/nanpure/img/pause-tea.webp`（756×560px・背景は透過）
 - 用途: 一時停止中に盤面の上に表示（透過）
 - 内容: 湯のみに入った緑茶と、小皿にのった桜色の練り切り（和菓子）ひとつ。やさしい水彩風のフラットなイラスト。背景は透明。
 - おすすめのツール: [ChatGPT（画像生成 / GPT Image）](https://chatgpt.com/) ― サイズ: 「横長 1536×1024」「正方形 1024×1024」「縦長 1024×1536」から近いものを指示。透過: 「背景を透明にした PNG で」と指示すると透過 PNG で出せます

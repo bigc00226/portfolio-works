@@ -11,20 +11,20 @@
 | [宵灯りのほこら](hokora-rpg.md) | 25 枚 | 0 枚 | niji・journey、Midjourney、Gemini、ChatGPT |
 | [夜空のアーチ](homerun-derby.md) | 8 枚 | 0 枚 | Midjourney、niji・journey |
 | [みやび札 ― 百人一首かるた](hyakunin-isshu.md) | 7 枚 | 7 枚 | Midjourney、Adobe Firefly、niji・journey |
-| [筆まる漢字帖 ― 熟語クロス・四字熟語・難読漢字](jukugo-puzzle.md) | 5 枚 | 0 枚 | Recraft、FLUX.1、ChatGPT |
+| [筆まる漢字帖 ― 熟語クロス・四字熟語・難読漢字](jukugo-puzzle.md) | 5 枚 | 5 枚 | Recraft、FLUX.1、ChatGPT |
 | [宵祭り金魚すくい](kingyo-sukui.md) | 12 枚 | 0 枚 | Midjourney、Adobe Firefly、niji・journey、Gemini、Recraft |
-| [まちがい日和](machigai-sagashi.md) | 4 枚 | 0 枚 | ChatGPT、Midjourney、Recraft、Leonardo.Ai |
+| [まちがい日和](machigai-sagashi.md) | 4 枚 | 4 枚 | ChatGPT、Midjourney、Recraft、Leonardo.Ai |
 | [宵月麻雀](mahjong.md) | 8 枚 | 0 枚 | Midjourney、Adobe Firefly、niji・journey |
 | [宵宮ビート](matsuri-rhythm.md) | 5 枚 | 0 枚 | Midjourney、Ideogram |
-| [ナンプレ帖](nanpure.md) | 4 枚 | 0 枚 | Midjourney、Leonardo.Ai、niji・journey、ChatGPT |
-| [ロジック絵巻](oekaki-logic.md) | 4 枚 | 0 枚 | Midjourney、Adobe Firefly、Gemini、Recraft |
+| [ナンプレ帖](nanpure.md) | 4 枚 | 4 枚 | Midjourney、Leonardo.Ai、niji・journey、ChatGPT |
+| [ロジック絵巻](oekaki-logic.md) | 4 枚 | 4 枚 | Midjourney、Adobe Firefly、Gemini、Recraft |
 | [千代紙飛行](orizuru-shooting.md) | 7 枚 | 0 枚 | Midjourney、ChatGPT |
 | [喫茶しろくろ](reversi.md) | 6 枚 | 6 枚 | Ideogram、Midjourney、niji・journey |
 | [花明かりの写真館](sakura-novel.md) | 27 枚 | 0 枚 | Midjourney、niji・journey、Gemini、Adobe Firefly |
 | [こしば日和](shiba-ikusei.md) | 14 枚 | 0 枚 | niji・journey、Midjourney、Stable Diffusion XL、ChatGPT |
 | [縁側将棋](shogi.md) | 7 枚 | 7 枚 | Midjourney、niji・journey、ChatGPT |
 | [和菓子ころりん](wagashi-merge.md) | 14 枚 | 0 枚 | Leonardo.Ai、ChatGPT、Midjourney、Ideogram |
-| **合計** | **241 枚** | **104 枚** | |
+| **合計** | **241 枚** | **121 枚** | |
 
 ## ツールごとの使い分け
 
