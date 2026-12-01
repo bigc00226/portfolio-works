@@ -825,7 +825,7 @@ An anime-style head-and-shoulders portrait (square 1:1) of a big jovial coffee s
 
 # ことば花火 ― 打って打ち上げるタイピング ― 画像の生成プロンプト
 
-ゲーム: `public/games/hanabi-typing/`（5 枚中 0 枚が生成済み、5 枚が画像サンプル）。このファイルは `npm run game-images` が `public/games/hanabi-typing/images.json` から書き出します（直接編集しないでください）。
+ゲーム: `public/games/hanabi-typing/`（5 枚中 5 枚が生成済み、0 枚が画像サンプル）。このファイルは `npm run game-images -- hanabi-typing` が `public/games/hanabi-typing/images.json` から書き出します（直接編集しないでください）。
 
 ## 全体のアートディレクション
 
@@ -842,11 +842,11 @@ An anime-style head-and-shoulders portrait (square 1:1) of a big jovial coffee s
 
 | | ファイル | サイズ | 種類 | 用途 | おすすめのツール |
 |---|---|---|---|---|---|
-| ⬜ | [`img/bg-river.webp`](#hanabi-typing-bg-river) | 1600×900 | 背景 | プレイ画面の背景（下側に表示。空の上半分はゲームが暗く重ねて花火を描く） | Midjourney（v7） |
-| ⬜ | [`img/key.webp`](#hanabi-typing-key) | 1600×900 | キービジュアル | タイトル画面の背景（中央にタイトルのカードを重ねるので、主役の花火は上寄り・人物は左右の端に） | Ideogram（3.0） |
-| ⬜ | [`img/mascot-normal.webp`](#hanabi-typing-mascot-normal) | 480×640（透過） | 人物 | タイトル・プレイ中（PC）・結果の花火師見習いのキャラクター（表情の基準） | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/mascot-cheer.webp`](#hanabi-typing-mascot-cheer) | 480×640（透過） | 人物 | コンボのときと、成績のよい結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
-| ⬜ | [`img/mascot-oops.webp`](#hanabi-typing-mascot-oops) | 480×640（透過） | 人物 | 打ちまちがえたときに一瞬だけ表示 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/bg-river.webp`](#hanabi-typing-bg-river) | 1600×900 | 背景 | プレイ画面の背景（下側に表示。空の上半分はゲームが暗く重ねて花火を描く） | Midjourney（v7） |
+| ✅ | [`img/key.webp`](#hanabi-typing-key) | 1600×900 | キービジュアル | タイトル画面の背景（中央にタイトルのカードを重ねるので、主役の花火は上寄り・人物は左右の端に） | Ideogram（3.0） |
+| ✅ | [`img/mascot-normal.webp`](#hanabi-typing-mascot-normal) | 570×980（透過） | 人物 | タイトル・プレイ中（PC）・結果の花火師見習いのキャラクター（表情の基準） | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/mascot-cheer.webp`](#hanabi-typing-mascot-cheer) | 570×980（透過） | 人物 | コンボのときと、成績のよい結果画面 | Gemini（画像生成 / Imagen・Nano Banana） |
+| ✅ | [`img/mascot-oops.webp`](#hanabi-typing-mascot-oops) | 570×980（透過） | 人物 | 打ちまちがえたときに一瞬だけ表示 | Gemini（画像生成 / Imagen・Nano Banana） |
 
 ⬜ = 画像サンプルのまま　✅ = 生成した画像に差し替え済み
 
@@ -910,7 +910,7 @@ A poster-like illustration of a summer night over a Japanese river: one huge ora
 
 ## ひばな（ふつう）
 
-- ファイル: `public/games/hanabi-typing/img/mascot-normal.webp`（480×640px・背景は透過）
+- ファイル: `public/games/hanabi-typing/img/mascot-normal.webp`（570×980px・背景は透過）
 - 用途: タイトル・プレイ中（PC）・結果の花火師見習いのキャラクター（表情の基準）
 - 内容: オリジナルの花火師見習い「ひばな」。16 歳くらいの元気な女の子。藍色の法被（背中や襟に文字は入れない）に、橙色の手ぬぐいを頭に巻き、短いポニーテール。両手で小さな紙の花火玉を抱え、にっこり笑う。膝から上、正面やや斜め。白い無地の背景。
 - おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）。透過: 透過はできないので、単色の背景で作ります（自動で切り抜きます）。同じキャラクターの表情違いは、元の画像を添付して「この人物の表情だけを変えて」と頼むと揃います
@@ -938,7 +938,7 @@ An original anime-style character: a cheerful 16-year-old girl, an apprentice fi
 
 ## ひばな（よろこび）
 
-- ファイル: `public/games/hanabi-typing/img/mascot-cheer.webp`（480×640px・背景は透過）
+- ファイル: `public/games/hanabi-typing/img/mascot-cheer.webp`（570×980px・背景は透過）
 - 用途: コンボのときと、成績のよい結果画面
 - 内容: 同じ「ひばな」が、片手を高く突き上げて大喜びしている。目を細めた満面の笑顔、もう片方の手に花火玉。白い無地の背景。
 - おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）。透過: 透過はできないので、単色の背景で作ります（自動で切り抜きます）。同じキャラクターの表情違いは、元の画像を添付して「この人物の表情だけを変えて」と頼むと揃います
@@ -967,7 +967,7 @@ The same apprentice fireworks-maker girl (indigo happi coat with no lettering, o
 
 ## ひばな（しまった）
 
-- ファイル: `public/games/hanabi-typing/img/mascot-oops.webp`（480×640px・背景は透過）
+- ファイル: `public/games/hanabi-typing/img/mascot-oops.webp`（570×980px・背景は透過）
 - 用途: 打ちまちがえたときに一瞬だけ表示
 - 内容: 同じ「ひばな」が、花火玉を落としそうになって慌てている。片目をつぶり、舌を少し出した「しまった」の表情。汗のしずく。白い無地の背景。
 - おすすめのツール: [Gemini（画像生成 / Imagen・Nano Banana）](https://gemini.google.com/) ― サイズ: 縦横比を文章で指示（16:9 など）。透過: 透過はできないので、単色の背景で作ります（自動で切り抜きます）。同じキャラクターの表情違いは、元の画像を添付して「この人物の表情だけを変えて」と頼むと揃います

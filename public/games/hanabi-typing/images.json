@@ -4,10 +4,14 @@
   "images": [
     {
       "name": "bg-river",
-      "w": 1600, "h": 900,
+      "w": 1600,
+      "h": 900,
       "kind": "bg",
       "alpha": false,
-      "colors": ["#0b1026", "#3a2a3f"],
+      "colors": [
+        "#0b1026",
+        "#3a2a3f"
+      ],
       "label": "背景：夜祭りの川辺",
       "short": "川辺",
       "use": "プレイ画面の背景（下側に表示。空の上半分はゲームが暗く重ねて花火を描く）",
@@ -20,10 +24,14 @@
     },
     {
       "name": "key",
-      "w": 1600, "h": 900,
+      "w": 1600,
+      "h": 900,
       "kind": "key",
       "alpha": false,
-      "colors": ["#1a1240", "#ff7a3d"],
+      "colors": [
+        "#1a1240",
+        "#ff7a3d"
+      ],
       "label": "キービジュアル：夜空の大輪と見上げる二人",
       "short": "キービジュアル",
       "use": "タイトル画面の背景（中央にタイトルのカードを重ねるので、主役の花火は上寄り・人物は左右の端に）",
@@ -36,11 +44,15 @@
     },
     {
       "name": "mascot-normal",
-      "w": 480, "h": 640,
+      "w": 570,
+      "h": 980,
       "kind": "portrait",
       "alpha": true,
       "shape": "figure",
-      "colors": ["#ff7a3d", "#3a2a3f"],
+      "colors": [
+        "#ff7a3d",
+        "#3a2a3f"
+      ],
       "label": "ひばな（ふつう）",
       "short": "ひばな",
       "use": "タイトル・プレイ中（PC）・結果の花火師見習いのキャラクター（表情の基準）",
@@ -53,11 +65,15 @@
     },
     {
       "name": "mascot-cheer",
-      "w": 480, "h": 640,
+      "w": 570,
+      "h": 980,
       "kind": "portrait",
       "alpha": true,
       "shape": "figure",
-      "colors": ["#ffd36b", "#ff7a3d"],
+      "colors": [
+        "#ffd36b",
+        "#ff7a3d"
+      ],
       "label": "ひばな（よろこび）",
       "short": "よろこび",
       "use": "コンボのときと、成績のよい結果画面",
@@ -71,11 +87,15 @@
     },
     {
       "name": "mascot-oops",
-      "w": 480, "h": 640,
+      "w": 570,
+      "h": 980,
       "kind": "portrait",
       "alpha": true,
       "shape": "figure",
-      "colors": ["#6fd3ff", "#3a2a3f"],
+      "colors": [
+        "#6fd3ff",
+        "#3a2a3f"
+      ],
       "label": "ひばな（しまった）",
       "short": "しまった",
       "use": "打ちまちがえたときに一瞬だけ表示",

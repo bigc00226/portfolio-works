@@ -7,28 +7,33 @@
   <meta name="description" content="言葉を打つたびに夜空へ花火が上がるローマ字タイピング。30〜120 秒の 4 つの時間と 3 つの難しさ、菊・牡丹・柳・千輪・スターマイン、花火の名前の段位。スマホは画面のキーボードで。">
   <meta name="theme-color" content="#0b1026">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="img/key.webp">
   <link rel="stylesheet" href="../../shared/games/kit.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="stage">
     <div id="bg"></div>
-    <canvas id="stars" aria-hidden="true"></canvas>
     <canvas id="fx" aria-hidden="true"></canvas>
 
     <!-- タイトル -->
     <section id="title" class="layer on" aria-label="タイトル">
-      <div class="ti-card">
+      <header class="ti-logo">
         <p class="ti-kicker">打って、打ち上げる。</p>
         <h1 class="ti-name">ことば<span>花火</span></h1>
-        <p class="ti-sub">言葉を一つ打ち終えるたびに、夜空へ花火がひらきます。</p>
+        <p class="ti-sub">言葉を一つ打ち終えるたびに、<br class="sp">夜空へ花火がひらきます。</p>
+      </header>
+      <div class="ti-panel">
         <div class="ti-opt"><span>時間</span><div class="seg" id="seg-time"></div></div>
         <div class="ti-opt"><span>難しさ</span><div class="seg" id="seg-diff"></div></div>
         <p class="ti-best" id="ti-best"></p>
         <button class="gk-btn primary lg" id="btn-start" type="button">打ち上げ開始</button>
         <p class="ti-note" id="ti-note">半角英数のローマ字で入力します（<kbd>Enter</kbd> で開始）</p>
       </div>
-      <img class="mascot ti-mascot" src="img/mascot-normal.webp" alt="花火師見習いのひばな">
+      <div class="girl ti-girl">
+        <p class="say" id="ti-say"></p>
+        <img class="mascot" src="img/mascot-normal.webp" alt="花火師見習いのひばな">
+      </div>
     </section>
 
     <!-- プレイ -->
@@ -55,6 +60,7 @@
         <p class="rs-kicker" id="rs-mode"></p>
         <p class="rs-rank"><span id="rs-rank"></span><small>級</small></p>
         <p class="rs-comment" id="rs-comment"></p>
+        <div class="rs-who" id="rs-who"></div>
         <div class="rs-stats" id="rs-stats"></div>
         <p class="rs-best" id="rs-best"></p>
         <div class="rs-btns">
@@ -62,7 +68,10 @@
           <button class="gk-btn primary" id="btn-again" type="button">もう一度</button>
         </div>
       </div>
-      <img class="mascot rs-mascot" id="rs-mascot" src="img/mascot-cheer.webp" alt="">
+      <div class="girl rs-girl" id="rs-girl">
+        <p class="say" id="rs-say"></p>
+        <img class="mascot" id="rs-mascot" src="img/mascot-cheer.webp" alt="">
+      </div>
     </section>
   </div>
   <script src="../../shared/games/kit.js"></script>

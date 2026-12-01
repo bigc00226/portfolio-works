@@ -20,6 +20,15 @@
     [4.3, 'スターマイン', '息つく間もない連続打ち上げ。会場が大歓声です。'],
     [5.2, '尺玉', '夜空いっぱいの大輪。まさに名人の打鍵です。'],
   ];
+  /* ひばなの言葉（タイトル・結果） */
+  const SAY = {
+    title: ['今夜も、どーんと打ち上げよう！', '準備はばっちり。いつでもどうぞ！', 'まずは短い言葉から、いってみよう！'],
+    first: ['はじめの一発、おめでとう！', 'いい音、ひびいたね！'],
+    best: ['ベスト更新！ 見物客も大喜びだよ！', 'すごい！ 今夜いちばんの花火だね！'],
+    good: ['最高の夜空だったよ！', 'みごとな打ち上げ！ 拍手が聞こえる？'],
+    soft: ['いい調子。もう一回、上げてみよう！', 'だいじょうぶ、火はまだ消えてないよ！'],
+  };
+  const girlFace = (f) => `<span class="face f-${f}" aria-hidden="true"></span>`;
   const rankOf = (e) => { let i = 0; RANKS.forEach((r, k) => { if (e >= r[0]) i = k; }); return i; };
   const bestKey = () => `${SET.time}-${SET.diff}`;
 
@@ -47,7 +56,7 @@
 
   /* ---------------- fireworks (canvas particles) ---------------- */
   const fxCanvas = $('#fx');
-  const view = GK.fit(fxCanvas, { onResize: () => drawStars() });
+  const view = GK.fit(fxCanvas);
   const ctx = view.ctx;
   const PAL = [['#ff5a5a', '#ffd0a0'], ['#ffd34d', '#fff6d0'], ['#6fd3ff', '#e6f9ff'], ['#b98bff', '#ffd6ff'], ['#7dff9a', '#eaffea'], ['#ff7ad9', '#ffe0f4'], ['#ff9a3c', '#ffe2b8'], ['#ffffff', '#9fd8ff']];
   const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
@@ -151,19 +160,6 @@
     }
     c.globalCompositeOperation = 'source-over';
   }
-  function drawStars() {
-    const cv = $('#stars'), r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-    const g = cv.getContext('2d'), sr = GK.rng(7);
-    g.scale(dpr, dpr);
-    const n = Math.round(r.width * r.height / 2600);
-    for (let i = 0; i < n; i++) {
-      const y = Math.pow(sr(), 1.6) * r.height * 0.7, a = 0.25 + sr() * 0.65 * (1 - y / r.height);
-      g.fillStyle = `rgba(255,255,${200 + Math.round(sr() * 55)},${a.toFixed(2)})`;
-      const s = sr() < 0.08 ? 1.8 : 1;
-      g.fillRect(sr() * r.width, y, s, s);
-    }
-  }
 
   /* ---------------- game state ---------------- */
   const G = { phase: 'title', left: 0, total: 60, word: null, eng: null, pool: [], correct: 0, miss: 0, words: 0, combo: 0, maxCombo: 0, missKeys: {}, shell: null, t0: 0 };
@@ -177,19 +173,25 @@
     segD.innerHTML = DIFFS.map(([k, l, s]) => `<button type="button" data-d="${k}" class="${k === SET.diff ? 'on' : ''}">${l}<small>${s}</small></button>`).join('');
     const b = GK.store.get('best', {})[bestKey()];
     $('#ti-best').textContent = b ? `この組み合わせのベスト：${b.score}点（${RANKS[b.rank][1]}級・${b.kps.toFixed(1)}打/秒・正確率 ${b.acc}%）` : 'この組み合わせはまだ記録がありません';
+    if (!$('#ti-say').textContent) $('#ti-say').textContent = rnd.pick(SAY.title);
     $('#ti-note').innerHTML = useKb() ? '画面のキーボードでローマ字を入力します' : '半角英数のローマ字で入力します（<kbd>Enter</kbd> で開始）';
   }
+  /** upright screens: the picture ends where the logo begins */
+  function fitTitle() { if (G.phase === 'title') $('#stage').style.setProperty('--pic-px', Math.round($('.ti-logo').getBoundingClientRect().top + 34) + 'px'); }
   $('#seg-time').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; SET.time = +b.dataset.t; saveSet(); GK.sfx('click'); refreshTitle(); });
   $('#seg-diff').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; SET.diff = b.dataset.d; saveSet(); GK.sfx('click'); refreshTitle(); });
   $('#btn-start').addEventListener('click', () => start());
-  $('#btn-again').addEventListener('click', () => start());
-  $('#btn-title').addEventListener('click', () => toTitle());
+  /* the last key taps of a round must not press the buttons of the result that has just appeared */
+  const tooSoon = () => !G.test && performance.now() - (G.resultAt || 0) < 1000;
+  $('#btn-again').addEventListener('click', () => { if (!tooSoon()) start(); });
+  $('#btn-title').addEventListener('click', () => { if (!tooSoon()) toTitle(); });
 
   function toTitle() {
     G.phase = 'title';
     showLayer('title');
     refreshTitle();
     setKb(false);
+    fitTitle();
   }
   function start(opts = {}) {
     GK.sfx('select');
@@ -209,7 +211,8 @@
     G.eng = Romaji.create(G.word.k);
     G.wordMiss = false;
     const x = view.w * (0.18 + rnd() * 0.64);
-    G.shell = { x, drawX: x, y: view.h + 20, base: view.h + 20, top: skyTop(), target: view.h + 20, wob: 0 };
+    const base = Math.min(view.h + 20, $('#panel').getBoundingClientRect().top + 6); // it rises from behind the panel
+    G.shell = { x, drawX: x, y: base, base, top: skyTop(), target: base, wob: 0 };
     renderWord();
   }
   /** where the shell bursts: in the free sky above the panel */
@@ -225,10 +228,11 @@
     $('#w-kana').innerHTML = `<b>${k.slice(0, e.kanaDone).join('')}</b>${k.slice(e.kanaDone).join('')}`;
     const typed = e.typed, rest = e.rest();
     const roma = $('#w-roma');
+    document.documentElement.style.setProperty('--panel-h', $('#panel').offsetHeight + 'px'); // ひばな stands behind the panel on narrow screens
     roma.innerHTML = `<b>${typed}</b>${rest ? `<u>${rest[0]}</u>${rest.slice(1)}` : ''}`;
     // fit long spellings
     const len = typed.length + rest.length, pw = $('#panel').clientWidth - 24;
-    const base = innerWidth <= 640 || innerHeight <= 520 ? 18 : 22;
+    const base = innerWidth <= 640 || innerHeight <= 520 ? 18 : innerWidth >= 1700 && innerHeight >= 950 ? 29 : 22;
     roma.style.fontSize = Math.min(base, Math.floor(pw / (len * 0.66))) + 'px';
     // keyboard hint
     $$('#kb button.next').forEach((b) => b.classList.remove('next'));
@@ -289,6 +293,7 @@
   }
   function finish() {
     G.phase = 'result';
+    G.resultAt = performance.now();
     G.shell = null;
     const secs = G.total, kps = G.correct / secs, a = acc(), eff = kps * a, ri = rankOf(eff), sc = score();
     const all = GK.store.get('best', {}), prev = all[bestKey()];
@@ -307,7 +312,11 @@
       <div><small>打ち上げた花火</small><b>${G.words}発</b></div>
       <div><small>最大コンボ</small><b>${G.maxCombo}</b></div>`;
     $('#rs-best').textContent = isBest ? (prev ? `ベスト更新！（これまで ${prev.score}点）` : '初めての記録です！') + (weak ? `　苦手なキー：${weak}` : '') : `ベストは ${prev.score}点（${RANKS[prev.rank][1]}級）${weak ? `　苦手なキー：${weak}` : ''}`;
-    $('#rs-mascot').src = `img/mascot-${ri >= 3 ? 'cheer' : 'normal'}.webp`;
+    const glad = ri >= 3 || (isBest && ri >= 1), words = rnd.pick(!prev && ri < 3 ? SAY.first : isBest && ri >= 1 ? SAY.best : ri >= 3 ? SAY.good : SAY.soft);
+    $('#rs-mascot').src = `img/mascot-${glad ? 'cheer' : 'normal'}.webp`;
+    $('#rs-say').textContent = words;
+    $('#rs-girl').classList.toggle('up', glad);
+    $('#rs-who').innerHTML = `${girlFace(glad ? 'cheer' : 'normal')}<span class="words">${words}</span>`;
     setKb(false);
     showLayer('result');
     GK.sfx(isBest ? 'win' : 'ok');
@@ -338,6 +347,7 @@
     if (document.documentElement.classList.contains('kb-on')) setKb(true);
   }
   addEventListener('resize', sizeKeys);
+  addEventListener('resize', fitTitle);
   sizeKeys();
   $('#kb-toggle').addEventListener('click', () => { SET.kb = !useKb(); saveSet(); setKb(SET.kb); GK.sfx('click'); GK.toast(SET.kb ? '画面のキーボードを表示します' : '画面のキーボードを隠します'); });
 
@@ -347,7 +357,7 @@
     if (e.key === 'Process' || e.isComposing) { if (G.phase === 'play' && performance.now() - imeWarned > 2500) { imeWarned = performance.now(); GK.toast('日本語入力をオフ（半角英数）にしてください'); } return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (G.phase === 'title') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } return; }
-    if (G.phase === 'result') { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } else if (e.key === 'Escape') toTitle(); return; }
+    if (G.phase === 'result') { if (tooSoon()) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } else if (e.key === 'Escape') toTitle(); return; }
     if (e.key === 'Escape') { openMenu(); return; }
     if (G.phase === 'play' && e.key.length === 1 && /[a-z0-9\-',.!?/~]/i.test(e.key)) { e.preventDefault(); key(e.key); }
   });
@@ -370,6 +380,8 @@
       <li>まちがえずに言葉を打ち終えるとコンボ。5 コンボごとに<b>スターマイン</b>が上がります。</li>
       <li>短い言葉は牡丹、長い言葉は菊・柳・千輪と、言葉の長さで花火が変わります。</li>
     </ul>
+    <h3>花火師見習いのひばな</h3>
+    <p class="who">${girlFace('normal')}<span>いっしょに花火を打ち上げる見習い。コンボが続くと大喜び、打ちまちがえると花火玉を落としそうになります。</span></p>
     <h3>結果</h3>
     <p>正しく打った数・ミス・正確率・1 秒あたりの打鍵数から、線香花火 〜 尺玉 の 8 つの段位が決まります。時間と難しさの組み合わせごとにベストスコアを記録します。</p>
     <h3>操作</h3>
@@ -398,9 +410,10 @@
     stepFx(dt);
     drawFx(dt);
   });
-  drawStars();
+  ['normal', 'cheer', 'oops'].forEach((f) => { const im = new Image(); im.src = `img/mascot-${f}.webp`; }); // no blank moment when the pose changes
   toTitle();
 
+  window.__hanabi = { G, SET, start, finish, toTitle, RANKS };
   /* ---------------- self-test (npm run game-check) ---------------- */
   const until = async (fn, ms = 5000) => { const t0 = performance.now(); while (!fn()) { if (performance.now() - t0 > ms) return false; await GK.wait(20); } return true; };
   window.__gameSelfTest = async () => {
