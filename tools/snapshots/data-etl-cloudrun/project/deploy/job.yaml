@@ -1,0 +1,39 @@
+# Cloud Run ジョブ mihon-etl-daily（gcloud run jobs replace deploy/job.yaml）
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: mihon-etl-daily
+  labels:
+    team: data
+spec:
+  template:
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          maxRetries: 1
+          timeoutSeconds: 900
+          serviceAccountName: etl-runner@mihon-dwh-dev.iam.gserviceaccount.com
+          containers:
+            - image: asia-northeast1-docker.pkg.dev/mihon-dwh-dev/etl/mihon-etl:20261104
+              resources:
+                limits:
+                  cpu: "1"
+                  memory: 512Mi
+              env:
+                - name: EC_API_URL
+                  value: https://ec-api.internal.example.invalid
+                - name: CARRIER_BUCKET
+                  value: mihon-carrier-exchange
+                - name: EC_API_TOKEN
+                  valueFrom:
+                    secretKeyRef: { name: ec-api-token, key: latest }
+                - name: WEBHOOK_URL
+                  valueFrom:
+                    secretKeyRef: { name: slack-data-alerts, key: latest }
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef: { name: carrier-s3-key-id, key: latest }
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef: { name: carrier-s3-secret, key: latest }

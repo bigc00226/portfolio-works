@@ -1,0 +1,10 @@
+{
+  "_note": "このリポジトリで使う事前定義ロールの権限（Google Cloud の公開ドキュメント「IAM のロールと権限」から、確認に使う権限だけの抜粋）",
+  "roles/bigquery.admin": ["bigquery.*"],
+  "roles/bigquery.user": ["bigquery.datasets.create", "bigquery.datasets.get", "bigquery.jobs.create", "bigquery.jobs.list", "bigquery.tables.list", "resourcemanager.projects.get"],
+  "roles/bigquery.jobUser": ["bigquery.jobs.create", "bigquery.config.get", "resourcemanager.projects.get"],
+  "roles/bigquery.dataEditor": ["bigquery.datasets.get", "bigquery.tables.create", "bigquery.tables.delete", "bigquery.tables.get", "bigquery.tables.getData", "bigquery.tables.list", "bigquery.tables.update", "bigquery.tables.updateData"],
+  "roles/bigquery.dataViewer": ["bigquery.datasets.get", "bigquery.tables.get", "bigquery.tables.getData", "bigquery.tables.list"],
+  "roles/secretmanager.secretAccessor": ["secretmanager.versions.access"],
+  "roles/datacatalog.categoryFineGrainedReader": ["datacatalog.categories.fineGrainedGet"]
+}

@@ -1,0 +1,7 @@
+.venv/
+data/
+samples/
+devtools/
+tools/
+.env
+__pycache__/

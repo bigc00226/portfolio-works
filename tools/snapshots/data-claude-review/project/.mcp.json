@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bigquery": {
+      "command": ".venv/Scripts/python.exe",
+      "args": ["mcp_server/bq_server.py"],
+      "env": { "BQ_LOCAL_DB": "data/bq_local.duckdb" }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+config {
+  type: "table",
+  schema: "marts",
+  description: "日別の売上（キャンセルを除く）。ダッシュボードが読む",
+  dependOnDependencyAssertions: true,
+  assertions: {
+    uniqueKey: ["order_date"],
+    rowConditions: ["sales >= 0", "cancel_rate between 0 and 1"],
+  },
+}
+
+select
+  order_date,
+  countif(status != "キャンセル") as orders,
+  sum(if(status != "キャンセル", item_amount, 0)) as sales,
+  round(safe_divide(sum(if(status != "キャンセル", item_amount, 0)), countif(status != "キャンセル"))) as avg_order_value,
+  countif(status = "キャンセル") as cancelled,
+  round(countif(status = "キャンセル") / count(*), 4) as cancel_rate
+from ${ref("fct_orders")}
+group by order_date

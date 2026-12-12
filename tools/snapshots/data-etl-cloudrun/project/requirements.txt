@@ -1,0 +1,7 @@
+requests==2.34.2
+boto3==1.44.23
+google-cloud-bigquery==3.47.2
+python-dotenv==1.2.4
+duckdb==2.0.1
+sqlglot==30.40.0
+tzdata==2026.6

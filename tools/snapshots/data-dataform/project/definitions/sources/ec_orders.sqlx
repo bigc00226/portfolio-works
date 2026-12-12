@@ -1,0 +1,6 @@
+config {
+  type: "declaration",
+  schema: "raw",
+  name: "ec_orders",
+  description: "EC の注文。ETL が毎晩 2 時に、前日に作成・更新された注文を追記する",
+}

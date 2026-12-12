@@ -1,0 +1,26 @@
+# PR ごとに、Dataform のワークフローを確かめる
+name: dataform
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @dataform/cli@3.2.1
+      - name: コンパイル
+        run: dataform compile
+      # コンパイルは ref と設定しか確かめない。空の raw に対して全部を作り、SQL の誤りを見つける
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 空のテーブルで実行
+        run: python tools/df_local.py run --empty

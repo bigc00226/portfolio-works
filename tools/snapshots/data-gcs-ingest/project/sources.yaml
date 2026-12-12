@@ -1,0 +1,19 @@
+# 取引先から届くファイル：gs://mihon-supplier-inbox/<取引先>/<ファイル> に置かれると、ingest-asn が取り込む
+project: mihon-dwh-dev
+bucket: mihon-supplier-inbox
+
+sources:
+  sup-a:                      # 取引先 A（器・キッチン用品）：毎日 18:00 ごろ、その日の発注の納品予定
+    table: raw_supplier.asn
+  sup-b:                      # 取引先 B（タオル・寝具）：11/15 から
+    table: raw_supplier.asn
+    encoding: cp932           # 基幹システムの出力のまま Shift_JIS（Windows の cp932）
+
+schemas:
+  raw_supplier.asn:           # 納品予定（ASN）。見出しは取引先と決めた仕様書のとおり
+    - {name: po_no, header: 発注番号, type: STRING, required: true, pattern: 'PO-\d{8}'}
+    - {name: jan, header: JANコード, type: STRING, required: true, pattern: '\d{13}'}
+    - {name: item_name, header: 品名, type: STRING}
+    - {name: qty, header: 数量, type: INT64, required: true}
+    - {name: delivery_date, header: 納品予定日, type: DATE, required: true}
+    - {name: store_code, header: 納品先, type: STRING, required: true, pattern: 'S\d{3}'}

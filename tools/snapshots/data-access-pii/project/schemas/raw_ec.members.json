@@ -1,0 +1,9 @@
+[
+  {"name": "member_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "name_kana", "type": "STRING", "policyTags": {"names": ["pii-high"]}},
+  {"name": "email", "type": "STRING", "policyTags": {"names": ["pii-high"]}},
+  {"name": "phone", "type": "STRING", "policyTags": {"names": ["pii-high"]}},
+  {"name": "birth_year", "type": "INT64"},
+  {"name": "prefecture", "type": "STRING"},
+  {"name": "created_at", "type": "TIMESTAMP"}
+]

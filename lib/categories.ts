@@ -1,5 +1,5 @@
 /*
- * The categories of the videos, in two levels: the field (ウェブ制作 / システム開発 / モバイルアプリ / AI) and, inside it,
+ * The categories of the videos, in two levels: the field (ウェブ制作 / システム開発 / モバイルアプリ / AI / データ基盤) and, inside it,
  * the stack. Each video names its stack in content/videos.ts (`stack`); the stack decides the field.
  * Used by the filter of the 特別 tab (Library.tsx), the cards' labels, the hero's chips and the admin's grouping.
  *
@@ -13,6 +13,7 @@ export const FIELDS = [
   { key: 'system', label: 'システム開発', en: 'SYSTEM', color: '#a3e635' },
   { key: 'mobile', label: 'モバイルアプリ', en: 'MOBILE', color: '#fb7185' },
   { key: 'ai', label: 'AI', en: 'AI', color: '#2dd4bf' },
+  { key: 'data', label: 'データ基盤', en: 'DATA', color: '#fbbf24' },
 ] as const;
 
 export type FieldKey = (typeof FIELDS)[number]['key'];
@@ -65,6 +66,13 @@ export const STACKS = [
   { key: 'prophet', field: 'ai', label: 'Prophet', sub: '時系列予測', color: '#3b82f6' },
   { key: 'ginza', field: 'ai', label: 'GiNZA', sub: 'spaCy', color: '#09a3d5' },
   { key: 'mlflow', field: 'ai', label: 'MLflow', sub: 'MLOps', color: '#0194e2' },
+  // データ基盤 — Google Cloud (BigQuery, Cloud Run, Dataform), the tools around it (Apps Script, FileMaker, Claude Code)
+  { key: 'bigquery', field: 'data', label: 'BigQuery', sub: 'SQL', color: '#4386fa' },
+  { key: 'cloudrun', field: 'data', label: 'Cloud Run', sub: 'Python', color: '#26a69a' },
+  { key: 'dataform', field: 'data', label: 'Dataform', sub: 'SQLX', color: '#ff8f00' },
+  { key: 'gas', field: 'data', label: 'Google Apps Script', sub: 'JavaScript', color: '#34a853' },
+  { key: 'filemaker', field: 'data', label: 'FileMaker 連携', sub: 'Data API', color: '#a78bfa' },
+  { key: 'claude-code', field: 'data', label: 'Claude Code', sub: 'MCP', color: '#d97757' },
 ] as const satisfies readonly StackDef[];
 
 export type StackKey = (typeof STACKS)[number]['key'];

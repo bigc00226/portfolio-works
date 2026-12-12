@@ -1,0 +1,14 @@
+{
+  "name": "mihon-gas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "法人注文メールの取り込みと朝のまとめ（Google Apps Script・clasp）",
+  "scripts": {
+    "seed": "node devtools/make_mailbox.js",
+    "gas": "node tools/gas-local/cli.js",
+    "triggers": "node tools/gas-local/cli.js triggers",
+    "sheet": "node tools/gas-local/cli.js sheet",
+    "mail": "node tools/gas-local/cli.js mail",
+    "test": "node --test --test-reporter=spec"
+  }
+}

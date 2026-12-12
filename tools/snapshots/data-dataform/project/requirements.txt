@@ -1,0 +1,3 @@
+duckdb==2.0.1
+sqlglot==30.40.0
+tzdata==2026.1

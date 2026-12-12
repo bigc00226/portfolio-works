@@ -1,0 +1,5 @@
+defaultProject: mihon-dwh-dev
+defaultLocation: asia-northeast1
+defaultDataset: dataform
+defaultAssertionDataset: dataform_assertions
+dataformCoreVersion: 3.2.1

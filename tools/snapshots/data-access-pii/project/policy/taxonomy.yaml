@@ -1,0 +1,8 @@
+# 列の閲覧制限（BigQuery の列レベルのアクセス制御）：ポリシータグの分類
+taxonomy: 個人情報
+location: asia-northeast1
+tags:
+  pii-high:
+    display: 個人情報（高）
+    description: 氏名・メールアドレス・電話番号（本人を特定できる）
+# 読める人は iam/bindings.yaml の roles/datacatalog.categoryFineGrainedReader（policytag:pii-high）

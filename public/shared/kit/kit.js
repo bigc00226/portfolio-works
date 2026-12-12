@@ -63,9 +63,9 @@
   }
 
   /* ================================================================= highlighter */
-  const LANG = { liquid: 'liquid', twig: 'twig', html: 'html', php: 'php', css: 'css', scss: 'css', js: 'js', mjs: 'js', cjs: 'js', ts: 'ts', mts: 'ts', cts: 'ts', jsx: 'js', tsx: 'ts', json: 'json', csv: 'csv', tsv: 'csv', yml: 'yaml', yaml: 'yaml', toml: 'toml', md: 'md', env: 'env', graphql: 'gql', gql: 'gql', sh: 'sh', sql: 'sql', txt: 'txt' };
+  const LANG = { liquid: 'liquid', twig: 'twig', html: 'html', php: 'php', css: 'css', scss: 'css', js: 'js', mjs: 'js', cjs: 'js', ts: 'ts', mts: 'ts', cts: 'ts', jsx: 'js', tsx: 'ts', json: 'json', csv: 'csv', tsv: 'csv', yml: 'yaml', yaml: 'yaml', toml: 'toml', md: 'md', env: 'env', graphql: 'gql', gql: 'gql', sh: 'sh', sql: 'sql', sqlx: 'sqlx', txt: 'txt' };
   const langOf = (p) => { const n = p.split('/').pop(); if (n.startsWith('.env')) return 'env'; return LANG[n.split('.').pop()] || 'txt'; };
-  const LANG_NAME = { liquid: 'Liquid', twig: 'Twig', html: 'HTML', php: 'PHP', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', json: 'JSON', csv: 'CSV', yaml: 'YAML', toml: 'TOML', md: 'Markdown', env: 'Properties', gql: 'GraphQL', sh: 'Shell Script', sql: 'SQL', txt: 'Plain Text' };
+  const LANG_NAME = { liquid: 'Liquid', twig: 'Twig', html: 'HTML', php: 'PHP', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', json: 'JSON', csv: 'CSV', yaml: 'YAML', toml: 'TOML', md: 'Markdown', env: 'Properties', gql: 'GraphQL', sh: 'Shell Script', sql: 'SQL', sqlx: 'SQLX', txt: 'Plain Text' };
   Object.assign(LANG, { svelte: 'svelte', webmanifest: 'json' }); LANG_NAME.svelte = 'Svelte';   // app-museum-guide (Svelte, PWA manifest)
   LANG.dart = 'dart'; LANG_NAME.dart = 'Dart';   // app-farm-diary (Flutter)
   LANG.vue = 'vue'; LANG_NAME.vue = 'Vue';   // sys-nursery-allocation (Nuxt): single-file components, coloured like .svelte ({{ }} as expressions)
@@ -800,7 +800,7 @@
       else if (lang === 'php') phpTokens(s, st, out);
       else if (lang === 'css') cssTokens(s, out);
       else if (lang === 'js' || lang === 'ts') jsTokens(s, out, lang === 'ts');
-      else if (lang === 'sql') sqlTokens(s, out);
+      else if (lang === 'sql' || lang === 'sqlx') sqlTokens(s, out);   // sqlx: Dataform (data-dataform), coloured as SQL like its VS Code extension
       else if (lang === 'json') jsonTokens(s, out);
       else if (lang === 'csv') csvTokens(s, out);
       else if (lang === 'yaml') yamlTokens(s, out);

@@ -1,0 +1,7 @@
+duckdb==2.0.1
+sqlglot==30.40.0
+numpy==2.5.5
+tzdata==2026.6
+mcp==2.3.0
+sqlfluff==4.6.0
+pytest==9.2.0

@@ -1,0 +1,9 @@
+[project]
+name = "mihon-fm-sync"
+version = "1.0.0"
+description = "FileMaker（法人営業の見積）を Data API で取り出し、BigQuery に読み込む"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

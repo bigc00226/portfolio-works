@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__bigquery__list_tables",
+      "mcp__bigquery__describe_table",
+      "mcp__bigquery__dry_run",
+      "mcp__bigquery__run_query",
+      "Edit(sql/mart/**)",
+      "Bash(python tools/review_sql.py:*)",
+      "Bash(pytest:*)"
+    ],
+    "deny": ["Bash(bq:*)", "Bash(git commit:*)", "Bash(git push:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__bigquery__run_query",
+        "hooks": [{ "type": "command", "command": "python .claude/hooks/sql_guard.py" }]
+      }
+    ]
+  }
+}

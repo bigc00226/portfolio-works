@@ -1,0 +1,79 @@
+/*
+ * GitHub's Actions pages as they look in a browser tab (a reconstruction — see gh.js). Primer's light theme; the job
+ * logs on their dark panel. Mounted by gh.js into a Kit.Browser page: <div class="gh-root" id="ghRoot"></div>.
+ */
+.gh-root { position: absolute; inset: 0; background: #fff; color: #1f2328; font: 14px/1.5 -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, "Noto Sans JP", sans-serif; overflow: hidden; display: flex; flex-direction: column; }
+.gh-root * { box-sizing: border-box; }
+.gh-root .oc { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.gh-top { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #f6f8fa; }
+.gh-ib { width: 32px; height: 32px; border: 1px solid #d1d9e0; border-radius: 6px; display: grid; place-items: center; color: #59636e; background: #fff; }
+.gh-mark .oc { width: 32px; height: 32px; fill: #1f2328; }
+.gh-crumb { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.gh-crumb i { font-style: normal; color: #59636e; }
+.gh-crumb b { font-weight: 600; }
+.gh-search { margin-left: auto; width: 280px; height: 32px; border: 1px solid #d1d9e0; border-radius: 6px; background: #fff; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #59636e; font-size: 13px; }
+.gh-search kbd { font: 11px/1 ui-monospace, monospace; border: 1px solid #d1d9e0; border-radius: 4px; padding: 2px 4px; }
+.gh-av { width: 32px; height: 32px; border-radius: 50%; background: #2da44e; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.gh-tabs { flex: none; display: flex; gap: 4px; padding: 0 16px; background: #f6f8fa; border-bottom: 1px solid #d1d9e0; }
+.gh-tab { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 10px; color: #1f2328; position: relative; }
+.gh-tab .oc { fill: #59636e; }
+.gh-tab.on { font-weight: 600; }
+.gh-tab.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 6px; background: #fd8c73; }
+.gh-cnt { min-width: 20px; padding: 0 6px; border-radius: 10px; background: #818b981f; font-size: 12px; font-weight: 500; text-align: center; }
+.gh-page { flex: 1; min-height: 0; overflow: hidden; }
+.st-success { fill: #1a7f37 !important; }
+.st-failure { fill: #d1242f !important; }
+.st-skipped { fill: #818b98 !important; }
+/* a run's head */
+.gh-runhead { padding: 16px 24px 14px; border-bottom: 1px solid #d1d9e0; }
+.gh-runhead .t1 .bk { display: inline-flex; align-items: center; gap: 6px; color: #59636e; font-size: 14px; }
+.gh-runhead h1 { margin: 6px 0 4px; display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 400; }
+.gh-runhead h1 .oc { width: 24px; height: 24px; }
+.gh-runhead h1 em { font-style: normal; color: #59636e; font-weight: 300; }
+.gh-runhead .t2 { color: #59636e; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.gh-runhead .br, .gh-runs .br { display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: 6px; background: #ddf4ff; color: #0969da; font: 12px/22px ui-monospace, SFMono-Regular, Consolas, monospace; }
+.gh-runhead code { font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; color: #1f2328; }
+.gh-cols { display: flex; height: 100%; min-height: 0; }
+.gh-runhead + .gh-cols { height: calc(100% - 112px); }
+.gh-side { width: 236px; flex: none; padding: 16px 8px 16px 16px; }
+.gh-side.wide { width: 280px; }
+.gh-side .h { font-size: 20px; font-weight: 600; padding: 2px 8px 10px; }
+.gh-side .sec { margin: 16px 8px 6px; font-size: 12px; font-weight: 600; color: #59636e; }
+.gh-side .it { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 8px; border-radius: 6px; color: #1f2328; position: relative; }
+.gh-side .it .oc { fill: #59636e; }
+.gh-side .it.on { background: #818b981a; font-weight: 600; }
+.gh-side .it.on::before { content: ''; position: absolute; left: -8px; top: 6px; bottom: 6px; width: 4px; border-radius: 6px; background: #0969da; }
+/* a job's log (dark panel) */
+.gh-job { flex: 1; min-width: 0; margin: 16px 24px 16px 8px; border-radius: 6px; background: #24292f; color: #f0f6fc; display: flex; flex-direction: column; overflow: hidden; }
+.gh-job .jh { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #30363d; }
+.gh-job .jh b { display: block; font-size: 17px; }
+.gh-job .jh span { color: #9198a1; font-size: 13px; }
+.gh-job .sr { display: inline-flex; align-items: center; gap: 8px; width: 260px; height: 30px; padding: 0 10px; border: 1px solid #3d444d; border-radius: 6px; background: #1b1f24; }
+.gh-job .sr .oc { fill: #9198a1; }
+.gh-steps { flex: 1; min-height: 0; overflow: hidden; padding: 8px 0; }
+.gh-step .hd { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; font-size: 14px; }
+.gh-step .hd .chev { fill: #9198a1; }
+.gh-step .hd .nm { flex: 1; }
+.gh-step .hd .du { color: #9198a1; font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; }
+.gh-step.open .hd { background: #2f363d; }
+.gh-step .lg { display: none; padding: 6px 0 10px; font: 12.5px/20px ui-monospace, SFMono-Regular, Consolas, "Noto Sans JP", monospace; }
+.gh-step.open .lg { display: block; }
+.gh-step .ln { display: flex; padding: 0 16px 0 24px; white-space: pre; }
+.gh-step .ln .no { width: 40px; flex: none; color: #6e7681; text-align: right; padding-right: 16px; }
+.gh-step .ln .tx { min-width: 0; overflow: hidden; }
+.gh-step .tg { color: #56d364; } .gh-step .tr { color: #f85149; } .gh-step .ty { color: #e3b341; } .gh-step .tc { color: #39c5cf; }
+.gh-step .tbl { color: #58a6ff; } .gh-step .tm { color: #bc8cff; } .gh-step .tdim { color: #8b949e; } .gh-step .tb { font-weight: 700; }
+/* the runs of a workflow */
+.gh-runs { flex: 1; min-width: 0; padding: 16px 24px 16px 8px; }
+.gh-runs h2 { margin: 6px 0 0; font-size: 24px; font-weight: 400; }
+.gh-runs .file { color: #59636e; font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; margin: 2px 0 16px; }
+.gh-runs .tbl { border: 1px solid #d1d9e0; border-radius: 6px; }
+.gh-runs .th { padding: 12px 16px; background: #f6f8fa; border-bottom: 1px solid #d1d9e0; font-weight: 600; border-radius: 6px 6px 0 0; }
+.gh-runs .tr { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #d1d9e0; }
+.gh-runs .tr:last-child { border-bottom: 0; }
+.gh-runs .tr .mn { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.gh-runs .tr .mn b { font-size: 15px; }
+.gh-runs .tr .mn span { color: #59636e; font-size: 12px; }
+.gh-runs .tm { width: 150px; display: flex; flex-direction: column; color: #59636e; font-size: 12px; }
+.gh-runs .tm span { display: flex; align-items: center; gap: 4px; }
+.gh-runs .tm .oc { width: 12px; height: 12px; fill: #59636e; }

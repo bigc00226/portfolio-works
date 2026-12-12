@@ -1,0 +1,38 @@
+# 誰に・どこで・どのロールを（最小権限）。tools/apply_iam.py が gcloud / bq のコマンドにする
+project: mihon-dwh-dev
+
+principals:
+  etl-runner: serviceAccount:etl-runner@mihon-dwh-dev.iam.gserviceaccount.com          # 毎朝の取り込み（Cloud Run ジョブ）
+  dataform-runner: serviceAccount:dataform-runner@mihon-dwh-dev.iam.gserviceaccount.com  # stg・int・share・mart の変換
+  looker-studio: serviceAccount:looker-studio@mihon-dwh-dev.iam.gserviceaccount.com      # ダッシュボードの読み取り
+  data-engineers: group:data-engineers@example.invalid  # データ基盤の担当
+  analysts: group:analysts@example.invalid              # 分析・マーケティング（個人情報は見ない）
+  pii-readers: group:pii-readers@example.invalid        # 個人情報を扱う業務（問い合わせ対応）
+
+bindings:
+  # 取り込み（Cloud Run ジョブ）
+  - { who: etl-runner, role: roles/bigquery.jobUser, at: project }
+  - { who: etl-runner, role: roles/bigquery.dataEditor, at: "dataset:raw_ec" }
+  - { who: etl-runner, role: roles/bigquery.dataEditor, at: "dataset:raw_pos" }
+  - { who: etl-runner, role: roles/bigquery.dataEditor, at: "dataset:ops" }
+  - { who: etl-runner, role: roles/secretmanager.secretAccessor, at: "secret:mysql-etl-password" }  # pragma: allowlist secret（値ではなく名前）
+  # 変換：raw を読み、pii・share・mart に書く（名寄せのために個人情報の列も読む）
+  - { who: dataform-runner, role: roles/bigquery.jobUser, at: project }
+  - { who: dataform-runner, role: roles/bigquery.dataViewer, at: "dataset:raw_ec" }
+  - { who: dataform-runner, role: roles/bigquery.dataEditor, at: "dataset:pii" }
+  - { who: dataform-runner, role: roles/bigquery.dataEditor, at: "dataset:share" }
+  - { who: dataform-runner, role: roles/datacatalog.categoryFineGrainedReader, at: "policytag:pii-high" }
+  # ダッシュボード・分析
+  - { who: looker-studio, role: roles/bigquery.jobUser, at: project }
+  - { who: looker-studio, role: roles/bigquery.dataViewer, at: "dataset:share" }
+  - { who: analysts, role: roles/bigquery.jobUser, at: project }
+  - { who: analysts, role: roles/bigquery.dataViewer, at: "dataset:raw_ec" }
+  - { who: analysts, role: roles/bigquery.dataViewer, at: "dataset:share" }
+  # 個人情報を扱う業務
+  - { who: pii-readers, role: roles/bigquery.jobUser, at: project }
+  - { who: pii-readers, role: roles/bigquery.dataViewer, at: "dataset:raw_ec" }
+  - { who: pii-readers, role: roles/bigquery.dataViewer, at: "dataset:pii" }
+  - { who: pii-readers, role: roles/datacatalog.categoryFineGrainedReader, at: "policytag:pii-high" }
+  # 基盤の担当
+  - { who: data-engineers, role: roles/bigquery.user, at: project }
+  - { who: data-engineers, role: roles/bigquery.dataEditor, at: "dataset:share" }

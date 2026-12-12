@@ -127,12 +127,13 @@ movie/
 | システム開発 | Node.js・Next.js・NestJS・Nuxt・Laravel・Django・FastAPI・Ruby on Rails・Spring Boot・ASP.NET Core・Go・Rust |
 | モバイルアプリ | React Native・Flutter・Kotlin Multiplatform・.NET MAUI・Jetpack Compose・Ionic・Capacitor・LINE ミニアプリ・PWA |
 | AI | transformers.js・tesseract.js・TypeScript・scikit-learn・LightGBM・PyTorch・YOLO・Hugging Face・LangGraph・OR-Tools・Prophet・GiNZA・MLflow |
+| データ基盤 | BigQuery・Cloud Run・Dataform・Google Apps Script・FileMaker 連携・Claude Code |
 
 - **表示と並び**：動画のない分野・スタックは出しません。スタックは動画の多い順に並べ、同じ数なら `STACKS` の順（言語ごとにまとめた順）です。
 - **スタックを増やすとき**：`STACKS` に 1 行足します。書くのはキー・分野・名前・小さく添える言語など・点の色です。`stack` の型はキーの一覧なので、書き間違えると型チェックで止まります。
 - **URL**：`/?field=system#special`（分野）や `/?stack=laravel#special`（スタック。分野も決まる）で開くと、その絞り込みの状態になります。選び直すと URL も書き換わります（履歴は増やしません）。今はないキーは無視して、URL から消します。
 - **レイアウト**（`components/home/VideoFilter.tsx`、`home.css` の `.vfilter`）
-  - **1 段目**：分野のボタン 5 つ（すべて＋4 分野）。それぞれに件数と主なスタックを出します。幅 1100px 以下では件数を名前の下に移し、900px 以下ではアイコンを省きます。
+  - **1 段目**：分野のボタン 6 つ（すべて＋5 分野）。それぞれに件数と主なスタックを出します。幅 1100px 以下では件数を名前の下に移し、900px 以下ではアイコンを省きます。
   - **2 段目**：スタックのチップ。「すべて」のときは全スタックを、分野ごとの見出しをつけて並べます。見出しは最初のチップと一緒に折り返すので、行末に取り残されません。
   - **スタックが増えたとき**：広い画面では 2 行までにして、残りを「すべて表示 +N」にたたみます。たたむ位置は表示の前に計測し、幅が変わったときとフォントを読み込んだときに測り直します。選んだスタックがたたまれる位置にあるときは、自動で開きます。
   - **幅 760px 以下**：各段を 1 行の横スクロールにします。スナップで止まり、続きがある側はフェードし、選んだチップは見える位置まで送ります。
@@ -172,7 +173,9 @@ movie/
 | Flutter・Jetpack Compose・Compose Multiplatform の画面 | モバイルの 5 本 | **本物** | 実際のコードから描いた画面のスクリーンショット（Flutter の Web 版をヘッドレス Chrome で操作・Paparazzi（layoutlib）・Compose のデスクトップのテスト実行）。Paparazzi の画面の間のタップとスキャナーは再現 |
 | エミュレーターの枠・端末への出力・LINE の画面・ネイティブのシェル | 第 2 弾のモバイルの 10 本 | 再現 | この PC には Android のエミュレーターと iOS の環境がないため。Capacitor・Ionic・MAUI のネイティブのシェルは動かさず、同じコードの Web の部分を実際に動かした |
 | Python の AI（学習・評価・最適化・予測・言語処理・ローカル LLM） | 第 2 弾の AI の 10 本 | **本物** | scikit-learn・LightGBM・PyTorch・YOLO・Hugging Face Transformers・GiNZA・OR-Tools・Prophet・MLflow・llama.cpp を CPU で実際に動かした数字と出力。画像・ログ・取引などのデータは合成（各 docs に作り方） |
-| Windows 11・Chrome の枠（タブ・アドレスバー） | 全 90 本 | 再現 | アプリの画面のため取り込めません。アイコン・マウスポインター・ファビコンは本物（下表） |
+| データ基盤のコード・SQL・テスト・ターミナルの出力 | データ基盤の 10 本 | **本物** | Python・BigQuery の SQL・Dataform の SQLX・Apps Script を作業フォルダーで実際に動かした結果。BigQuery の SQL は自作のローカルの検証環境（`tools/bq_local.py`：sqlglot で DuckDB に変換。分割・クラスタ・dry run の読み取り量・`INFORMATION_SCHEMA.JOBS` も同じ規則で）で実行 |
+| Google Cloud のコンソール・Apps Script・スプレッドシート・Gmail・GitHub Actions・Claude Code の画面 | データ基盤の 10 本 | 再現 | ログインが必要なため（Claude Code も動かしていません）。ロゴとタブのファビコンは本物（`public/shared/gcp/`・`gws/`・`gh/`）。コンソールに出るテーブル・スキーマ・クエリの結果は、ローカルで実際に作ったもの |
+| Windows 11・Chrome の枠（タブ・アドレスバー） | 全 100 本 | 再現 | アプリの画面のため取り込めません。アイコン・マウスポインター・ファビコンは本物（下表） |
 
 ログインが必要な画面（Shopify・makeshop の管理画面、STUDIO・Wix のエディタ、Figma、Google のツール）も、各サービスにご自身のアカウントでログインした状態であれば、同じ方法で本物を取り込めます。
 
@@ -203,6 +206,7 @@ movie/
 | Né（ネ）オーベルジュ Web サイト制作（`ne-auberge`） | `/watch/ne-auberge` | 5:50 | 2026/11/01 15:36〜 |
 | 食品卸の在庫・発注管理システムの開発（発注点・賞味期限の引当）（`sys-inventory-order`） | `/watch/sys-inventory-order` | 8:18 | 2026/11/01 17:00〜（途中でカット） |
 | 安否確認アプリの開発（地震情報で自動配信・回答の集計・未回答者への再通知）（`app-safety-check`） | `/watch/app-safety-check` | 8:01 | 2026/11/01 20:40〜（途中でカット） |
+| 業務データを集める BigQuery のデータ基盤（パーティション分割・クラスタリング・費用の見積もり）（`data-bq-dwh`） | `/watch/data-bq-dwh` | 7:13 | 2026/11/02 07:00〜（途中でカット） |
 | 日清食品グループ オンラインストア makeshop から Shopify への移行（`nissin-store`） | `/watch/nissin-store` | 7:40 | 2026/11/02 10:12〜 |
 | 賃貸管理の退去精算システムの開発（日割り家賃・原状回復の負担割合・敷金精算）（`sys-rent-settlement`） | `/watch/sys-rent-settlement` | 8:11 | 2026/11/02 10:30〜（途中でカット） |
 | Stand by Beauty Clinic 12-1月限定キャンペーンのランディングページ制作（`wp-stand-by-lp`） | `/watch/wp-stand-by-lp` | 6:17 | 2026/11/02 13:30〜（途中でカット） |
@@ -214,6 +218,7 @@ movie/
 | 社内ナレッジ RAG チャットボットの開発（就業規則・業務マニュアル）（`ai-rag-knowledge`） | `/watch/ai-rag-knowledge` | 8:44 | 2026/11/03 15:00〜（途中でカット） |
 | フランチャイズ本部と加盟店の売上報告システムの開発（マルチテナント・権限・ロイヤリティ）（`sys-franchise-report`） | `/watch/sys-franchise-report` | 8:25 | 2026/11/03 16:50〜（途中でカット） |
 | 介護事業所の勤怠・給与計算システムの開発（時間外・深夜・36 協定）（`sys-attendance-payroll`） | `/watch/sys-attendance-payroll` | 7:48 | 2026/11/03 19:30〜（途中でカット） |
+| Cloud Run ジョブと Cloud Scheduler で毎朝動く Python のデータ連携（再実行しても二重にならない・失敗の記録と通知）（`data-etl-cloudrun`） | `/watch/data-etl-cloudrun` | 7:16 | 2026/11/04 07:00〜（途中でカット） |
 | 仁秀 NINSHU WooCommerce による EC サイト構築（`wp-ninshu-woocommerce`） | `/watch/wp-ninshu-woocommerce` | 9:06 | 2026/11/04 10:05〜 |
 | 図書館の予約・貸出システムの開発（予約の順番・取り置き・延滞）（`sys-library-reserve`） | `/watch/sys-library-reserve` | 7:52 | 2026/11/04 10:20〜（途中でカット） |
 | GREEN BASE テーマ選定とメタフィールドによる商品ページのカスタマイズ（`green-base`） | `/watch/green-base` | 6:14 | 2026/11/04 13:40〜 |
@@ -226,12 +231,14 @@ movie/
 | 京橋ウェルネスクリニック・かとう歯科 お問い合わせフォームの構築（`wp-clinic-contact-form`） | `/watch/wp-clinic-contact-form` | 6:12 | 2026/11/05 14:10〜（途中でカット） |
 | BtoB 請求・入金消込システムの開発（全銀フォーマットの取込と自動消込）（`sys-invoice-reconcile`） | `/watch/sys-invoice-reconcile` | 8:26 | 2026/11/05 16:30〜（途中でカット） |
 | 商品レビューの観点別分析 AI の開発（日本語 BERT の追加学習・観点ごとの評価）（`ai-review-analysis`） | `/watch/ai-review-analysis` | 8:18 | 2026/11/05 18:30〜（途中でカット） |
+| SQL の名寄せと顧客の KPI モデル（共通の顧客 ID・表記ゆれを整える中間層）（`data-sql-modeling`） | `/watch/data-sql-modeling` | 7:16 | 2026/11/05 20:40〜（途中でカット） |
 | 金属加工工場の生産計画システムの開発（設備の負荷・段取り・納期回答）（`sys-production-schedule`） | `/watch/sys-production-schedule` | 8:29 | 2026/11/06 07:00〜（途中でカット） |
 | 小山弓具 公式オンラインショップ EC-CUBE 4 既存 EC サイトの機能改修（受注生産・在庫の表示と送料無料の条件）（`ec-koyama-kyugu`） | `/watch/ec-koyama-kyugu` | 7:50 | 2026/11/06 10:14〜 |
 | クックパッド株式会社 WordPress おしらせ（ブログ・オウンドメディア）の構築（`wp-cookpad-media`） | `/watch/wp-cookpad-media` | 7:16 | 2026/11/06 13:12〜（途中でカット） |
 | 商店街の共通ポイントカードアプリの開発（ポイント台帳・同時利用・月末精算）（`app-point-card`） | `/watch/app-point-card` | 7:44 | 2026/11/06 15:00〜（途中でカット） |
 | 美術館の音声ガイド PWA の開発（オフライン再生・多言語・更新の配信）（`app-museum-guide`） | `/watch/app-museum-guide` | 8:28 | 2026/11/06 16:55〜（途中でカット） |
 | コールセンター通話の文字起こし・要約・感情分析の開発（`ai-call-summary`） | `/watch/ai-call-summary` | 8:11 | 2026/11/06 19:30〜（途中でカット） |
+| 最小権限のサービスアカウントと個人情報の列の制限（IAM・Secret Manager・ポリシータグ）（`data-access-pii`） | `/watch/data-access-pii` | 7:34 | 2026/11/07 07:00〜（途中でカット） |
 | kachaka Online Store EC-CUBE 4 デザインリニューアル（Twig テンプレート）（`ec-kachaka-store`） | `/watch/ec-kachaka-store` | 7:46 | 2026/11/07 10:06〜 |
 | クルーズ株式会社 WordPress コーポレートサイトの新規制作（`wp-crooz`） | `/watch/wp-crooz` | 6:22 | 2026/11/07 10:39〜 |
 | 観光地のデジタルスタンプラリーの開発（LINE ミニアプリ・位置情報・景品の抽選）（`app-stamp-rally`） | `/watch/app-stamp-rally` | 7:10 | 2026/11/07 10:50〜（途中でカット） |
@@ -241,6 +248,7 @@ movie/
 | イベントチケットの先着販売 API の開発（同時購入・仮押さえ・二重決済の防止）（`sys-ticket-sales`） | `/watch/sys-ticket-sales` | 7:17 | 2026/11/07 21:30〜（途中でカット） |
 | 農作業日誌アプリの開発（圃場ごとの記録・農薬の使用基準チェック・オフライン）（`app-farm-diary`） | `/watch/app-farm-diary` | 7:50 | 2026/11/08 07:30〜（途中でカット） |
 | KANADEMONO for BUSINESS 法人向け見積もり・お問い合わせ機能の開発（`kanademono-business`） | `/watch/kanademono-business` | 8:57 | 2026/11/08 10:30〜 |
+| Claude Code で BigQuery の SQL を書くルールとレビュー（MCP サーバー・CLAUDE.md・実行前のフック）（`data-claude-review`） | `/watch/data-claude-review` | 7:16 | 2026/11/08 10:45〜（途中でカット） |
 | 整体りびるど 既存 WordPress サイトのリニューアル（`wp-ribuild-renewal`） | `/watch/wp-ribuild-renewal` | 7:43 | 2026/11/08 13:32〜 |
 | 水辺荘 WordPress 教育旅行・団体予約・体験プログラムの構築（`wp-mizubeso-groups`） | `/watch/wp-mizubeso-groups` | 6:02 | 2026/11/08 15:20〜（途中でカット） |
 | 建設現場の日報・写真アプリの開発（写真の向き・小黒板の合成・改ざん検知・PDF）（`app-site-report`） | `/watch/app-site-report` | 8:27 | 2026/11/08 18:30〜（途中でカット） |
@@ -251,6 +259,7 @@ movie/
 | Lafayette 公式通販サイト makeshop アパレル EC サイトの構築・カスタマイズ（`makeshop-lafayette`） | `/watch/makeshop-lafayette` | 4:59 | 2026/11/09 15:40〜（途中でカット） |
 | EC サイトのレコメンドの開発（協調フィルタリング＋埋め込み）（`ai-ec-recommend`） | `/watch/ai-ec-recommend` | 8:05 | 2026/11/09 18:30〜（途中でカット） |
 | 旅館の客室在庫・料金の一元管理 API の開発（予約サイト連携・二重予約の防止）（`sys-hotel-inventory`） | `/watch/sys-hotel-inventory` | 8:12 | 2026/11/09 20:00〜（途中でカット） |
+| Apps Script で法人注文メールを受注一覧に取り込み、朝のまとめを送る（Gmail・スプレッドシート・トリガー）（`data-gas-automation`） | `/watch/data-gas-automation` | 7:18 | 2026/11/10 07:00〜（途中でカット） |
 | 呉竹 BtoBオンライン注文サイト EC-CUBE 4 BtoB 機能の構築（承認制の会員登録・掛率の卸価格・発注単位・掛け払い）（`ec-kuretake-btob`） | `/watch/ec-kuretake-btob` | 10:20 | 2026/11/10 10:04〜 |
 | Garage（ガラージ）EC-CUBE 2 帳票・PDF・CSV のカスタマイズ（納品書・出荷 CSV・商品一括登録）（`ec-garage-forms`） | `/watch/ec-garage-forms` | 8:25 | 2026/11/10 10:20〜 |
 | 中古車の買取価格査定 AI の開発（予測区間・単調性の制約・根拠の表示）（`ai-usedcar-price`） | `/watch/ai-usedcar-price` | 7:46 | 2026/11/10 11:55〜（途中でカット） |
@@ -263,6 +272,7 @@ movie/
 | 福岡正信自然農園 WordPress 会員制サイト・ログイン機能（`wp-f-masanobu-members`） | `/watch/wp-f-masanobu-members` | 5:47 | 2026/11/11 13:20〜 |
 | クリニックの順番待ち・呼び出しアプリの開発（待ち時間の目安・不在・つながり直し）（`app-clinic-queue`） | `/watch/app-clinic-queue` | 7:13 | 2026/11/11 15:00〜（途中でカット） |
 | タクシー配車アプリの開発（近い車への順番のオファー・同時承諾の防止・深夜割増）（`app-taxi-dispatch`） | `/watch/app-taxi-dispatch` | 8:40 | 2026/11/11 21:10〜（途中でカット） |
+| FileMaker の見積を BigQuery へ（Data API・ポータルを外部キーを持つ子テーブルに）（`data-filemaker-sync`） | `/watch/data-filemaker-sync` | 8:46 | 2026/11/12 07:00〜（途中でカット） |
 | アジアンリトリート WordPress 予約システムの導入（`wp-asianretreat-booking`） | `/watch/wp-asianretreat-booking` | 5:31 | 2026/11/12 10:12〜（途中でカット） |
 | Kanro POCKeT Shopify と業務システムの連携（`kanro-pocket`） | `/watch/kanro-pocket` | 6:47 | 2026/11/12 11:20〜 |
 | 飲食店のオーダー端末アプリの開発（卓の管理・飲み放題の時間・割り勘）（`app-restaurant-handy`） | `/watch/app-restaurant-handy` | 7:28 | 2026/11/12 11:35〜（途中でカット） |
@@ -281,13 +291,16 @@ movie/
 | カヌチャリゾート WordPress 観光 LP・多言語 AI コンシェルジュ・予約導線の構築（`wp-kanucha-lp`） | `/watch/wp-kanucha-lp` | 8:09 | 2026/11/14 15:30〜（途中でカット） |
 | 習い事スクールの出欠・連絡・月謝アプリの開発（振替の空き・入会月の日割り・既読）（`app-school-manager`） | `/watch/app-school-manager` | 8:48 | 2026/11/14 17:30〜（途中でカット） |
 | 野球のスコアブックアプリの開発（打席の入力・走者の進塁・打率と防御率の自動集計）（`app-baseball-score`） | `/watch/app-baseball-score` | 8:20 | 2026/11/14 18:45〜（途中でカット） |
+| Dataform で SQL の変換を管理（アサーション・増分テーブル・GitHub Actions の CI）（`data-dataform`） | `/watch/data-dataform` | 7:11 | 2026/11/14 19:55〜（途中でカット） |
+| データ品質の監視（件数・重複・NULL・到着の遅れ・クエリの費用）（`data-quality-watch`） | `/watch/data-quality-watch` | 7:10 | 2026/11/15 07:10〜（途中でカット） |
 | 販促品直ナビ EC-CUBE 4 サーバー・セキュリティ・保守（健康診断・管理画面の防御・バックアップ・セキュリティパッチ）（`ec-chokunavi-maintenance`） | `/watch/ec-chokunavi-maintenance` | 9:36 | 2026/11/15 10:02〜 |
 | マンション管理組合アプリの開発（総会の電子投票・議決権の集計・施設予約）（`app-condo-vote`） | `/watch/app-condo-vote` | 7:16 | 2026/11/15 11:25〜（途中でカット） |
 | 有限会社長谷川興業 STUDIO 企業サイトの制作・リニューアル（`studio-ponpuya`） | `/watch/studio-ponpuya` | 5:03 | 2026/11/15 13:30〜 |
 | 問い合わせメールの自動分類・返信下書きの開発（`ai-mail-triage`） | `/watch/ai-mail-triage` | 7:32 | 2026/11/15 15:00〜（途中でカット） |
 | 後払い審査モデルの運用基盤の開発（MLflow・ドリフト監視・段階的な切り替え）（`ai-credit-mlops`） | `/watch/ai-credit-mlops` | 8:25 | 2026/11/15 16:40〜（途中でカット） |
+| 取引先ファイルのイベント駆動の取り込み（Cloud Storage → Cloud Run・スキーマの検証・隔離と再処理）（`data-gcs-ingest`） | `/watch/data-gcs-ingest` | 7:30 | 2026/11/15 19:10〜（途中でカット） |
 
-合計 90 本・約 682 分（一覧ページの「総収録時間」）。長さとチャプター時刻は `generated/timeline.json`（`npm run timeline`）。
+合計 100 本・約 757 分（一覧ページの「総収録時間」）。長さとチャプター時刻は `generated/timeline.json`（`npm run timeline`）。
 
 ### Shopify の動画（6 本）
 
@@ -455,6 +468,29 @@ movie/
 - **再現**：エミュレーターの枠と OS の部品、`flutter run` などの端末への出力、LINE・ブラウザーの外側の部品、端末側の操作（カメラ・スキャナー・機内モード）、Paparazzi の画面の間のタップ。iOS ネイティブ（SwiftUI）はこの PC（Windows）ではビルドできないため対象外にしました。
 - **データ**：会社・店・人・データはすべて架空・合成です（作り方は各 docs に記載）。名前は Web で検索して実在しないことを確かめました。合成データは、結果を良く見せるためには調整していません。
 - **日付**：画面上の日付は 2026/11/01〜11/15 で、同じ日のほかの動画と時間帯が重ならないように確認しています（途中のカットを含めた開始から終了まで）。どこまでが本物かは各動画の `docs/videos/<id>.md` にあります。
+
+### データ基盤の動画（自主開発・10 本・2026-12-12 追加）
+
+架空の生活雑貨チェーン「みほん生活館」（店舗 12・オンラインストア）の **データ基盤** を作る自主開発のプロジェクトです（BigQuery・Cloud Run・Cloud Storage・Dataform・Google Apps Script・FileMaker 連携・Claude Code）。1 本ずつ業務を選び、7〜9 分で **核心の部分を実際に開発して動かし、テストと実行で見つけた 3 つのミスを直すところ** を収録しています。一覧ページでは分野「データ基盤」→ スタックで絞り込めます（「動画の分類と絞り込み」）。
+
+| 区分：業務 | 動画（id） | 開発して動かしたもの | 本物と再現 |
+| --- | --- | --- | --- |
+| データ基盤：業務データの DWH | MIHON DWH DEMO（`data-bq-dwh`） | 基幹（MySQL）のダンプを CSV にして BigQuery へ読み込む Python のローダー、売上日で分割・店舗と商品でクラスタ化した集計テーブル（パーティション フィルタ必須）、レポートのクエリの dry run と費用の見積もり、基幹の日次締めとの突き合わせテスト。直したミス：MySQL のゼロ日付・時刻の帯のない DATETIME（9,487 件の日 × 店舗が合わない）・分割の列を関数で包んだ絞り込み | コード・テスト・SQL の結果は本物（ローカルの検証環境）。BigQuery Studio は再現 |
+| データ基盤：毎朝のデータ連携 | MIHON ETL DEMO（`data-etl-cloudrun`） | 毎朝 5:30 に Cloud Scheduler が起動する Cloud Run ジョブ（Python）：EC 基盤の API の前日の受注と、物流会社が AWS の S3 に置く配送状況を BigQuery へ。実行ログのテーブルと失敗の通知（Slack の Webhook）。直したミス：ページ送りの最後のページの取りこぼし・再実行で二重の取り込み・ファイルがない日の「成功のふり」 | コード・テスト・出力は本物（S3 は moto、API と Slack はローカルのモック）。Cloud Run・Scheduler のコンソールは再現 |
+| データ基盤：顧客の名寄せと KPI | MIHON CUSTOMER DEMO（`data-sql-modeling`） | EC の会員と店舗の会員カードを共通の顧客 ID にまとめる SQL（型と書き方をそろえる stg の層 → 名寄せ → 月次の顧客の KPI）。直したミス：古いレジの発行日の書式・半角カナや全角の電話番号の表記ゆれ・名寄せの表との結合による二重計上 | SQL とテストの結果は本物（ローカルの検証環境）。BigQuery Studio は再現 |
+| データ基盤：権限と個人情報 | MIHON PLATFORM DEMO（`data-access-pii`） | 権限（誰に・どこで・どのロールを）・ポリシータグ・分析用のテーブルの SQL をリポジトリで管理し、確かめるツールとテスト。最小権限のサービスアカウント、Secret Manager、個人情報の列の制限と分析用の鍵。直したミス：取り込みに付けた管理者ロール・コードに書いたパスワード（detect-secrets で検出）・メールアドレスの SHA-256 の鍵（再識別できる） | ツールとテストの出力は本物。IAM・Secret Manager・BigQuery Studio のコンソールは再現 |
+| データ基盤：AI と書く SQL のレビュー | MIHON ANALYTICS DEMO（`data-claude-review`） | Claude Code と SQL を書くリポジトリの仕組み：`CLAUDE.md` のルール、BigQuery を調べる自作の MCP サーバー（読み取り専用）、`.claude/settings.json` の許可と禁止、実行前のフック（dry run で確かめる）、レビューのスクリプト。直したミス：書き込める MCP サーバー・文字だけを見るフック・AI の書いた SQL の二重計上 | MCP サーバー・フック・テスト・レビューの出力は本物。**Claude Code の画面と返答は再現**（動かしていません） |
+| データ基盤：Gmail とスプレッドシートの自動化 | MIHON GAS DEMO（`data-gas-automation`） | Apps Script：Gmail の「受注」ラベルの法人注文メールをスプレッドシートの受注一覧へ（10 分おき）、取り込み漏れの突き合わせ、毎朝のまとめのメール、時間主導型トリガー。直したミス：既読のメールの取り込み漏れ・タイムゾーン・全角の数字の数量 | コードはローカルで Gmail・スプレッドシートの代わりを相手に実際に動かした結果。Apps Script・スプレッドシート・Gmail の画面は再現 |
+| データ基盤：FileMaker から BigQuery へ | MIHON FM SYNC DEMO（`data-filemaker-sync`） | FileMaker の Data API のクライアント（ログイン・ページ送り・ログアウト）と取り込み：取引先・見積と、見積の画面のポータル「明細」を外部キーを持つ子テーブルに。取り込み後の件数・外部キー・金額の確認。直したミス：ポータルの行は 50 行まで・日付の形式・トークンの期限 | 相手は Claris の公開ガイドどおりに作った開発用の代わり（FileMaker Server は使っていません）。BigQuery Studio は再現 |
+| データ基盤：SQL の変換処理の管理 | MIHON DATAFORM DEMO（`data-dataform`） | Dataform の SQLX：ソースの宣言 → 1 注文 1 行のビュー → 増分のテーブル → 日別の KPI。件数・重複・必須の列のアサーション、GitHub Actions の CI（コンパイルと、空の raw に対して全部を作るテスト）。直したミス：注文の重複で止まらない KPI・増分のテーブルの重複・コンパイルだけの CI | Dataform CLI の出力と SQL の結果は本物（ローカルの検証環境）。GitHub Actions と BigQuery Studio の画面は再現（CI のログは同じコマンドをローカルで実行した出力） |
+| データ基盤：データ品質と費用の監視 | MIHON DQ WATCH DEMO（`data-quality-watch`） | テーブルごとの到着・件数（ふだんと比べて）・重複・NULL のチェックと結果のテーブル、`INFORMATION_SCHEMA.JOBS` から利用者・ダッシュボードごとのクエリの費用、しきい値を超えたときの通知、過去の日付で誤報を数えるバックテスト。直したミス：週末の誤報・UTC の CURRENT_DATE()・親のスクリプトの行の二重計上 | チェック・費用・通知の出力は本物（通知はローカルの受け口へ。Slack には送っていません）。BigQuery Studio は再現 |
+| データ基盤：取引先ファイルの取り込み | MIHON SUPPLIER INGEST DEMO（`data-gcs-ingest`） | Cloud Storage への到着 → Eventarc → Cloud Run 関数（functions-framework）のイベント駆動の取り込み：スキーマ（列・型・形式）と照らして不正な行を隔離用のテーブルへ、原因を直したあとの再処理。直したミス：1 行の誤りでファイル全体が入らない・Shift_JIS のファイル・同じイベントが 2 回届くと 2 回入る | 関数・取り込み・再処理の出力は本物（Cloud Storage と Eventarc はローカルの代わりで、CloudEvent を同じ形で送る）。BigQuery Studio は再現 |
+
+- **本物**：コード・SQL・テスト・ターミナルの出力は、すべて作業フォルダー（`../movie-work/<id>/`）で実際に動かした結果です（`tools/snapshots/<id>/` で記録して再生）。Python は `../movie-work/toolchains/` の Python 3.12（uv）です。
+- **Google Cloud について**：この PC には Google Cloud のアカウントがないため、BigQuery の SQL は自作の `tools/bq_local.py`（BigQuery の方言を sqlglot で DuckDB に変換。分割・クラスタ・パーティション フィルタ必須・dry run の読み取り量・`INFORMATION_SCHEMA.JOBS` も BigQuery と同じ規則で扱う）で実行しています。Cloud Run・Scheduler・Eventarc・Secret Manager などの本番の構成は、各プロジェクトの README と設定ファイルに書いた設計で、動画の中ではデプロイしていません。
+- **再現**：Google Cloud のコンソール・Apps Script・スプレッドシート・Gmail・GitHub Actions・Claude Code の画面（ログインが必要なため。ロゴとタブのファビコンは本物）。コンソールに出るテーブル・スキーマ・クエリの結果は、ローカルで実際に作ったものです。
+- **データ**：会社・店・人・データはすべて架空・合成です（作り方は各 docs に記載）。「みほん生活館」という名前は Web で検索して、同じ名前の実在の会社・店がないことを確かめました。
+- **日付**：画面上の日付は 2026/11/02〜11/15 で、同じ日のほかの動画と時間帯が重ならないように確認しています（途中のカットを含めた開始から終了まで）。どこまでが本物かは各動画の `docs/videos/<id>.md` にあります。
 
 ### 掲載中のサイト（一般・デモ）
 

@@ -1,0 +1,5 @@
+# 個人情報の列（データの分類）。tools/check_access.py が、スキーマにポリシータグがあるかを確かめる
+pii-high:
+  - raw_ec.members.name_kana
+  - raw_ec.members.email
+  - raw_ec.members.phone

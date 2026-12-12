@@ -1,0 +1,32 @@
+# データ品質のチェック（Cloud Run ジョブ mihon-dq-watch を Cloud Scheduler が毎朝 7:00 に起動）
+# 結果は ops.dq_results に 1 チェック 1 行。失敗としきい値を超えた費用は Slack の #data-alerts へ
+project: mihon-dwh-dev
+
+# 確かめる日：前日（日本時間）
+day: DATE_SUB(CURRENT_DATE("Asia/Tokyo"), INTERVAL 1 DAY)
+
+tables:
+  raw_ec.orders:              # 受注（取り込み mihon-etl-daily が毎朝 5:30 に前日の分を入れる）
+    date: DATE(ordered_at, "Asia/Tokyo")
+    volume: 0.3               # 件数：基準から ±30% まで
+    unique: [order_id]
+    not_null: [order_id, ordered_at, amount]
+  raw_carrier.shipments:      # 配送状況（物流会社の S3 から、同じ取り込みで）
+    date: ship_date
+    volume: 0.3
+    unique: [shipment_id]
+    not_null: [order_id, status]
+  marts.kpi_daily_sales:      # 日別の売上（Dataform が毎朝 6:00 に作る）
+    date: order_date
+    unique: [order_date]
+
+cost:
+  days: 7                     # 表に出す日数
+  limit_gib_per_day: 100      # 利用者（サービスアカウント）ごと・1 日あたり。確かめる日の分が超えたら通知
+  usd_per_tib: 6.25           # オンデマンドの単価の例。ロケーションと契約で違うので、請求の明細の値に合わせる
+  names:                      # ダッシュボードは、データソースごとにサービスアカウントを分けている
+    etl-runner@mihon-dwh-dev.iam.gserviceaccount.com: 日次の取り込み
+    dataform-runner@mihon-dwh-dev.iam.gserviceaccount.com: Dataform
+    dq-watch@mihon-dwh-dev.iam.gserviceaccount.com: 品質チェック
+    looker-promo@mihon-dwh-dev.iam.gserviceaccount.com: 販促ダッシュボード
+    looker-exec@mihon-dwh-dev.iam.gserviceaccount.com: 経営ダッシュボード

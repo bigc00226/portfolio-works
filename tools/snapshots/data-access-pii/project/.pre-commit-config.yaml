@@ -1,0 +1,9 @@
+# コミットの前に秘密の値（パスワード・鍵）が入っていないか確かめる（detect-secrets）
+repos:
+  - repo: local
+    hooks:
+      - id: detect-secrets
+        name: Detect secrets
+        entry: detect-secrets-hook --baseline .secrets.baseline
+        language: system
+        exclude: ^(seed/|\.secrets\.baseline$)
