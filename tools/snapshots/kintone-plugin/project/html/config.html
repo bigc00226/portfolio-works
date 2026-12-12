@@ -1,0 +1,38 @@
+<section class="settings">
+  <h2 class="settings-heading">使うフィールド</h2>
+  <p class="kintoneplugin-desc">このアプリの日付とドロップダウンのフィールドから選びます。</p>
+  <form class="js-submit-settings">
+    <div class="kintoneplugin-row">
+      <div class="kintoneplugin-label">受付日<span class="kintoneplugin-require">*</span></div>
+      <div class="kintoneplugin-select-outer">
+        <div class="kintoneplugin-select"><select class="js-received" required><option value="">選んでください</option></select></div>
+      </div>
+    </div>
+    <div class="kintoneplugin-row">
+      <div class="kintoneplugin-label">緊急度<span class="kintoneplugin-require">*</span></div>
+      <div class="kintoneplugin-select-outer">
+        <div class="kintoneplugin-select"><select class="js-urgency" required><option value="">選んでください</option></select></div>
+      </div>
+    </div>
+    <div class="kintoneplugin-row">
+      <div class="kintoneplugin-label">対応期限（ここに入れる）<span class="kintoneplugin-require">*</span></div>
+      <div class="kintoneplugin-select-outer">
+        <div class="kintoneplugin-select"><select class="js-due" required><option value="">選んでください</option></select></div>
+      </div>
+    </div>
+    <div class="kintoneplugin-row">
+      <div class="kintoneplugin-label">緊急度ごとの営業日数</div>
+      <div class="kintoneplugin-desc">受付日の次の営業日から数えます（1 なら次の営業日）。</div>
+      <table class="days"><tbody class="js-days"></tbody></table>
+    </div>
+    <div class="kintoneplugin-row">
+      <div class="kintoneplugin-label">会社の休業日</div>
+      <div class="kintoneplugin-desc">1 行に 1 日（2026-12-29）か、期間（2026-12-29〜2027-01-03）。</div>
+      <textarea class="js-closed closed-days" rows="4"></textarea>
+    </div>
+    <p class="kintoneplugin-row">
+      <button type="button" class="js-cancel-button kintoneplugin-button-dialog-cancel">キャンセル</button>
+      <button class="kintoneplugin-button-dialog-ok">保存する</button>
+    </p>
+  </form>
+</section>

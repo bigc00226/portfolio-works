@@ -1,0 +1,22 @@
+{
+  "name": "anken-customize",
+  "version": "1.0.0",
+  "private": true,
+  "description": "案件管理アプリ（見積）の JavaScript カスタマイズ",
+  "scripts": {
+    "kintone": "node ../kintone-local/server.js --data dev-data",
+    "seed": "node devtools/seed.mjs",
+    "typegen": "node --env-file=.env node_modules/@kintone/dts-gen/dist/index.js --app-id 12 --type-name Anken -o src/types/anken.d.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "esbuild src/desktop.ts --bundle --format=iife --target=es2020 --outfile=dist/desktop.js",
+    "deploy": "npm run build && node --env-file=.env node_modules/@kintone/cli/cli.js customize apply --app 12 --input customize-manifest.json --yes"
+  },
+  "devDependencies": {
+    "@kintone/cli": "1.22.6",
+    "@kintone/dts-gen": "10.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

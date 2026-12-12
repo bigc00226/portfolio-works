@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+dev-data/records/
+dev-data/files/
+dev-data/plugins/

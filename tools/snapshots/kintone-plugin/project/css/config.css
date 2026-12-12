@@ -1,0 +1,20 @@
+.settings-heading {
+  padding: 1em 0;
+}
+
+.days .kintoneplugin-input-text {
+  width: 6em;
+  color: #333;
+}
+
+.days td {
+  padding: 4px 16px 4px 0;
+}
+
+.closed-days {
+  width: 20em;
+  padding: 8px;
+  border: 1px solid #e3e7e8;
+  box-shadow: 1px 1px 1px #f5f5f5 inset;
+  font: inherit;
+}

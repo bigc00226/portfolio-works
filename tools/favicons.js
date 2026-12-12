@@ -22,10 +22,15 @@
  *                 the console itself needs a login, so its screens are reconstructions — checked 2026-12-12)
  *   apps-script.png  Apps Script (the product logo Google publishes at gstatic.com/images/branding/product)
  *   sheets.ico    Google Sheets (docs.google.com/spreadsheets declares ssl.gstatic.com/docs/spreadsheets/favicon3.ico)
+ *   kintone.ico   kintone (the kintone help site jp.kintone.help declares /k/kintone/img/kintone_favicon.ico — the same icon
+ *                 as kintone's own screens; kintone needs a login, so the videos' kintone is the self-made stand-in
+ *                 tools/kintone-local with a reconstructed look — checked 2026-12-13)
  * They are kept in their own formats (they are drawn at 16 px, as Chrome draws them).
  *
  * logos/: shopify.svg (shopify.com header), makeshop.svg (console.makeshop.jp login), studio.svg (app.studio.design login),
- *         wix.svg (the inline logo of the ja.wix.com header), gcloud.svg (the "Google Cloud" wordmark of cloud.google.com's docs header)
+ *         wix.svg (the inline logo of the ja.wix.com header), gcloud.svg (the "Google Cloud" wordmark of cloud.google.com's docs header),
+ *         kintone.svg (the header logo of the kintone help site jp.kintone.help — its cloud yellow; kintone's yellow header
+ *         draws the cloud black, tools/kintone-local/ui/logo.svg)
  */
 const fs = require('fs');
 const path = require('path');
@@ -48,6 +53,7 @@ const SOURCES = {
   'gcloud.ico': { url: 'https://www.gstatic.com/cgc/supercloud_favicon.ico' },
   'apps-script.png': { url: 'https://www.gstatic.com/images/branding/product/2x/apps_script_48dp.png' },
   'sheets.ico': { url: 'https://ssl.gstatic.com/docs/spreadsheets/favicon3.ico' },
+  'kintone.ico': { url: 'https://jp.kintone.help/k/kintone/img/kintone_favicon.ico' },
   // wp-admin / wp-login.php of a site without a site icon (WordPress core: wp-includes/images, GPL)
   'wordpress.png': { url: 'https://raw.githubusercontent.com/WordPress/wordpress-develop/trunk/src/wp-includes/images/w-logo-blue-white-bg.png' },
   'sveltia.svg': {
@@ -60,6 +66,7 @@ const SOURCES = {
   },
 };
 const LOGOS = {
+  'kintone.svg': { url: 'https://jp.kintone.help/k/kintone/img/img_logo_kintone_head.svg' },
   'gcloud.svg': { url: 'https://www.gstatic.com/devrel-devsite/prod/v232d6f776a9644ee3096ba254fe535cb5225e90d24b04a7f40f8213a9d757ea9/clouddocs/images/lockup_full_color.svg' },
   'shopify.svg': { url: 'https://cdn.shopify.com/b/shopify-brochure2-assets/d9340911ca8c679b148dd4a205ad2ffa.svg' },
   'makeshop.svg': { url: 'https://console.makeshop.jp/assets/ms-logo-typeC-DPo78kJ5.svg' },

@@ -1,0 +1,12 @@
+{
+  "app": "12",
+  "scope": "ALL",
+  "desktop": {
+    "js": ["dist/desktop.js"],
+    "css": ["css/desktop.css"]
+  },
+  "mobile": {
+    "js": [],
+    "css": []
+  }
+}

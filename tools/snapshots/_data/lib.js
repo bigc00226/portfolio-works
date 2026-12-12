@@ -3,7 +3,8 @@
  *
  *   const L = require('../_data/lib');
  *   const ST = L.stages(path.join(__dirname, 'project'), VARIANTS)   → ST.text(p, stage), ST.files(), ST.apply(stage, work)
- *   const run = L.runner({ work, shown: 'C:\\dev\\name', env })      → run.cmd(key, hhmm, exe, args, { ok }) …, run.write(videoId)
+ *   const run = L.runner({ work, shown: 'C:\\dev\\name', env, dropEnv })  → run.cmd(key, hhmm, exe, args, { ok }) …, run.write(videoId)
+ *     (dropEnv: a RegExp of variables not passed to the commands)
  *   L.buildFiles(videoId, ST, { holes, want, typed, openDirs, extra })
  *
  * VARIANTS: file → [[fix, finished text, as first written], …] — a later fix is undone first (as in the earlier videos).
@@ -114,7 +115,9 @@ function runner(o) {
   function proc(exe, args, po = {}) {
     return new Promise((resolve) => {
       const t0 = Date.now();
-      const p = spawn(exe, args, { cwd: po.cwd || WORK, env: { ...process.env, ...o.env, ...po.env }, shell: !!po.shell, windowsHide: true });
+      const envAll = { ...process.env, ...o.env, ...po.env };
+      if (o.dropEnv) for (const k of Object.keys(envAll)) if (o.dropEnv.test(k)) delete envAll[k];
+      const p = spawn(exe, args, { cwd: po.cwd || WORK, env: envAll, shell: !!po.shell, windowsHide: true });
       let buf = '';
       p.stdout.on('data', (d) => (buf += d));
       p.stderr.on('data', (d) => (buf += d));

@@ -29,7 +29,7 @@ export const STACKS = [
   { key: 'studio', field: 'web', label: 'STUDIO', color: '#94a3b8' },
   { key: 'wix', field: 'web', label: 'Wix', color: '#38bdf8' },
   { key: 'astro', field: 'web', label: 'Astro', sub: 'Figma', color: '#ff7e5f' },
-  // システム開発 — by language: TypeScript, PHP, Python, Ruby, Java, C#, Go, Rust
+  // システム開発 — by language: TypeScript, PHP, Python, Ruby, Java, C#, Go, Rust; then kintone (business apps on JavaScript)
   { key: 'nodejs', field: 'system', label: 'Node.js', sub: 'TypeScript', color: '#6cc24a' },
   { key: 'nextjs', field: 'system', label: 'Next.js', sub: 'TypeScript', color: '#a1a1aa' },
   { key: 'nestjs', field: 'system', label: 'NestJS', sub: 'TypeScript', color: '#ea2845' },
@@ -42,6 +42,7 @@ export const STACKS = [
   { key: 'aspnet', field: 'system', label: 'ASP.NET Core', sub: 'C#', color: '#9b7cf0' },
   { key: 'go', field: 'system', label: 'Go', color: '#00add8' },
   { key: 'rust', field: 'system', label: 'Rust', color: '#f08d49' },
+  { key: 'kintone', field: 'system', label: 'kintone', sub: 'JavaScript', color: '#e5a800' },
   // モバイルアプリ — cross-platform, Android native, web-based
   { key: 'react-native', field: 'mobile', label: 'React Native', sub: 'Expo', color: '#61dafb' },
   { key: 'flutter', field: 'mobile', label: 'Flutter', sub: 'Dart', color: '#54c5f8' },

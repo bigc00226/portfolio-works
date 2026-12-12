@@ -1,0 +1,3 @@
+/* kintone-* videos: the kintone stand-in's screens in the browser tab (laid out at 1600 px and scaled, like the kit's store frame) */
+.kt-box { background: #ffffff; }
+.br-page[data-page="kintone"] { background: #ffffff; }

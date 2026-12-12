@@ -124,7 +124,7 @@ movie/
 | 分野 | スタック |
 | --- | --- |
 | ウェブ制作 | WordPress・EC-CUBE・Shopify・makeshop・STUDIO・Wix・Astro |
-| システム開発 | Node.js・Next.js・NestJS・Nuxt・Laravel・Django・FastAPI・Ruby on Rails・Spring Boot・ASP.NET Core・Go・Rust |
+| システム開発 | Node.js・Next.js・NestJS・Nuxt・Laravel・Django・FastAPI・Ruby on Rails・Spring Boot・ASP.NET Core・Go・Rust・kintone |
 | モバイルアプリ | React Native・Flutter・Kotlin Multiplatform・.NET MAUI・Jetpack Compose・Ionic・Capacitor・LINE ミニアプリ・PWA |
 | AI | transformers.js・tesseract.js・TypeScript・scikit-learn・LightGBM・PyTorch・YOLO・Hugging Face・LangGraph・OR-Tools・Prophet・GiNZA・MLflow |
 | データ基盤 | BigQuery・Cloud Run・Dataform・Google Apps Script・FileMaker 連携・Claude Code |
@@ -175,7 +175,9 @@ movie/
 | Python の AI（学習・評価・最適化・予測・言語処理・ローカル LLM） | 第 2 弾の AI の 10 本 | **本物** | scikit-learn・LightGBM・PyTorch・YOLO・Hugging Face Transformers・GiNZA・OR-Tools・Prophet・MLflow・llama.cpp を CPU で実際に動かした数字と出力。画像・ログ・取引などのデータは合成（各 docs に作り方） |
 | データ基盤のコード・SQL・テスト・ターミナルの出力 | データ基盤の 10 本 | **本物** | Python・BigQuery の SQL・Dataform の SQLX・Apps Script を作業フォルダーで実際に動かした結果。BigQuery の SQL は自作のローカルの検証環境（`tools/bq_local.py`：sqlglot で DuckDB に変換。分割・クラスタ・dry run の読み取り量・`INFORMATION_SCHEMA.JOBS` も同じ規則で）で実行 |
 | Google Cloud のコンソール・Apps Script・スプレッドシート・Gmail・GitHub Actions・Claude Code の画面 | データ基盤の 10 本 | 再現 | ログインが必要なため（Claude Code も動かしていません）。ロゴとタブのファビコンは本物（`public/shared/gcp/`・`gws/`・`gh/`）。コンソールに出るテーブル・スキーマ・クエリの結果は、ローカルで実際に作ったもの |
-| Windows 11・Chrome の枠（タブ・アドレスバー） | 全 100 本 | 再現 | アプリの画面のため取り込めません。アイコン・マウスポインター・ファビコンは本物（下表） |
+| kintone のカスタマイズ・プラグイン・同期のコード・テスト・ターミナルの出力・画面の中身 | kintone の 4 本 | **本物** | 作業フォルダーで実際に動かした結果。cli-kintone・`@kintone/rest-api-client`・dts-gen は本物を、自作の kintone-local（`tools/kintone-local/`。cybozu developer network の公開の仕様から作ったローカルの代わり）に向けて実行。画面の中身は、適用したカスタマイズ・プラグインをその画面で実際に動かしたもの。見積書の PDF のタブは Chrome の PDF ビューアーの画面 |
+| kintone の画面の見た目 | kintone の 4 本 | 再現 | 本物の kintone（cybozu.com）は契約とログインが必要なため。kintone ヘルプの画面写真をもとに再現（ロゴとタブのファビコンは本物） |
+| Windows 11・Chrome の枠（タブ・アドレスバー） | 全 104 本 | 再現 | アプリの画面のため取り込めません。アイコン・マウスポインター・ファビコンは本物（下表） |
 
 ログインが必要な画面（Shopify・makeshop の管理画面、STUDIO・Wix のエディタ、Figma、Google のツール）も、各サービスにご自身のアカウントでログインした状態であれば、同じ方法で本物を取り込めます。
 
@@ -255,6 +257,7 @@ movie/
 | 社内ヘルプデスク AI エージェントの開発（ローカル LLM・ツール呼び出し・評価）（`ai-helpdesk-agent`） | `/watch/ai-helpdesk-agent` | 8:49 | 2026/11/08 21:00〜（途中でカット） |
 | 病棟の勤務表の自動作成の開発（数理最適化・夜勤の制約・希望休）（`ai-nurse-roster`） | `/watch/ai-nurse-roster` | 7:07 | 2026/11/09 07:30〜（途中でカット） |
 | ライフミール EC-CUBE 4 決済システムの構築（トークン方式のカード決済・後払いの条件・支払方法ごとのルール）（`ec-l-meal-payment`） | `/watch/ec-l-meal-payment` | 10:02 | 2026/11/09 10:12〜 |
+| kintone の JavaScript カスタマイズ（見積明細の計算・税率ごとの消費税・取引先の自動入力・受注予定日のチェック）（`kintone-customize`） | `/watch/kintone-customize` | 6:51 | 2026/11/09 11:30〜（途中でカット） |
 | カイロライン三鷹整体院 WordPress サイトの SEO 対策・検索順位改善（`wp-chiroline-seo`） | `/watch/wp-chiroline-seo` | 5:07 | 2026/11/09 13:20〜 |
 | Lafayette 公式通販サイト makeshop アパレル EC サイトの構築・カスタマイズ（`makeshop-lafayette`） | `/watch/makeshop-lafayette` | 4:59 | 2026/11/09 15:40〜（途中でカット） |
 | EC サイトのレコメンドの開発（協調フィルタリング＋埋め込み）（`ai-ec-recommend`） | `/watch/ai-ec-recommend` | 8:05 | 2026/11/09 18:30〜（途中でカット） |
@@ -266,6 +269,7 @@ movie/
 | 株式会社ライト光機製作所 Wix 企業ホームページの新規制作（`wix-light-op`） | `/watch/wix-light-op` | 5:13 | 2026/11/10 14:05〜 |
 | 稟議・承認ワークフローの開発（承認ルートの自動組み立て・同時承認の防止）（`sys-approval-workflow`） | `/watch/sys-approval-workflow` | 7:35 | 2026/11/10 16:00〜（途中でカット） |
 | 物流倉庫のハンディ端末アプリの開発（GS1 バーコードの検品・ロケーション・ピッキング）（`app-warehouse-handy`） | `/watch/app-warehouse-handy` | 8:39 | 2026/11/10 17:40〜（途中でカット） |
+| kintone と基幹システムの取引先の同期（REST API・1 万件を超えるレコード・差分の更新）（`kintone-api-sync`） | `/watch/kintone-api-sync` | 7:35 | 2026/11/10 19:10〜（途中でカット） |
 | GMOアリーナさいたま WordPress マルチサイトのサーバー移転・新ドメイン移行準備（`wp-saitama-arena-migration`） | `/watch/wp-saitama-arena-migration` | 7:08 | 2026/11/10 22:04〜（途中でカット） |
 | 契約書チェック支援の開発（条項の分割・注意する表現の検出・個人情報のマスキング）（`ai-contract-check`） | `/watch/ai-contract-check` | 7:21 | 2026/11/11 07:00〜（途中でカット） |
 | CAGIANA《カジーナ》 EC-CUBE 3 から EC-CUBE 4.3 へのデータ移行（商品・会員・受注・画像・テーマ・旧 URL・本番切り替え）（`ec-cagiana-migration`） | `/watch/ec-cagiana-migration` | 8:46 | 2026/11/11 10:05〜（途中で 21:02 へカット） |
@@ -282,10 +286,12 @@ movie/
 | 車両の位置情報のリアルタイム処理の開発（ジオフェンスの入退場・滞在時間）（`sys-fleet-geofence`） | `/watch/sys-fleet-geofence` | 7:46 | 2026/11/12 21:45〜（途中でカット） |
 | 部品トレイの個数カウント AI の開発（物体検出の学習データ作成・数え間違いの対策）（`ai-parts-counting`） | `/watch/ai-parts-counting` | 8:07 | 2026/11/13 07:00〜（途中でカット） |
 | GMOアリーナさいたま WordPress 独自プラグイン開発（催事管理システムとのイベント連携）（`wp-saitama-arena-plugin`） | `/watch/wp-saitama-arena-plugin` | 8:09 | 2026/11/13 10:31〜（途中でカット） |
+| kintone プラグイン「営業日で期限を入れる」（設定画面・祝日の CSV・年末年始）（`kintone-plugin`） | `/watch/kintone-plugin` | 7:17 | 2026/11/13 11:25〜（途中でカット） |
 | はらいろ整骨院・へいわじま整骨院 WordPress 既存ページの修正（`wp-seikotsuin-fixes`） | `/watch/wp-seikotsuin-fixes` | 5:31 | 2026/11/13 14:06〜（途中でカット） |
 | 飲食店の来客数・仕込み量の需要予測（`ai-demand-forecast`） | `/watch/ai-demand-forecast` | 8:37 | 2026/11/13 16:00〜（途中でカット） |
 | 保育所の入所選考（利用調整）システムの開発（指数の計算・希望順位・きょうだい同時入所）（`sys-nursery-allocation`） | `/watch/sys-nursery-allocation` | 8:43 | 2026/11/13 20:40〜（途中でカット） |
 | ビル設備の保守点検・作業指示システムの開発（定期点検の自動生成・技術者の割り当て・報告書）（`sys-facility-maintenance`） | `/watch/sys-facility-maintenance` | 7:38 | 2026/11/14 07:30〜（途中でカット） |
+| kintone の見積書 PDF（pdf-lib・日本語フォントの埋め込み・添付ファイル・改ページ）（`kintone-pdf-quote`） | `/watch/kintone-pdf-quote` | 6:59 | 2026/11/14 08:30〜（途中でカット） |
 | ＠ベリーネット（タックルベリー）EC-CUBE 4 店舗システムとの連携（Web API・GraphQL・WebHook）（`ec-tackleberry-api`） | `/watch/ec-tackleberry-api` | 9:47 | 2026/11/14 10:06〜（途中でカット） |
 | ワイエス建装 STUDIO コーポレートサイト制作（`studio-ysk`） | `/watch/studio-ysk` | 5:25 | 2026/11/14 14:00〜 |
 | カヌチャリゾート WordPress 観光 LP・多言語 AI コンシェルジュ・予約導線の構築（`wp-kanucha-lp`） | `/watch/wp-kanucha-lp` | 8:09 | 2026/11/14 15:30〜（途中でカット） |
@@ -300,7 +306,7 @@ movie/
 | 後払い審査モデルの運用基盤の開発（MLflow・ドリフト監視・段階的な切り替え）（`ai-credit-mlops`） | `/watch/ai-credit-mlops` | 8:25 | 2026/11/15 16:40〜（途中でカット） |
 | 取引先ファイルのイベント駆動の取り込み（Cloud Storage → Cloud Run・スキーマの検証・隔離と再処理）（`data-gcs-ingest`） | `/watch/data-gcs-ingest` | 7:30 | 2026/11/15 19:10〜（途中でカット） |
 
-合計 100 本・約 757 分（一覧ページの「総収録時間」）。長さとチャプター時刻は `generated/timeline.json`（`npm run timeline`）。
+合計 104 本・約 785 分（一覧ページの「総収録時間」）。長さとチャプター時刻は `generated/timeline.json`（`npm run timeline`）。
 
 ### Shopify の動画（6 本）
 
@@ -491,6 +497,23 @@ movie/
 - **再現**：Google Cloud のコンソール・Apps Script・スプレッドシート・Gmail・GitHub Actions・Claude Code の画面（ログインが必要なため。ロゴとタブのファビコンは本物）。コンソールに出るテーブル・スキーマ・クエリの結果は、ローカルで実際に作ったものです。
 - **データ**：会社・店・人・データはすべて架空・合成です（作り方は各 docs に記載）。「みほん生活館」という名前は Web で検索して、同じ名前の実在の会社・店がないことを確かめました。
 - **日付**：画面上の日付は 2026/11/02〜11/15 で、同じ日のほかの動画と時間帯が重ならないように確認しています（途中のカットを含めた開始から終了まで）。どこまでが本物かは各動画の `docs/videos/<id>.md` にあります。
+
+### kintone の動画（自主開発・4 本・2026-12-13 追加）
+
+架空の生活雑貨チェーン「みほん生活館」の業務アプリ（kintone）を作る自主開発のプロジェクトです（JavaScript カスタマイズ・プラグイン・REST API の同期・見積書の PDF）。どれも TypeScript / JavaScript で書き、7 分前後で **核心の部分を実際に開発して動かし、テストと画面の確認で見つけた 3 つのミスを直すところ** を収録しています。一覧ページでは分野「システム開発」→ スタック「kintone」で絞り込めます（「動画の分類と絞り込み」）。
+
+| 区分：業務 | 動画（id） | 開発して動かしたもの | 本物と再現 |
+| --- | --- | --- | --- |
+| kintone：案件管理のカスタマイズ | 案件管理（`kintone-customize`） | dts-gen でフィールドから型、見積明細（テーブル）の金額・小計・税率ごとの消費税・合計の計算（`calc.ts` と vitest）、取引先コードから取引先マスタの値を入れる、過去の受注予定日では保存しない、esbuild と cli-kintone の `customize apply`。直したミス：明細ごとの端数処理（インボイスでは税率ごとに 1 回）・変更のイベントで async（Promise に対応していない）・`new Date('YYYY-MM-DD')` は UTC | コード・テスト・ターミナルの出力・画面の中身は本物（kintone-local で実際に動かしたもの）。kintone の画面の見た目は再現 |
+| kintone：基幹システムとの同期 | 取引先の同期（`kintone-api-sync`） | 基幹の CSV（毎晩 12,000 件超）を取引先マスタのアプリへ：`@kintone/rest-api-client` で全件を読み、変わった取引先の変わった項目だけを追加・更新、金額の正規化と読めない値の報告。直したミス：offset は 1 万まで（ID の順に読む）・2,000 件ずつの一括更新が途中で止まる・営業が kintone で変えた担当営業を基幹の古い値で上書き | 同上。基幹の CSV は seed が作った架空のデータ |
+| kintone：修繕依頼のプラグイン | 営業日で期限を入れる（`kintone-plugin`） | cli-kintone のテンプレートから作るプラグイン：受付日と緊急度から、土日・祝日（内閣府の CSV）・会社の休業日を除いた営業日で対応期限、プラグインの設定画面（設定の値は文字列）、署名・パッケージ・アップロード、node:test・ESLint。直したミス：`toISOString` は UTC の日付・CSV の日付は月日をゼロで埋めていない・年末年始は祝日ではない | 同上。祝日の CSV は内閣府のホームページのそのままのファイル |
+| kintone：見積書の PDF | 見積書を作る（`kintone-pdf-quote`） | レコードの詳細画面のボタンで、ブラウザーの中で pdf-lib の見積書を作り（Noto Sans JP を jsDelivr から SRI つきで読み、使った文字だけ埋め込む）、REST API でアップロードして添付ファイルに入れ、新しいタブで開く。直したミス：@pdf-lib/fontkit のサブセットの短い `loca` で文字が消える（グリフを全部読むテスト・長い形式）・添付ファイルは丸ごと置き換わる（残すファイルはダウンロードしてアップロードし直す）・明細 32 行の表がはみ出す（改ページ） | 同上。PDF のタブは、そのときの Chrome の PDF ビューアーの画面 |
+
+- **kintone について**：本物の kintone（cybozu.com）はクラウドのサービスで、契約とログインが必要なため使っていません。代わりに、cybozu developer network の公開の仕様から作ったローカル専用の **kintone-local**（`tools/kintone-local/`。REST API・画面の JavaScript API・カスタマイズの適用・プラグイン）で動かし、公式のツール（cli-kintone・`@kintone/rest-api-client`・dts-gen）は本物をそこへ向けて実行しています。仕様に合わせたところと違うところは `tools/kintone-local/README.md` にあります。
+- **本物**：コード・テスト・ターミナルの出力は、すべて作業フォルダー（`../movie-work/<id>/`）で実際に動かした結果です（`tools/snapshots/<id>/` で記録して再生）。kintone の画面の中身（計算した金額・エラー・添付ファイルなど）は、そのとき適用したコードを kintone-local の画面で実際に動かしたものです。
+- **再現**：kintone の画面の見た目（kintone ヘルプの画面写真をもとに CSS を自作。ロゴとタブのファビコンは本物）。kintone-local のエラーの文面は、ドキュメントに載っているもの以外は再現です。画面のアドレスは `localhost:4796` のまま表示しています。
+- **データ**：会社・取引先・案件・店舗・依頼はすべて架空です（作り方は各 docs に記載）。
+- **日付**：画面上の日付は 2026/11/09〜11/14 で、同じ日のほかの動画と時間帯が重ならないように確認しています（途中のカットを含めた開始から終了まで）。どこまでが本物かは各動画の `docs/videos/<id>.md` にあります。
 
 ### 掲載中のサイト（一般・デモ）
 

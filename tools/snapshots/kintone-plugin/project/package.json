@@ -1,0 +1,25 @@
+{
+  "name": "eigyobi-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "受付日と緊急度から、営業日で対応期限を入れる kintone プラグイン",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "kintone": "node ../kintone-local/server.js --data dev-data",
+    "seed": "node devtools/seed.mjs",
+    "holidays": "node scripts/holidays.mjs",
+    "test": "node --test",
+    "keygen": "cli-kintone plugin keygen --output private.ppk",
+    "build": "cli-kintone plugin pack --private-key private.ppk --output dist/plugin.zip --input manifest.json",
+    "upload": "node --env-file=.env node_modules/@kintone/cli/cli.js plugin upload --input dist/plugin.zip --yes",
+    "add-plugin": "node --env-file=.env devtools/add-plugin.mjs",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@cybozu/eslint-config": "25.0.1",
+    "@kintone/cli": "1.22.6",
+    "eslint": "9.39.5"
+  }
+}

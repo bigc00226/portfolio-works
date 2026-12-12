@@ -1,0 +1,5 @@
+/* kintone-pdf-quote: the new tab with Chrome's PDF viewer (its screenshot from capture.js, laid out at 1600 px like the kintone screens) */
+.pdf-shot { position: absolute; inset: 0; background: #282828; overflow: hidden; }
+.pdf-shot img { display: block; width: 100%; height: auto; }
+/* while the whole page of a quote is shown (its bottom is the point), the caption goes up over the page's title */
+body.cap-top #app > .band { bottom: calc(100% - 222px); }

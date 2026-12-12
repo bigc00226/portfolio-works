@@ -1,0 +1,10 @@
+{
+  "name": "kintone-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "kintone の開発用の代わり（自作・ローカル専用・本物の kintone ではありません）",
+  "main": "server.js",
+  "bin": { "kintone-local": "server.js" },
+  "scripts": { "start": "node server.js --data ./data", "sample": "node examples/sample-app.js ./data" },
+  "license": "UNLICENSED"
+}
