@@ -1,0 +1,23 @@
+[
+ {
+  "loan_id": "L-0041",
+  "employee_id": "E1004",
+  "kind": "ノートPC",
+  "date_from": "2026-11-16",
+  "date_to": "2026-11-20"
+ },
+ {
+  "loan_id": "L-0042",
+  "employee_id": "E1006",
+  "kind": "ノートPC",
+  "date_from": "2026-11-17",
+  "date_to": "2026-11-18"
+ },
+ {
+  "loan_id": "L-0043",
+  "employee_id": "E1002",
+  "kind": "タブレット",
+  "date_from": "2026-11-10",
+  "date_to": "2026-11-12"
+ }
+]

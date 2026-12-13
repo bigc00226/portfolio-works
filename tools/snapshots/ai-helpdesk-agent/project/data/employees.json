@@ -1,0 +1,51 @@
+[
+ {
+  "id": "E1001",
+  "dept": "営業部",
+  "role": "employee",
+  "leave": 12.5,
+  "expires": "2027-03-31"
+ },
+ {
+  "id": "E1002",
+  "dept": "営業部",
+  "role": "employee",
+  "leave": 7.0,
+  "expires": "2027-03-31"
+ },
+ {
+  "id": "E1003",
+  "dept": "総務部",
+  "role": "hr",
+  "leave": 15.0,
+  "expires": "2027-03-31"
+ },
+ {
+  "id": "E1004",
+  "dept": "開発部",
+  "role": "employee",
+  "leave": 20.0,
+  "expires": "2027-03-31"
+ },
+ {
+  "id": "E1005",
+  "dept": "開発部",
+  "role": "employee",
+  "leave": 3.5,
+  "expires": "2027-03-31"
+ },
+ {
+  "id": "E1006",
+  "dept": "経理部",
+  "role": "employee",
+  "leave": 10.0,
+  "expires": "2027-03-31"
+ },
+ {
+  "id": "E1007",
+  "dept": "情報システム課",
+  "role": "employee",
+  "leave": 18.0,
+  "expires": "2027-03-31"
+ }
+]

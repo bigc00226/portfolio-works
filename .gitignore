@@ -15,5 +15,6 @@ tools/snapshots/*/.capture/
 Thumbs.db
 *.log
 
-# analytics database (SQLite) of the admin dashboard
-data/
+# analytics database (SQLite) of the admin dashboard — only the top-level folder: a bare "data/" also hid
+# public/shared/data/ (the data-* and kintone-* videos) and other data/ folders from git
+/data/
