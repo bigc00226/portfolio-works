@@ -52,6 +52,7 @@ export const Home = () => <I><path d="M4 10.2 12 4l8 6.2V20h-5.5v-5.5h-5V20H4z" 
 export const Browser = () => <I><rect x="3" y="4.5" width="18" height="15" rx="2" /><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01" /></I>;
 export const User = () => <I><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><circle cx="12" cy="10" r="3" /><path d="M6.8 19.5c.8-2.6 2.8-4 5.2-4s4.4 1.4 5.2 4" /></I>;
 export const Info = () => <I><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.5h.01" /></I>;
+export const Heart = () => <I><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z" /></I>;
 export const Moon = () => <I><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" /></I>;
 export const Sun = () => <I><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></I>;
 export const Share = () => <I><path d="M14 5l6 6-6 6M20 11h-7.5A8.5 8.5 0 0 0 4 19.5" /></I>;

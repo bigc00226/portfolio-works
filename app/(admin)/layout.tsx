@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { AVATAR_URL } from '@/lib/brand';
+import { AVATAR_URL, CHANNEL } from '@/lib/brand';
 import './admin.css';
 
 // The admin pages have their own root layout (route group), like the list page and the player.
 export const metadata: Metadata = {
-  title: { default: '管理画面 — Trust Portfolio', template: '%s — 管理画面' },
+  title: { default: `管理画面 — ${CHANNEL.name}`, template: '%s — 管理画面' },
   robots: { index: false, follow: false, nocache: true },
   // the channel's avatar (lib/brand.ts; changed in /admin/settings)
   icons: { icon: AVATAR_URL },

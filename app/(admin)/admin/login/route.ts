@@ -13,6 +13,7 @@
  * copied in so the page needs no other file.
  */
 import { login, session } from '@/lib/server/auth';
+import { CHANNEL } from '@/lib/brand';
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
@@ -92,7 +93,7 @@ function page(next: string, error?: string) {
   <div class="login-card">
     <div class="brand">
       <span class="mark"><img src="/brand/avatar" alt=""></span>
-      <div><b>Trust Portfolio</b><small>ANALYTICS</small></div>
+      <div><b>${esc(CHANNEL.name)}</b><small>ANALYTICS</small></div>
     </div>
     <h1>管理画面にログイン</h1>
     <p class="lead">アクセス状況のダッシュボードを見るには、パスワードを入力してください。</p>

@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { logoutAction } from '@/app/(admin)/admin/actions';
 import { ThemeSwitch } from './ui';
-import { AVATAR_URL } from '@/lib/brand';
+import { AVATAR_URL, CHANNEL } from '@/lib/brand';
 import { getAvatarVersion } from '@/lib/server/brand';
 
 const I = {
@@ -38,7 +38,7 @@ export async function Shell({ active, qs = '', children }: { active: (typeof NAV
   return (
     <div className="tp-app">
       <aside className="tp-side">
-        <a className="tp-brand" href="/admin"><Mark v={v} /><div><b>Trust Portfolio</b><small>ANALYTICS</small></div></a>
+        <a className="tp-brand" href="/admin"><Mark v={v} /><div><b>{CHANNEL.name}</b><small>ANALYTICS</small></div></a>
         <nav className="tp-nav" aria-label="管理画面">
           {NAV.map((n) => (
             <a key={n.key} href={n.key === 'settings' ? n.href : `${n.href}${qs}`} aria-current={active === n.key ? 'page' : undefined}>

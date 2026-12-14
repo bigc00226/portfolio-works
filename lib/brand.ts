@@ -7,9 +7,10 @@
  * (app/brand/avatar/route.ts), which answers with the uploaded one or redirects to the shipped one.
  */
 
+/** the channel (2026-12-14: renamed from Trust Portfolio). The owner's own profile is content/profile.ts */
 export const CHANNEL = {
-  name: 'Trust Portfolio',
-  handle: '@trust-portfolio',
+  name: 'Apple-Works',
+  handle: '@apple-works',
   tagline: '制作の一部始終を録画した、動画のポートフォリオ',
 };
 

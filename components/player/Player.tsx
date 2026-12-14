@@ -141,7 +141,8 @@ export function Player({ video, duration, chapters, endCards, next }: Props) {
       command({ cmd: 'pause' });
       render();
     }
-    function toggle() { if (wantPlay && !st.ended) pause(); else play(); flash(wantPlay ? 'play' : 'pause'); wake(); }
+    // pausing brings back the large play button (site.css .pl-big), which says it already; playing flashes ▶
+    function toggle() { if (wantPlay && !st.ended) pause(); else { play(); flash('play'); } wake(); }
     function now() {
       if (seekingTo != null) return seekingTo;
       let t = st.t;
@@ -349,6 +350,7 @@ export function Player({ video, duration, chapters, endCards, next }: Props) {
         {/* eslint-disable-next-line @next/next/no-img-element -- the channel's avatar (app/brand/avatar/route.ts), shown once its corner is known */}
         <img className="pl-wm" alt="" hidden />
       </div>
+      <div className="pl-veil" />
       <div className="pl-hit" />
       <div className="pl-busy"><div className="pl-spin" /></div>
       <div className="pl-end">

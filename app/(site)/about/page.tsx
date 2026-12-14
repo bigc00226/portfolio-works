@@ -1,7 +1,9 @@
-/* /about — the channel page: the cover, the avatar and name, the tabs, then 概要 (why the work is shown as videos,
-   the stages every video records, the player's keys) beside the figures, and the latest videos. */
+/* /about — the channel page: the cover, the avatar and name (with the owner's catchphrase and goal), the tabs, then
+   概要: the owner's profile (content/profile.ts), this portfolio, why the work is shown as videos, the stages every
+   video records, the player's keys — beside the figures, and the latest videos. */
 import type { Metadata } from 'next';
 import { videos, captureRange } from '@/lib/registry';
+import { profile } from '@/content/profile';
 import { fieldNav, tileOf, totals } from '@/lib/feed';
 import { jdate } from '@/lib/paths';
 import { CHANNEL } from '@/lib/brand';
@@ -9,7 +11,7 @@ import { Avatar } from '@/components/site/Avatar';
 import { VideoTile } from '@/components/site/VideoTile';
 import { Browser, Check, Clock, FieldIconOf, Film, Game, Minus } from '@/components/site/icons';
 
-export const metadata: Metadata = { title: '概要' };
+export const metadata: Metadata = { title: '自己紹介・概要', description: `${profile.catch.replace(/❤️/g, '').trim()}。${profile.body[profile.goal]}` };
 
 const STEPS = [
   { title: 'ヒアリング・設計', text: 'ご依頼の内容と現状のサイト・管理画面を確かめ、ページ構成や必要な機能を整理します。', rec: '依頼メモや現状の確認から、そのまま録画しています。' },
@@ -42,7 +44,7 @@ export default function AboutPage() {
         <div className="ch-info">
           <h1>{CHANNEL.name}</h1>
           <p className="ch-meta"><b>{CHANNEL.handle}</b><span className="sep">•</span>制作動画 {n.videos} 本<span className="sep">•</span>総収録時間 {n.minutes} 分</p>
-          <p className="ch-desc">{CHANNEL.tagline}。デザインから実装・確認・公開までの作業過程を、画面ごと録画してご紹介しています。</p>
+          <p className="ch-desc"><b className="ch-catch-s">{profile.catch}</b>{profile.body[profile.goal]}<a className="ch-more" href="#profile">自己紹介を読む</a></p>
           <p className="ch-meta">公開中のサイト・デモ {n.sites} 件<span className="sep">•</span>ゲーム {n.games} 本</p>
           <div className="ch-actions">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load on purpose (one view per page load, lib/track-client.ts) */}
@@ -58,8 +60,15 @@ export default function AboutPage() {
 
       <div className="ch-body">
         <div className="ch-main">
+          <section id="profile" className="ch-profile">
+            <p className="ch-catch">{profile.catch}</p>
+            <h2>{profile.title}</h2>
+            {profile.body.map((p, i) => <p key={i} className={i === profile.goal ? 'ch-goal' : undefined}>{p}</p>)}
+          </section>
+
           <section>
-            <h2>概要</h2>
+            <h2>このポートフォリオについて</h2>
+            <p className="ch-tag">{CHANNEL.tagline}です。</p>
             <p>
               制作実績は、URL やスクリーンショットでご紹介するのが一般的です。けれど、それだけでは「どのように考え、どのように作っているか」までは伝わりません。
               そこで私は、<strong>お客様に最大限ご安心いただいたうえでご依頼いただけるよう、デザインから実装・確認・公開までの作業過程を動画で録画し</strong>、ここに掲載しました。
@@ -110,7 +119,7 @@ export default function AboutPage() {
                 <div key={label}><dt>{k.map((x, i) => <kbd key={i}>{x}</kbd>)}</dt><dd>{label}</dd></div>
               ))}
             </dl>
-            <p className="ch-note">マウスを止めると、操作バーとポインターは自動で隠れます。チャプター（説明欄の時刻）を選ぶと、その場面から再生します。</p>
+            <p className="ch-note">再生中にマウスを止めると、操作バーとポインターは自動で隠れます。チャプター（説明欄の時刻）を選ぶと、その場面から再生します。広い画面では、再生ページ全体はスクロールせず、右のほかの動画の一覧だけがスクロールします。</p>
           </section>
         </div>
 

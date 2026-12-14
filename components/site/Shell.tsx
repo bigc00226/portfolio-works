@@ -15,7 +15,7 @@ import { usePathname } from 'next/navigation';
 import type { FieldNav, Suggestion } from './types';
 import { Masthead } from './Masthead';
 import { Logo } from './Avatar';
-import { Browser, ChevDown, ChevUp, FieldIconOf, Game, Home, Info, Menu, Next, User } from './icons';
+import { Browser, ChevDown, ChevUp, FieldIconOf, Game, Heart, Home, Info, Menu, Next, User } from './icons';
 import { CHANNEL } from '@/lib/brand';
 
 type Page = 'home' | 'sites' | 'games' | 'about' | 'other';
@@ -43,6 +43,7 @@ function GuideItems({ page, fields, note, year }: { page: Page; fields: FieldNav
       <section className="g-sec">
         <h3><a href="/about">チャンネル<Next /></a></h3>
         <a className="g-item" href="/about" aria-current={page === 'about' ? 'page' : undefined}><User /><span>{CHANNEL.name}</span></a>
+        <a className="g-item" href="/about#profile"><Heart /><span>自己紹介</span></a>
         <a className="g-item" href="/about#process"><Info /><span>収録している工程</span></a>
       </section>
       <section className="g-sec">
@@ -69,7 +70,7 @@ function GuideItems({ page, fields, note, year }: { page: Page; fields: FieldNav
         )}
       </section>
       <footer className="g-foot">
-        <p><a href="/about">概要</a><a href="/sites">制作実績</a><a href="/sites?tab=demo">デモ</a><a href="/games">ゲーム</a></p>
+        <p><a href="/about#profile">自己紹介</a><a href="/about">概要</a><a href="/sites">制作実績</a><a href="/sites?tab=demo">デモ</a><a href="/games">ゲーム</a></p>
         {note && <p>{note}</p>}
         <p>© {year} {CHANNEL.name}</p>
       </footer>
