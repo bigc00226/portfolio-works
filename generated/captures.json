@@ -36,6 +36,36 @@
     "date": "2026-11-18",
     "icon": "floorplan-similarity-survey-icon.svg"
   },
+  "slot-game-demo": {
+    "date": "2026-12-14",
+    "icon": "slot-game-demo-icon.ico",
+    "logo": "slot-game-demo-logo.png"
+  },
+  "recruit-reply-demo": {
+    "date": "2026-12-14",
+    "icon": "recruit-reply-demo-icon.svg"
+  },
+  "hanko-prototype": {
+    "date": "2026-12-14",
+    "icon": "hanko-prototype-icon.svg"
+  },
+  "fx-invoice-demo": {
+    "date": "2026-12-14",
+    "icon": "fx-invoice-demo-icon.svg"
+  },
+  "baigan-lp": {
+    "date": "2026-12-14",
+    "icon": "baigan-lp-icon.svg"
+  },
+  "towa-imms": {
+    "date": "2026-12-14",
+    "icon": "towa-imms-icon.ico",
+    "logo": "towa-imms-logo.png"
+  },
+  "kintaiai": {
+    "date": "2026-12-14",
+    "icon": "kintaiai-icon.png"
+  },
   "shogi": {
     "date": "2026-11-30",
     "icon": "shogi-icon.svg"

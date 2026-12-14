@@ -15,7 +15,7 @@ npm start          ビルドしたものを http://localhost:3000 で配信（�
 | ホーム | `/` | 動画のグリッド（YouTube 風のデザイン）。上のチップで分野・スタックを絞り込みます（`/?field=system`・`/?stack=laravel`）。絞り込んでいないときは、途中に制作実績・デモの棚とゲームの棚が入ります |
 | 制作実績・デモ | `/sites`（デモは `/sites?tab=demo`） | 公開中のサイト・デモのカード（ポイントするとページ全体をスクロールして表示。クリックでライブプレビュー） |
 | ゲーム | `/games` | ブラウザで遊べるゲームのカード（クリックでライブプレビューの中で遊べます） |
-| 検索 | `/results?search_query=<語>` | 動画・サイト・ゲームの検索（動画はタイトル・取引先・ツール・スタック・分野・概要・タグ・チャプター。全角と半角・大文字と小文字は区別しません。空白で区切ると、すべてを含むもの） |
+| 検索 | `/results?search_query=<語>` | 動画・サイト・ゲームの検索（動画はタイトル・取引先・ツール・スタック・分野・概要・タグ・チャプター。サイト・ゲームは名前・サブタイトル・概要・タグ・アドレスで、スタックでは探しません。全角と半角・大文字と小文字は区別しません。空白で区切ると、すべてを含むもの） |
 | チャンネル | `/about` | アバター・自己紹介（`content/profile.ts`。`/about#profile`）・このポートフォリオについて・動画で見せる理由・収録している工程・統計・最新の動画 |
 | 再生 | `/watch/<id>` | プレーヤー・タイトル・概要（チャプターの時刻を押すとその場面から再生）・関連動画（広い画面ではページ全体はスクロールせず、右の一覧だけがスクロール）。`?t=秒` `&autoplay=1` `&captions=0`。登録にない id はホームへ戻ります |
 | 動画の本体 | `/videos/<id>/index.html` | 1920×1080 の動画のページ（再生ページの中に表示）。`public/videos/<id>/index.html` をブラウザで直接開いても再生できます（録画用。サーバー不要） |
@@ -95,7 +95,7 @@ movie/
 | --- | --- |
 | 動画を追加 | ① `public/videos/<id>/` に動画のページを作る ② `content/videos.ts` にエントリーを追加 ③ `npm run timeline -- <id>`（長さ・チャプター時刻・サムネイル）④ `npm run verify -- <id>`・`npm run check -- <id>`・`npm run pointer -- <id>` |
 | 台本を変更 | `npm run timeline -- <id>`（サムネイルの場面は `thumbAt`） |
-| サイト（一般・デモ）を追加 | `content/sites.ts` の `links` / `demos` にエントリーを追加 → `npm run capture -- <id>`（プレビュー画像・ファビコン） |
+| サイト（一般・デモ）を追加 | `content/sites.ts` の `links` / `demos` にエントリーを追加 → `npm run capture -- <id>`（プレビュー画像・ファビコン）。`stack` は社内用のメモで、画面にもブラウザに送るデータにも出ません。ファビコンが Next.js などの既定のもの（フレームワークがわかる）なら `logoFrom` にサイトのロゴの要素（`img`・`svg`・ほかの要素）を書くと、それを撮ってアイコンにします。開くとお知らせなどの小窓が出るサイトは `dismiss` に閉じるボタンを書くと、撮影の前に押します |
 | ゲームを追加 | ① `public/games/<id>/` にゲームを作る（`docs/games/README.md`）② `npm run game-images -- <id>`・`npm run game-check -- <id>` ③ `content/sites.ts` の `games` に `url: '/games/<id>/index.html'` で追加 → `npm run capture -- <id>` |
 | ゲームの画像を差し替え | `docs/games/prompts/<id>.md` のプロンプトで生成 → `public/games/<id>/img/<name>.png` に保存 → `npm run game-images -- <id>` → `npm run capture -- <id>` |
 | 制作実績・デモ・ゲームのページの見出しと説明文 | `content/tabs.ts` |
@@ -553,6 +553,17 @@ movie/
 | デモ | ポイガチャ（ポイ活 × オリパ風 Web ガチャ） | https://gacha-point-platform.vercel.app/ |
 | デモ | 今日も元気だねット（LINE 安否確認サービス） | https://genki-connect.vercel.app/ |
 | デモ | Floor Plan Similarity Study（間取り図の類似性評価アンケート） | https://floorplan-similarity-survey.vercel.app/ |
+| デモ | JEWEL NEBULA（ビデオスロット風 Web ゲーム（プロトタイプ）） | https://slot-game-demo-kappa.vercel.app/ |
+| デモ | 応募者対応・面談設定 自動化システム（人材紹介事業向け（デモ版）） | https://recruit-reply-demo.vercel.app/ |
+| デモ | 〇〇印房 オンラインストア（印鑑専門店のリニューアル案（操作できるプロトタイプ）） | https://hanko-prototype.vercel.app/ |
+| デモ | 外貨インボイス照合システム（輸出入の HKD 照合を自動化（デモ版）） | https://fx-invoice-demo.vercel.app/ |
+| デモ | 梅岩（ばいがん）（営業文章 AI 作成ツールの LP） | https://baigan-lp.vercel.app/ |
+| デモ | 統合生産管理システム（製造業向けの基幹業務システム（デモ）） | https://towa-imms.vercel.app/ |
+| デモ | KintAI（AI 勤怠管理システム（ご提案用デモ）） | https://kintaiai.vercel.app/ |
+
+- 下の 7 件は 2026-12-14 に追加しました。説明は各サイトに書かれている機能から書き、サイトの中に出てくる会社名や、使っている技術は書いていません。
+- **スタックは出しません**（2026-12-14）：サイト・デモ・ゲームでは、使っている技術（スタック）をカード・検索結果・検索の対象・ページのデータのどこにも出しません（`content/sites.ts` の `stack` は社内用のメモ。`lib/feed.ts` の `siteCard()` で外します）。スタックを出すのは動画だけです。検索では、サイトのアドレスのうちホスティングのドメイン（`vercel.app` など）も対象から外しています。
+- JEWEL NEBULA と統合生産管理システムのファビコンは Next.js の既定のものなので、サイトの中のロゴを撮ってアイコンにしています（`logoFrom`）。〇〇印房は開くと案内の小窓が出るので、閉じてから撮影しています（`dismiss`）。
 
 
 ### 掲載中のゲーム（ゲーム・20 本）
@@ -650,7 +661,7 @@ movie/
 | `npm run check`（`-- <id>`） | 入力中の文字が画面に見えていない瞬間（字幕・キー表示の下、枠の外）がないかを確認します |
 | `npm run pointer`（`-- <id>`） | ポインターと問題箇所の枠を確認します：クリック・ポイントした位置が目標の要素の上か、画面の外・字幕の下でないか、表示されていない要素（閉じたメニュー・隠れたタブ・幅 0 の複製）へ向かっていないか、枠が出ているのに目標が画面にない瞬間がないか（`--scrolls` で、目標を見せるために自動でスクロールした箇所も一覧） |
 | `npm run snapshot -- <id>` | 動画の中に映る本番サイトを取り込み直し、画像を WebP に変換します（Shopify のストアは `tools/snapshot-store.js`、ほかは `tools/snapshots/<id>/update-snapshot.js`） |
-| `npm run capture`（`-- <id>`） | 一般・デモ・ゲームのサイトのプレビュー画像（PC・ページ全体・スマホ、WebP）とファビコンを撮影します（ゲームは `public/` をその場で配信して撮影） |
+| `npm run capture`（`-- <id>`） | 一般・デモ・ゲームのサイトのプレビュー画像（PC・ページ全体・スマホ、WebP）とファビコンを撮影します（ゲームは `public/` をその場で配信して撮影）。`logoFrom` があればサイトのロゴを撮ってアイコン（`<id>-logo.*`）に、`dismiss` があれば先にそのボタンを押して小窓を閉じます |
 | `npm run game-images`（`-- <id>`） | ゲームの画像：`images.json` の画像サンプルを描き、`img/` に保存した生成画像（PNG / JPEG / WebP）を指定のサイズの WebP にして差し替え（透過が必要な画像は単色の背景を切り抜き）、プロンプトのシート（`docs/games/prompts/`）を書き出します。`--samples` でサンプルを描き直し |
 | `npm run game-check`（`-- <id>`） | ゲームを PC（1440×900）とスマホ（390×844）の大きさで開き、エラー・読み込めないファイル・ページのスクロール・画像のサイズ・ゲームの自己テスト（`window.__gameSelfTest`）を確認します（`--out=<フォルダ>` でスクリーンショット） |
 | `npm run webp`（`-- <id>`） | 画像を WebP に変換して参照を書き換えます（`--dry` で確認だけ） |

@@ -23,7 +23,9 @@ export type Tile = {
 export type SearchTile = Tile & { summary: string; tags: string[]; words: string };
 
 /** a site / demo / game with the size of its whole-page preview (the thumbnail scrolls through it on hover) */
-export type SiteCard = SiteEntry & { full: { width: number; height: number }; scrollSec: number; kind: 'general' | 'demo' | 'game' };
+/** what the pages get of a site: everything but the stack (not shown for sites, demos or games — content/sites.ts) and
+ *  the raw favicon (a framework's default one would name the framework; the cards use `logo`) */
+export type SiteCard = Omit<SiteEntry, 'stack' | 'dismiss' | 'icon'> & { full: { width: number; height: number }; scrollSec: number; kind: 'general' | 'demo' | 'game' };
 
 /** a field or a stack of the guide and the chips, with its number of videos */
 export type Cat = { key: string; label: string; color: string; n: number; field?: string };

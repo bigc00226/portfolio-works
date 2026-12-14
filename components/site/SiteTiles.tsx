@@ -1,7 +1,8 @@
 'use client';
 /* The sites, demos and games as cards; each one opens the live preview (Preview.tsx).
    SiteTile: the grid card — the PC screenshot, which scrolls through the whole page on hover, the site's icon, name,
-   subtitle and address. ShortCard: the tall card of the shelves (the smartphone screenshot). SiteRow: a search result. */
+   subtitle and address. ShortCard: the tall card of the shelves (the smartphone screenshot). SiteRow: a search result.
+   No card names the technologies a site is built with (2026-12-14: the stack is shown for the videos only). */
 import Image from 'next/image';
 import type { SiteCard } from './types';
 import { usePreview } from './Preview';
@@ -29,7 +30,8 @@ export function SiteTile({ list, i }: { list: SiteCard[]; i: number }) {
         <div className="tile-text">
           <h3><button type="button" onClick={() => open(list, i)} title={`${s.name} ― ${s.title}`}>{s.name} ― {s.title}</button></h3>
           <p className="tile-ch">{game ? s.tags.slice(0, 3).join(' ・ ') : host(s.url)}</p>
-          <p className="tile-meta">{KIND[s.kind]}<span className="sep">•</span>{s.stack.slice(0, 3).join(' / ')}</p>
+          {/* what it does, never how it is built: the stack is shown for the videos only */}
+          <p className="tile-meta">{KIND[s.kind]}<span className="sep">•</span>{game ? 'このサイトで遊べます' : s.tags.slice(0, 2).join(' ・ ')}</p>
           {s.note && <p className="tile-note"><Lock />{s.note}</p>}
         </div>
       </div>
@@ -60,7 +62,7 @@ export function SiteRow({ list, i }: { list: SiteCard[]; i: number }) {
       </button>
       <div className="vrow-text">
         <h3><button type="button" onClick={() => open(list, i)}>{s.name} ― {s.title}</button></h3>
-        <p className="vrow-meta">{KIND[s.kind]}<span className="sep">•</span>{s.stack.join(' / ')}</p>
+        <p className="vrow-meta">{KIND[s.kind]}<span className="sep">•</span>{s.tags.slice(0, 3).join(' ・ ')}</p>
         <p className="vrow-ch"><Image src={s.logo} alt="" width={24} height={24} unoptimized /><span>{s.kind === 'game' ? 'このサイトのゲーム' : host(s.url)}</span></p>
         <p className="vrow-sum">{s.summary}</p>
         {s.kind !== 'game' && <p className="vrow-links"><a href={s.url} target="_blank" rel="noopener">サイトを開く<Ext /></a></p>}

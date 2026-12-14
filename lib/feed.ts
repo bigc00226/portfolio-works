@@ -25,11 +25,15 @@ export function searchTileOf(v: VideoEntry): SearchTile {
   return { ...t, summary: v.summary, tags: v.tags, words };
 }
 
-/** a site card with the size of its whole-page preview (the hover scroll runs longer on longer pages) */
+/** a site card with the size of its whole-page preview (the hover scroll runs longer on longer pages).
+ *  The stack is left out here, so it is in no page and no data sent to the browser (shown for the videos only); so is
+ *  the raw favicon, which may be a framework's default (the cards show `logo`) */
 export function siteCard(s: SiteEntry, kind: SiteCard['kind']): SiteCard {
+  const shown: Partial<SiteEntry> = { ...s };
+  delete shown.stack; delete shown.dismiss; delete shown.icon;
   const full = webpSize(paths.siteShot(s.id, 'full')) ?? { width: 1440, height: 2400 };
   const r = full.height / full.width;
-  return { ...s, full, scrollSec: Math.min(8, Math.max(2.4, (r - 0.625) * 4)), kind };
+  return { ...(shown as Omit<SiteEntry, 'stack' | 'dismiss' | 'icon'>), full, scrollSec: Math.min(8, Math.max(2.4, (r - 0.625) * 4)), kind };
 }
 
 export const siteCards = () => ({

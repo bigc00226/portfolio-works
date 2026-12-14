@@ -43,13 +43,18 @@ export interface Site {
   title: string;
   summary: string;
   tags: string[];
-  stack: string[];
+  /** the technologies used — an internal note only: never shown on the site and never sent to the browser
+   *  (2026-12-14, the owner's wish: the stack is shown for the videos only; lib/feed.ts siteCard drops it) */
+  stack?: string[];
   /** accent colour of the card background */
   accent: string;
   /** when the favicon is a framework default: CSS selector of the header's SVG mark, used as the card icon instead */
   logoFrom?: string;
   /** a note on the card (login required, …) */
   note?: string;
+  /** for the preview capture (tools/capture-sites.js): CSS selector of a button to press first when the site opens
+   *  with a dialog over the page (an intro, a notice); pressed only when it is there */
+  dismiss?: string;
 }
 
 export type TabKey = 'special' | 'general' | 'demo' | 'game';

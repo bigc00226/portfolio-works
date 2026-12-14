@@ -1,6 +1,6 @@
 'use client';
 /* /results?search_query=… — every word must appear in the video (title, client, tools, stack, summary, tags,
-   chapters) or in the site / game; videos whose title holds the words come first. Chips: すべて / 動画 / サイト・ゲーム. */
+   chapters) or in the site / game (name, subtitle, summary, tags, address — never its stack); videos whose title holds the words come first. Chips: すべて / 動画 / サイト・ゲーム. */
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import type { SearchTile, SiteCard } from './types';
@@ -12,10 +12,15 @@ import { Search } from './icons';
 
 type Kind = 'all' | 'video' | 'site';
 
+/** a site's address for the search, without the hosting service's domain: a search for "Vercel" would otherwise list
+ *  the sites hosted there, and the stack of the sites / demos / games is not shown (videos only) */
+const HOSTING = /\.(vercel\.app|netlify\.app|pages\.dev|github\.io|web\.app|firebaseapp\.com|onrender\.com|herokuapp\.com)(?=\/|$)/;
+const ownHost = (u: string) => u.replace(/^https?:\/\//, '').replace(HOSTING, '');
+
 export function Results({ videos, sites, fallback }: { videos: SearchTile[]; sites: SiteCard[]; fallback: string[] }) {
   const q = useSearchParams().get('search_query') ?? '';
   const [kind, setKind] = useState<Kind>('all');
-  const siteWords = useMemo(() => sites.map((s) => norm([s.name, s.title, s.summary, s.url, ...s.tags, ...s.stack].join(' '))), [sites]);
+  const siteWords = useMemo(() => sites.map((s) => norm([s.name, s.title, s.summary, ownHost(s.url), ...s.tags].join(' '))), [sites]);
   const words = terms(q);
   const vids = videos.map((v) => ({ v, r: matchesAll(norm(v.title), words) ? 0 : 1 }))
     .filter(({ v }) => matchesAll(v.words, words)).sort((a, b) => a.r - b.r).map(({ v }) => v);
