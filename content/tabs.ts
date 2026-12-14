@@ -1,12 +1,12 @@
 /*
- * 一覧ページのタブ（見出し・説明はここで編集します）
+ * 掲載の区分（見出し・説明はここで編集します）
  *
  *   special   すべての制作動画（content/videos.ts）
  *   general / demo / game   content/sites.ts の links / demos / games
- *   isNew     タブに NEW のバッジを付けます
- *   num       サイトのカードの番号の前に付く文字（WORK 01 …）
- *   hint      見出しの横に出す操作のヒント（そのタブに掲載があるときだけ）
- *   empty     掲載がないときに出す文面
+ *
+ * 今のデザイン（2026-12-14 リデザイン）で画面に出るのは、general / demo / game の title と lead だけです：
+ *   /sites の見出し・説明文とチップ（制作実績・公開中のデモ）、/games の見出し・説明文。
+ * label・en・icon・isNew・num・hint・empty と special の文面は、以前の一覧ページ（タブ）のもので、今は表示していません。
  */
 import type { Tab } from '../lib/types';
 

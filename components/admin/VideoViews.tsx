@@ -19,7 +19,7 @@ export function VideoOverview({ rows, qs }: { rows: VideoStat[]; qs: string }) {
         <ChartCard title="分野別の再生" sub="再生の回数" table={{ cols: ['分野', '再生', '詳細を開いた', '視聴時間'], rows: plats.map((p) => [p.label, p.plays, p.details, fmtDur(p.watch)]) }}>
           <Donut rows={plats.map((p) => ({ label: p.label, n: p.plays }))} unit="回" label="再生" />
         </ChartCard>
-        <ChartCard title="詳細を開いた回数" sub="一覧で動画の詳細を開いた回数（上位）" table={{ cols: ['動画', '詳細を開いた', '開いた人'], rows: [...rows].sort((a, b) => b.details - a.details).filter((v) => v.details).map((v) => [v.title, v.details, v.detailViewers]) }}>
+        <ChartCard title="詳細を開いた回数" sub="再生ページで概要（もっと見る）を開いた回数（上位。2026-12-14 より前は一覧で詳細を開いた回数）" table={{ cols: ['動画', '詳細を開いた', '開いた人'], rows: [...rows].sort((a, b) => b.details - a.details).filter((v) => v.details).map((v) => [v.title, v.details, v.detailViewers]) }}>
           <HBars rows={[...rows].filter((v) => v.details).sort((a, b) => b.details - a.details).map((v) => ({ label: v.title, n: v.details, href: `/admin/videos/${v.id}${qs}` }))} unit="回" limit={8} />
         </ChartCard>
         <ChartCard title="全体の完了率" sub="再生のうち最後まで見た割合" table={{ cols: ['項目', '回数'], rows: [['再生', totPlays], ['最後まで見た', totComp]] }}>

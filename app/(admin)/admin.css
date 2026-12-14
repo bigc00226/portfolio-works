@@ -56,8 +56,8 @@ svg { display: block; }
 .tp-app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
 .tp-side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 4px; padding: 20px 14px; background: var(--side); color: var(--side-ink); }
 .tp-brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 22px; }
-.tp-brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(140deg, #4f7dff, #22c1dc); color: #fff; box-shadow: 0 8px 20px -8px rgba(79, 125, 255, .8); }
-.tp-brand-mark svg { width: 18px; height: 18px; }
+.tp-brand-mark { flex: none; width: 34px; height: 34px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 8px 20px -8px rgba(79, 125, 255, .8); }
+.tp-brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tp-brand b { display: block; font-size: 14px; color: #fff; letter-spacing: .01em; }
 .tp-brand small { display: block; font-size: 11px; color: var(--side-dim); letter-spacing: .08em; }
 .tp-nav { display: flex; flex-direction: column; gap: 2px; }
@@ -440,3 +440,17 @@ select.tp-input { padding-right: 30px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- settings: the avatar and the watermark (components/admin/ui.tsx AvatarForm / WatermarkForm) ---------- */
+.av-places { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+.av-places figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.av-places figcaption { font-size: 11.5px; color: var(--muted); }
+.av-logo { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px var(--line-2); }
+.av-round { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 1px var(--line-2); }
+.av-video { position: relative; display: block; width: 160px; aspect-ratio: 16 / 9; border-radius: 8px; background: linear-gradient(135deg, #1d2333, #0d1018); overflow: hidden; }
+.av-video img { position: absolute; top: 7%; width: 13%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #fff; opacity: .9; }
+.av-video.tr img { right: 4%; }
+.av-video.tl img { left: 4%; }
+.tp-file { height: auto; padding: 8px 10px; }
+.wm-seg { box-shadow: none; }
+.wm-seg label { cursor: pointer; }

@@ -84,7 +84,7 @@ export default async function VisitorPage({ params, searchParams }: { params: Pr
           </details>
         </ChartCard>
 
-        <ChartCard wide={3} title="見た動画" sub="再生ページを開いた動画と、一覧で詳細を開いた動画">
+        <ChartCard wide={3} title="見た動画" sub="再生ページを開いた動画と、概要（もっと見る）を開いた動画">
           <div className="tp-table-wrap">
             <table className="tp-table">
               <thead><tr><th>動画</th><th>分野・スタック</th><th className="r">詳細を開いた</th><th className="r">再生ページ</th><th className="r">再生</th><th>最大到達位置</th><th className="r">視聴時間</th><th>最後に見た日時</th></tr></thead>

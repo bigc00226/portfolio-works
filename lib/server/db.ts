@@ -13,7 +13,8 @@
  *                   how long the page was in view, and for a /watch page how much of the video was played
  *   events          what happened inside a page: detail (the details of a video opened on the list), site (a site
  *                   or game preview opened), play, q25 / q50 / q75 (a quarter of the video reached), complete
- *   meta            settings: the admin password (scrypt hash)
+ *   meta            settings: the admin password (scrypt hash), the branding (uploaded avatar, watermark corner:
+ *                   lib/server/brand.ts)
  *   admin_sessions  signed-in browsers of the admin page (SHA-256 of the cookie token)
  *   login_failures  failed sign-ins, for the lock-out
  *

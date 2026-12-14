@@ -154,3 +154,84 @@ export function PurgeForm({ action }: { action: (s: FormState, fd: FormData) => 
 export function ConfirmButton({ children, message, className = 'tp-btn ghost sm' }: { children: React.ReactNode; message: string; className?: string }) {
   return <button className={className} onClick={(e) => { if (!confirm(message)) e.preventDefault(); }}>{children}</button>;
 }
+
+/* ------------------------------------------------------------------ branding: the avatar and the watermark (settings) */
+
+/** the picture as a square of at most 512 px (the middle of it), WebP where the browser can write it, else PNG */
+async function squareAvatar(file: File): Promise<Blob> {
+  const bmp = await createImageBitmap(file);
+  const side = Math.min(bmp.width, bmp.height), size = Math.min(512, side);
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  c.getContext('2d')!.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
+  bmp.close();
+  const blob = (type: string) => new Promise<Blob | null>((r) => c.toBlob(r, type, 0.92));
+  const webp = await blob('image/webp');
+  const out = webp && webp.type === 'image/webp' ? webp : await blob('image/png');
+  if (!out) throw new Error('canvas');
+  return out;
+}
+
+/** where the avatar shows: the logo, beside a video, and over a video (the watermark), with the chosen picture */
+function AvatarPlaces({ src, pos }: { src: string; pos: string }) {
+  return (
+    <div className="av-places" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <figure><img className="av-logo" src={src} alt="" /><figcaption>ロゴ</figcaption></figure>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <figure><img className="av-round" src={src} alt="" /><figcaption>動画の横</figcaption></figure>
+      <figure>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <span className={`av-video ${pos}`}><img src={src} alt="" /></span>
+        <figcaption>動画の透かし</figcaption>
+      </figure>
+    </div>
+  );
+}
+
+export function AvatarForm({ action, current, pos }: { action: (s: FormState, fd: FormData) => Promise<FormState>; current: string; pos: string }) {
+  const form = useRef<HTMLFormElement>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  const [state, run, pending] = useActionState(async (s: FormState, fd: FormData) => {
+    const f = fd.get('avatar');
+    if (!(f instanceof File) || !f.size) return { error: '画像を選んでください。' };
+    let blob: Blob;
+    try { blob = await squareAvatar(f); } catch { return { error: 'この画像は読み込めませんでした。PNG・JPEG・WebP・GIF を選んでください。' }; }
+    const out = new FormData();
+    out.set('avatar', blob, 'avatar');
+    const r = await action(s, out);
+    if (r?.ok) { form.current?.reset(); setPreview(null); }
+    return r;
+  }, null);
+  return (
+    <form action={run} className="tp-form" ref={form}>
+      <AvatarPlaces src={preview ?? current} pos={pos} />
+      <div className="tp-field">
+        <label htmlFor="f-avatar">{preview ? '選んだ画像（まだ保存していません）' : '新しい画像'}</label>
+        <input id="f-avatar" className="tp-input tp-file" type="file" name="avatar" accept="image/png,image/jpeg,image/webp,image/gif"
+          onChange={(e) => { const f = e.target.files?.[0]; setPreview(f ? URL.createObjectURL(f) : null); }} />
+        <p className="tp-hint" style={{ marginTop: 6 }}>正方形の画像がおすすめです（長方形のときは中央を正方形に切り抜きます）。512 px 以下に縮めて保存します。</p>
+      </div>
+      {state?.error && <p className="tp-msg err" role="alert">{state.error}</p>}
+      {state?.message && <p className="tp-msg ok" role="status">{state.message}</p>}
+      <div><button className="tp-btn" disabled={pending || !preview}>{pending ? '保存しています…' : 'この画像に変更'}</button></div>
+    </form>
+  );
+}
+
+/** the corner of every video the avatar sits in; saved as soon as one is picked */
+export function WatermarkForm({ action, pos, options }: { action: (fd: FormData) => Promise<void>; pos: string; options: { key: string; label: string }[] }) {
+  const [pending, start] = useTransition();
+  return (
+    <form action={(fd) => start(() => action(fd))} className="tp-seg wm-seg" aria-busy={pending}>
+      {options.map((o) => (
+        <label key={o.key} className={`tp-seg-btn${o.key === pos ? ' on' : ''}`}>
+          <input type="radio" name="pos" value={o.key} defaultChecked={o.key === pos} hidden
+            onChange={(e) => e.currentTarget.form?.requestSubmit()} />
+          {o.label}
+        </label>
+      ))}
+    </form>
+  );
+}

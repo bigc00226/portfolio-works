@@ -38,8 +38,8 @@ button, input { font: inherit; color: inherit; }
   radial-gradient(50% 50% at 90% 90%, color-mix(in srgb, #22c1dc 12%, transparent), transparent 70%), var(--page); }
 .login-card { width: min(400px, 100%); padding: 34px 32px 30px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
 .brand { display: flex; align-items: center; gap: 11px; padding: 0 0 22px; }
-.mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(140deg, #4f7dff, #22c1dc); color: #fff; box-shadow: 0 8px 20px -8px rgba(79, 125, 255, .8); }
-.mark svg { width: 18px; height: 18px; }
+.mark { flex: none; width: 34px; height: 34px; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 8px 20px -8px rgba(79, 125, 255, .8); }
+.mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .brand b { display: block; font-size: 15px; color: var(--ink); letter-spacing: .01em; }
 .brand small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .08em; }
 h1 { margin: 0 0 6px; font-size: 20px; }
@@ -83,7 +83,7 @@ function page(next: string, error?: string) {
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
 <title>ログイン — 管理画面</title>
-<link rel="icon" href="/icon.svg">
+<link rel="icon" href="/brand/avatar">
 <script>${THEME}</script>
 <style>${CSS}</style>
 </head>
@@ -91,7 +91,7 @@ function page(next: string, error?: string) {
 <div class="login">
   <div class="login-card">
     <div class="brand">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 9.5 11l4 4L20 6"/><path d="M15 6h5v5"/></svg></span>
+      <span class="mark"><img src="/brand/avatar" alt=""></span>
       <div><b>Trust Portfolio</b><small>ANALYTICS</small></div>
     </div>
     <h1>管理画面にログイン</h1>

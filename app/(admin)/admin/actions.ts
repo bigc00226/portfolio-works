@@ -6,6 +6,8 @@ import { revalidatePath } from 'next/cache';
 import { changePassword, logout, requireAdmin, revokeOthers } from '@/lib/server/auth';
 import { get, run, tx } from '@/lib/server/db';
 import { clientIp } from '@/lib/server/client';
+import { resetAvatar, setAvatar, setWatermark } from '@/lib/server/brand';
+import { isWatermarkPos } from '@/lib/brand';
 
 export type FormState = { ok?: boolean; error?: string; message?: string } | null;
 
@@ -86,4 +88,31 @@ export async function purgeAction(_: FormState, fd: FormData): Promise<FormState
   });
   revalidatePath('/admin', 'layout');
   return { ok: true, message: `${days} 日より前のページビュー ${n.toLocaleString('ja-JP')} 件を削除しました。` };
+}
+
+/* ------------------------------------------------------------------ branding (lib/brand.ts, lib/server/brand.ts) */
+
+/** a new avatar: the logo, the icon beside the videos, the watermark of every video and the favicon */
+export async function avatarAction(_: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const file = fd.get('avatar');
+  if (!(file instanceof File) || !file.size) return { error: '画像を選んでください。' };
+  const r = await setAvatar(new Uint8Array(await file.arrayBuffer()));
+  if (!r.ok) return { error: r.error };
+  revalidatePath('/admin/settings');
+  return { ok: true, message: 'アバターを変更しました。サイトには 1 分ほどで反映されます。' };
+}
+
+export async function avatarResetAction(): Promise<void> {
+  await requireAdmin();
+  await resetAvatar();
+  revalidatePath('/admin/settings');
+}
+
+/** the corner of the videos the avatar sits in */
+export async function watermarkAction(fd: FormData): Promise<void> {
+  await requireAdmin();
+  const pos = fd.get('pos');
+  if (isWatermarkPos(pos)) await setWatermark(pos);
+  revalidatePath('/admin/settings');
 }

@@ -1,4 +1,4 @@
-/* /admin/settings — the password, the owner's own address, the data (export / delete). */
+/* /admin/settings — the branding (avatar, watermark), the password, the owner's own address, the data (export / delete). */
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { requireAdmin, isInitialPassword, signedInSessions } from '@/lib/server/auth';
@@ -7,8 +7,10 @@ import { clientIp } from '@/lib/server/client';
 import { fmtN, fmtDateTime } from '@/lib/admin-format';
 import { Shell, PageHead } from '@/components/admin/Shell';
 import { StoreNotice } from '@/components/admin/StoreNotice';
-import { PasswordForm, PurgeForm } from '@/components/admin/ui';
-import { passwordAction, purgeAction, excludeMeAction, revokeAction, excludeAction } from '../actions';
+import { AvatarForm, PasswordForm, PurgeForm, WatermarkForm } from '@/components/admin/ui';
+import { passwordAction, purgeAction, excludeMeAction, revokeAction, excludeAction, avatarAction, avatarResetAction, watermarkAction } from '../actions';
+import { getBrand } from '@/lib/server/brand';
+import { AVATAR_URL, WATERMARK_POS } from '@/lib/brand';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: '設定' };
@@ -16,7 +18,7 @@ export const metadata: Metadata = { title: '設定' };
 export default async function SettingsPage() {
   await requireAdmin();
   const ip = clientIp(await headers());
-  const [me, excluded, n, changedAt, sessions, initial] = await Promise.all([
+  const [me, excluded, n, changedAt, sessions, initial, brand] = await Promise.all([
     get<{ id: number; excluded: number }>('SELECT id, excluded FROM visitors WHERE ip = ?', ip),
     all<{ id: number; ip: string; note: string; last_seen: number }>('SELECT id, ip, note, last_seen FROM visitors WHERE excluded = 1 ORDER BY last_seen DESC'),
     get<{ visitors: number; views: number; events: number; first: number | null }>(
@@ -24,14 +26,29 @@ export default async function SettingsPage() {
     getMeta('password_changed'),
     signedInSessions(),
     isInitialPassword(),
+    getBrand(),
   ]);
   const changed = Number(changedAt || 0);
   const st = store();
   return (
     <Shell active="settings">
-      <PageHead title="設定" sub="パスワード、集計から除外する IP アドレス、記録の書き出しと削除" />
+      <PageHead title="設定" sub="アバター（ロゴ・動画の透かし）、パスワード、集計から除外する IP アドレス、記録の書き出しと削除" />
       <StoreNotice />
       <div className="tp-grid">
+        <section className="tp-card">
+          <header className="tp-card-h"><div><h3>アバター</h3><p>サイトのロゴ、動画の横のアイコン、すべての動画の透かし、ブラウザーのタブのアイコンに使います</p></div></header>
+          <dl className="kv" style={{ marginBottom: 14 }}>
+            <dt>現在の画像</dt><dd>{brand.custom ? <span className="chip blue">アップロードした画像</span> : <span className="chip">初期の画像</span>}</dd>
+          </dl>
+          <AvatarForm action={avatarAction} current={`${AVATAR_URL}?v=${brand.v}`} pos={brand.pos} />
+          {brand.custom && (
+            <form action={avatarResetAction} style={{ marginTop: 12 }}><button className="tp-btn ghost sm">初期の画像に戻す</button></form>
+          )}
+          <h4 className="mini-h" style={{ marginTop: 22 }}>動画の透かしの位置</h4>
+          <p className="tp-hint" style={{ marginBottom: 10 }}>再生ページで、すべての動画のこの角にアバターを表示します。</p>
+          <WatermarkForm action={watermarkAction} pos={brand.pos} options={WATERMARK_POS} />
+        </section>
+
         <section className="tp-card">
           <header className="tp-card-h"><div><h3>パスワードの変更</h3><p>{initial ? '初期設定のパスワードのままです' : `最後の変更：${fmtDateTime(changed)}`}</p></div></header>
           <PasswordForm action={passwordAction} />

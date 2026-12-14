@@ -2,6 +2,8 @@
 import type { ReactNode } from 'react';
 import { logoutAction } from '@/app/(admin)/admin/actions';
 import { ThemeSwitch } from './ui';
+import { AVATAR_URL } from '@/lib/brand';
+import { getAvatarVersion } from '@/lib/server/brand';
 
 const I = {
   dash: <path d="M3.5 13.5h6v7h-6zM14.5 3.5h6v17h-6zM3.5 3.5h6v6h-6z" />,
@@ -16,8 +18,11 @@ export const Icon = ({ name }: { name: keyof typeof I }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{I[name]}</svg>
 );
 
-export const Mark = () => (
-  <span className="tp-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 18 9.5 11l4 4L20 6" /><path d="M15 6h5v5" /></svg></span>
+/** the channel's avatar (lib/brand.ts), as on the site. With the version in the URL, so a new upload shows at once here
+ *  (the site's static pages use the bare URL, which browsers keep for up to a minute) */
+export const Mark = ({ v }: { v: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element -- served by app/brand/avatar/route.ts (uploaded in the settings)
+  <span className="tp-brand-mark"><img src={`${AVATAR_URL}?v=${encodeURIComponent(v)}`} alt="" /></span>
 );
 
 const NAV = [
@@ -28,11 +33,12 @@ const NAV = [
   { key: 'settings', href: '/admin/settings', label: '設定', icon: 'gear' },
 ] as const;
 
-export function Shell({ active, qs = '', children }: { active: (typeof NAV)[number]['key']; qs?: string; children: ReactNode }) {
+export async function Shell({ active, qs = '', children }: { active: (typeof NAV)[number]['key']; qs?: string; children: ReactNode }) {
+  const v = await getAvatarVersion();
   return (
     <div className="tp-app">
       <aside className="tp-side">
-        <a className="tp-brand" href="/admin"><Mark /><div><b>Trust Portfolio</b><small>ANALYTICS</small></div></a>
+        <a className="tp-brand" href="/admin"><Mark v={v} /><div><b>Trust Portfolio</b><small>ANALYTICS</small></div></a>
         <nav className="tp-nav" aria-label="管理画面">
           {NAV.map((n) => (
             <a key={n.key} href={n.key === 'settings' ? n.href : `${n.href}${qs}`} aria-current={active === n.key ? 'page' : undefined}>

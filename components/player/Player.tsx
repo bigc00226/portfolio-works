@@ -1,45 +1,53 @@
 'use client';
 /*
- * Player for the production-process videos — /watch/<id>?t=<seconds>&autoplay=1&captions=0
+ * The player of the production-process videos, on the watch page — /watch/<id>?t=<seconds>&autoplay=1&captions=0
  *
- * The video is its own page public/videos/<id>/index.html (1920×1080) in an iframe; it plays on its own deterministic clock
- * (public/shared/stage.js) and talks to this page with postMessage:
+ * The video is its own page public/videos/<id>/index.html (1920×1080) in an iframe, scaled to the player's box; it plays
+ * on its own deterministic clock (public/shared/stage.js) and talks to this page with postMessage:
  *   player → video  {__player: 1, cmd: 'play' | 'pause' | 'toggle' | 'seek' (t ms, play) | 'captions' (on) | 'ui' (pad) | 'hello'}
  *   video  → player {__stage: 1, type: 'state', t, started, playing, ready, seeking, ended, scene, captions}
  * Seeking forward runs the video ahead in place; seeking back reloads the video page at that time (?t=).
- * React draws the markup; the controller below drives it directly (it repaints the seek bar every frame).
+ * The channel's avatar sits in a corner of every video (the watermark: lib/brand.ts, set in /admin/settings).
+ * Theater mode (T) widens the player over the whole page (html.theater, kept in localStorage "pp-theater");
+ * full screen (F) shows the player alone. React draws the markup; the controller below drives it directly (it
+ * repaints the seek bar every frame).
  */
 import { useEffect, useRef } from 'react';
 import { paths } from '@/lib/paths';
 import { videoState } from '@/lib/track-client';
+import { AVATAR_URL, BRAND_CONFIG_URL, CHANNEL, DEFAULT_WATERMARK, isWatermarkPos, type BrandConfig } from '@/lib/brand';
+import type { Tile } from '@/components/site/types';
 
 type VideoInfo = { id: string; title: string; client: string; tool: string };
 type Chapter = { t: number; title: string };
-type Props = { video: VideoInfo; duration: number; chapters: Chapter[]; others: { id: string; title: string }[] };
+type Props = { video: VideoInfo; duration: number; chapters: Chapter[]; endCards: Tile[]; next: { id: string; title: string } | null };
 type StageState = { t: number; started: boolean; playing: boolean; ready: boolean; seeking: boolean; ended: boolean; scene: number;
   captions?: boolean; reloading?: boolean; seekId?: number; cid?: number };
 
 const IDLE_MS = 2600;
+const S = (d: string) => <svg viewBox="0 0 24 24"><path fill="currentColor" d={d} /></svg>;
 const ic = {
-  play: <svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" /></svg>,
-  pause: <svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z" /></svg>,
-  back10: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" /><path d="M4.5 4.5V9H9" /><text x="12" y="15.6" fill="currentColor" stroke="none" fontSize="7.4" fontFamily="Segoe UI, sans-serif" fontWeight="700" textAnchor="middle">10</text></svg>,
-  fwd10: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9" /><path d="M19.5 4.5V9H15" /><text x="12" y="15.6" fill="currentColor" stroke="none" fontSize="7.4" fontFamily="Segoe UI, sans-serif" fontWeight="700" textAnchor="middle">10</text></svg>,
+  play: S('M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z'),
+  pause: S('M7 5h3.4v14H7zM13.6 5H17v14h-3.4z'),
+  next: S('M5.5 6.2v11.6a.8.8 0 0 0 1.25.66l8.3-5.8a.8.8 0 0 0 0-1.32l-8.3-5.8a.8.8 0 0 0-1.25.66zM16.4 6h2.1v12h-2.1z'),
+  keys: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 14h9" /></svg>,
+  theater: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5" /></svg>,
+  normal: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="5" y="7.5" width="14" height="9" rx="1.5" /></svg>,
   full: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>,
   exit: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" /></svg>,
-  back: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>,
-  keys: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7.5 14h9" /></svg>,
 };
 const REPLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5V2L7.5 6.5 12 11V7.5a5.5 5.5 0 1 1-5.5 5.5H4a8 8 0 1 0 8-8z"/></svg>';
 const PLAY = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>';
-const PAUSE = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.2v14H7zM13.8 5H17v14h-3.2z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** the running time (whole seconds passed) */
 const fmt = (ms: number) => { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-/** the length of the video, rounded like on the list page (lib/paths fmtTime) */
+/** the length of the video, rounded like on the cards (lib/paths fmtTime) */
 const fmtLen = (ms: number) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+/** a key pressed while typing (the search box) is not for the player */
+const typing = (t: EventTarget | null) => !!(t as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"]');
 
-export function Player({ video, duration, chapters, others }: Props) {
+export function Player({ video, duration, chapters, endCards, next }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const CHAPTERS = chapters.length ? chapters : [{ t: 0, title: '' }];
 
@@ -48,20 +56,34 @@ export function Player({ video, duration, chapters, others }: Props) {
     const $ = <T extends HTMLElement = HTMLElement>(s: string) => pl.querySelector<T>(s)!;
     const frame = $('.pl-frame'), iframe = $<HTMLIFrameElement>('iframe'), bar = $('.pl-bar'), knob = $('.pl-knob'), tipEl = $('.pl-tip');
     const big = $('.pl-big'), timeEl = $('.pl-time'), chapName = $('.pl-chapname'), btnCc = $('.pl-cc'), keys = $('.pl-keys'), ctrl = $('.pl-ctrl');
+    const wm = $<HTMLImageElement>('.pl-wm');
     const params = new URLSearchParams(location.search);
     const DURATION = duration;
     const base = paths.video(video.id);
     let captions = params.get('captions') !== '0';
     let alive = true;
 
-    /* ---------- scale the 1920×1080 page to the window */
+    /* ---------- the watermark: the channel's avatar in the corner set in the admin */
+    const showMark = (c: Partial<BrandConfig>) => {
+      if (!alive) return;
+      wm.src = c.v ? `${AVATAR_URL}?v=${encodeURIComponent(c.v)}` : AVATAR_URL;
+      wm.dataset.pos = isWatermarkPos(c.pos) ? c.pos : DEFAULT_WATERMARK;
+      wm.hidden = false;
+    };
+    fetch(BRAND_CONFIG_URL).then((r) => (r.ok ? r.json() : {})).then(showMark, () => showMark({}));
+
+    /* ---------- scale the 1920×1080 page to the player's box */
     let scale = 1, lastPad = -1;
     function fit() {
-      const W = innerWidth, H = innerHeight, s = Math.min(W / 1920, H / 1080);
+      const W = pl.clientWidth, H = pl.clientHeight;
+      if (!W || !H) return;
+      const s = Math.min(W / 1920, H / 1080);
       scale = s;
       frame.style.transform = `translate(${(W - 1920 * s) / 2}px, ${(H - 1080 * s) / 2}px) scale(${s})`;
       setTimeout(() => sendPad(), 0);
     }
+    const ro = new ResizeObserver(fit);
+    ro.observe(pl);
 
     /* ---------- talking to the video */
     let st: StageState = { t: 0, started: false, playing: false, ready: false, seeking: false, ended: false, scene: -1 };
@@ -94,6 +116,7 @@ export function Player({ video, duration, chapters, others }: Props) {
       if (m.ready && !was.ready && pending) { const p = pending; pending = null; doSeekOrPlay(p); }
       if (m.ready && m.captions !== captions) send({ cmd: 'captions', on: captions });
       if (m.ready && !was.ready) { lastPad = -1; sendPad(); }
+      if (m.ended && !was.ended) wake();
       render();
     }
     // ask for a state until the video answers (its page may still be loading)
@@ -118,7 +141,7 @@ export function Player({ video, duration, chapters, others }: Props) {
       command({ cmd: 'pause' });
       render();
     }
-    function toggle() { if (wantPlay && !st.ended) pause(); else play(); flash(wantPlay ? 'play' : 'pause'); }
+    function toggle() { if (wantPlay && !st.ended) pause(); else play(); flash(wantPlay ? 'play' : 'pause'); wake(); }
     function now() {
       if (seekingTo != null) return seekingTo;
       let t = st.t;
@@ -165,6 +188,7 @@ export function Player({ video, duration, chapters, others }: Props) {
       big.innerHTML = st.ended ? REPLAY : PLAY;
       big.setAttribute('aria-label', st.ended ? 'もう一度再生' : '再生');
       btnCc.classList.toggle('on', captions);
+      btnCc.setAttribute('aria-pressed', String(captions));
     }
     let raf = 0;
     function tick() {
@@ -199,25 +223,30 @@ export function Player({ video, duration, chapters, others }: Props) {
     }
     function fullscreen() {
       if (document.fullscreenElement) document.exitFullscreen();
-      else document.documentElement.requestFullscreen().catch(() => {});
+      else pl.requestFullscreen?.().catch(() => {});
+    }
+    function theater() {
+      const on = document.documentElement.classList.toggle('theater');
+      try { localStorage.setItem('pp-theater', on ? '1' : '0'); } catch { /* private mode */ }
     }
 
-    /* hide the controls and the pointer while the mouse rests */
-    const overControls = () => ctrl.matches(':hover') || $('.pl-top').matches(':hover') || pl.classList.contains('drag') || keys.classList.contains('show');
+    /* the controls and the pointer hide while the video plays and the mouse rests (or leaves the player) */
+    const overControls = () => ctrl.matches(':hover') || pl.classList.contains('drag') || keys.classList.contains('show');
     function wake() {
       pl.classList.remove('idle');
       clearTimeout(idleTimer);
       idleTimer = window.setTimeout(function rest() {
-        if (overControls()) { idleTimer = window.setTimeout(rest, 800); return; }
+        if (overControls() || !wantPlay || st.ended) { idleTimer = window.setTimeout(rest, 800); return; }
         pl.classList.add('idle');
       }, IDLE_MS);
     }
     /** while the controls show, the video's captions move up above them */
     function sendPad() {
       if (!alive) return;
-      const shown = !pl.classList.contains('idle');
-      const frameBottom = (innerHeight + 1080 * scale) / 2;
-      const controlsTop = ctrl.getBoundingClientRect().top + 60; // below the gradient padding
+      const shown = !pl.classList.contains('idle') && pl.classList.contains('started');
+      const r = pl.getBoundingClientRect();
+      const frameBottom = r.top + (r.height + 1080 * scale) / 2;
+      const controlsTop = bar.getBoundingClientRect().top - 6;
       const overlap = shown ? Math.max(0, frameBottom - controlsTop) / scale : 0; // in px of the video page
       const pad = Math.max(0, overlap - 58); // the captions sit 66px above the bottom of the video
       if (Math.abs(pad - lastPad) < 1) return;
@@ -228,7 +257,6 @@ export function Player({ video, duration, chapters, others }: Props) {
     mo.observe(pl, { attributes: true, attributeFilter: ['class'] });
 
     const off = [
-      on(window, 'resize', fit),
       on(window, 'message', onMessage),
       on(bar, 'pointermove', (e: PointerEvent) => { tip(e.clientX); if (dragMs != null) dragMs = msAt(e.clientX); }),
       on(bar, 'pointerleave', () => { if (dragMs == null) { hoverMs = null; chapEls.forEach((ce) => ce.el.classList.remove('hov')); } }),
@@ -247,23 +275,23 @@ export function Player({ video, duration, chapters, others }: Props) {
         seekTo(ms);
       }),
       on(big, 'click', (e: MouseEvent) => { e.stopPropagation(); play(); }),
+      on($('.pl-replay'), 'click', (e: MouseEvent) => { e.stopPropagation(); play(); }),
       on($('#btnPlay'), 'click', toggle),
-      on($('#btnBack'), 'click', () => seekTo(now() - 10000)),
-      on($('#btnFwd'), 'click', () => seekTo(now() + 10000)),
       on(btnCc, 'click', () => { captions = !captions; send({ cmd: 'captions', on: captions }); render(); }),
       on($('#btnKeys'), 'click', () => keys.classList.toggle('show')),
+      on($('#btnTheater'), 'click', theater),
       on($('#btnFs'), 'click', fullscreen),
-      on(document, 'fullscreenchange', () => { pl.classList.toggle('fs', !!document.fullscreenElement); fit(); }),
+      on(document, 'fullscreenchange', () => pl.classList.toggle('fs', document.fullscreenElement === pl)),
       on($('.pl-hit'), 'click', () => {
         clearTimeout(clickTimer);
         if (!pl.classList.contains('started')) { play(); return; }
         clickTimer = window.setTimeout(toggle, 220);
       }),
       on($('.pl-hit'), 'dblclick', () => { clearTimeout(clickTimer); if (st.started) fullscreen(); }),
-      // buttons never take the keyboard focus: Space on a focused button would press it as well as toggle the video
-      on(document, 'mousedown', (e: MouseEvent) => { if ((e.target as Element).closest('button')) e.preventDefault(); }),
+      // the player's buttons never take the keyboard focus: Space on a focused button would press it as well as toggle
+      on(pl, 'mousedown', (e: MouseEvent) => { if ((e.target as Element).closest('button')) e.preventDefault(); }),
       on(document, 'keydown', (e: KeyboardEvent) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.ctrlKey || e.metaKey || e.altKey || typing(e.target) || document.querySelector('dialog[open]')) return;
         const k = e.key.toLowerCase();
         let handled = true;
         if (k === ' ' || k === 'k') { if (!e.repeat) { if (!pl.classList.contains('started')) play(); else toggle(); } }
@@ -275,13 +303,15 @@ export function Player({ video, duration, chapters, others }: Props) {
         else if (k === 'end') seekTo(DURATION - 1500);
         else if (/^[0-9]$/.test(k)) seekTo(DURATION * (+k / 10));
         else if (k === 'f') fullscreen();
+        else if (k === 't') theater();
         else if (k === 'c') btnCc.click();
+        else if (k === 'n' && e.shiftKey && next) location.href = paths.watch(next.id);
         else if (k === '?') keys.classList.toggle('show');
         else handled = false;
         if (handled) { e.preventDefault(); wake(); }
       }),
-      ...(['pointermove', 'pointerdown', 'wheel'] as const).map((ev) => on(window, ev, wake, { passive: true })),
-      on(document, 'pointerleave', () => { if (!overControls()) { clearTimeout(idleTimer); pl.classList.add('idle'); } }),
+      ...(['pointermove', 'pointerdown', 'wheel'] as const).map((ev) => on(pl, ev, wake, { passive: true })),
+      on(pl, 'pointerleave', () => { if (wantPlay && !st.ended && !pl.classList.contains('drag') && !keys.classList.contains('show')) { clearTimeout(idleTimer); pl.classList.add('idle'); } }),
     ];
 
     /* ---------- go */
@@ -290,7 +320,7 @@ export function Player({ video, duration, chapters, others }: Props) {
     wake();
     const startT = parseFloat(params.get('t') || '');
     if (Number.isFinite(startT) && startT > 0) { pending = { t: startT * 1000, play: params.get('autoplay') === '1' }; seekingTo = startT * 1000; pl.classList.add('started'); }
-    else if (params.get('autoplay') === '1') pending = { t: null, play: true };
+    else if (params.get('autoplay') === '1') { pending = { t: null, play: true }; wantPlay = true; pl.classList.add('started'); }
     load('');
     render();
     (window as unknown as { __player: unknown }).__player = { st: () => st, seekTo, play, pause, now };
@@ -299,12 +329,13 @@ export function Player({ video, duration, chapters, others }: Props) {
       alive = false;
       off.forEach((f) => f());
       mo.disconnect();
+      ro.disconnect();
       cancelAnimationFrame(raf);
       clearInterval(hello);
       clearTimeout(idleTimer);
       clearTimeout(clickTimer);
     };
-    // the player is set up once per page (the props never change while it lives)
+    // the player is set up once per video (the page gives it key={id})
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -315,15 +346,19 @@ export function Player({ video, duration, chapters, others }: Props) {
         <iframe title={video.title} allow="fullscreen" />
         {/* eslint-disable-next-line @next/next/no-img-element -- the poster is drawn at the video page's own 1920×1080 size */}
         <img className="pl-poster" src={paths.thumb(video.id)} alt="" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- the channel's avatar (app/brand/avatar/route.ts), shown once its corner is known */}
+        <img className="pl-wm" alt="" hidden />
       </div>
       <div className="pl-hit" />
       <div className="pl-busy"><div className="pl-spin" /></div>
       <div className="pl-end">
+        <button className="pl-replay" type="button" dangerouslySetInnerHTML={{ __html: `${REPLAY}もう一度見る` }} />
         <div className="pl-next">
-          {others.map((o) => (
+          {endCards.map((o, i) => (
             <a key={o.id} href={paths.watch(o.id)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={paths.thumb(o.id)} alt="" loading="lazy" /><span><small>次の動画</small>{o.title}</span>
+              <img src={paths.thumb(o.id)} alt="" loading="lazy" />
+              <span><small>{i === 0 ? '次の動画' : o.stackLabel}</small><b>{o.title}</b></span>
             </a>
           ))}
         </div>
@@ -331,10 +366,9 @@ export function Player({ video, duration, chapters, others }: Props) {
       <button className="pl-big" aria-label="再生" dangerouslySetInnerHTML={{ __html: PLAY }} />
       <div className="pl-flash" />
       <header className="pl-top">
-        {/* a full page load on purpose: the list page has its own root layout (app/(site)) */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a className="pl-back" href="/#special">{ic.back}動画一覧</a>
-        <div className="pl-title"><b>{video.title}</b><small>{video.client} ・ {video.tool}</small></div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={AVATAR_URL} alt="" />
+        <div><b>{video.title}</b><small>{CHANNEL.name} ・ {video.client}</small></div>
       </header>
       <div className="pl-ctrl">
         <div className="pl-bar">
@@ -347,22 +381,23 @@ export function Player({ video, duration, chapters, others }: Props) {
           <div className="pl-tip" />
         </div>
         <div className="pl-row">
-          <button className="pl-btn" id="btnPlay" aria-label="再生 / 一時停止 (k)"><span className="ic-play">{ic.play}</span><span className="ic-pause">{ic.pause}</span></button>
-          <button className="pl-btn sm" id="btnBack" aria-label="10 秒戻る (j)">{ic.back10}</button>
-          <button className="pl-btn sm" id="btnFwd" aria-label="10 秒進む (l)">{ic.fwd10}</button>
+          <button className="pl-btn" id="btnPlay" aria-label="再生 / 一時停止 (k)" title="再生 / 一時停止 (k)"><span className="ic-play">{ic.play}</span><span className="ic-pause">{ic.pause}</span></button>
+          {next && <a className="pl-btn" href={paths.watch(next.id)} aria-label={`次の動画：${next.title} (Shift+N)`} title={`次へ (Shift+N)：${next.title}`}>{ic.next}</a>}
           <span className="pl-time">0:00 / {fmtLen(duration)}</span>
           <span className="pl-chapname" />
           <span className="pl-sp" />
-          <button className="pl-btn sm" id="btnKeys" aria-label="キー操作">{ic.keys}</button>
-          <button className="pl-btn pl-cc on" id="btnCc" aria-label="字幕 (c)"><span>CC</span></button>
-          <button className="pl-btn" id="btnFs" aria-label="全画面 (f)"><span className="ic-full">{ic.full}</span><span className="ic-exit">{ic.exit}</span></button>
+          <button className="pl-btn pl-cc on" id="btnCc" aria-label="字幕 (c)" title="字幕 (c)" aria-pressed="true"><span>CC</span></button>
+          <button className="pl-btn" id="btnKeys" aria-label="キー操作 (?)" title="キー操作 (?)">{ic.keys}</button>
+          <button className="pl-btn pl-theater" id="btnTheater" aria-label="シアターモード (t)" title="シアターモード (t)"><span className="ic-theater">{ic.theater}</span><span className="ic-normal">{ic.normal}</span></button>
+          <button className="pl-btn" id="btnFs" aria-label="全画面 (f)" title="全画面 (f)"><span className="ic-full">{ic.full}</span><span className="ic-exit">{ic.exit}</span></button>
         </div>
       </div>
       <div className="pl-keys">
         <div><kbd>Space</kbd>再生 / 一時停止（<kbd>K</kbd>も可）</div>
         <div><kbd>←</kbd><kbd>→</kbd>5 秒戻る / 進む　<kbd>J</kbd><kbd>L</kbd>10 秒</div>
         <div><kbd>0</kbd>〜<kbd>9</kbd>動画の 0〜90% の位置へ</div>
-        <div><kbd>C</kbd>字幕の表示 / 非表示　<kbd>F</kbd>全画面</div>
+        <div><kbd>C</kbd>字幕　<kbd>T</kbd>シアターモード　<kbd>F</kbd>全画面</div>
+        <div><kbd>Shift</kbd>+<kbd>N</kbd>次の動画　<kbd>/</kbd>検索</div>
       </div>
     </div>
   );
