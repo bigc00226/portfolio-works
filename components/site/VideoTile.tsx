@@ -1,4 +1,4 @@
-/* One video as a card: the thumbnail with its length, then the channel's avatar, the title, the client and the stack.
+/* One video as a card: the thumbnail with a faint play mark and its length, then the channel's avatar, the title, the client and the stack.
    `row`: the wide card of the search results (thumbnail on the left, with the summary). `compact`: the list beside
    the player. No dates (the list page has never shown them). */
 import Image from 'next/image';
@@ -6,10 +6,12 @@ import type { Tile } from './types';
 import { paths, fmtTime } from '@/lib/paths';
 import { Avatar } from './Avatar';
 import { CHANNEL } from '@/lib/brand';
+import { PlayGlyph } from './icons';
 
 const Thumb = ({ t, sizes, priority }: { t: Tile; sizes: string; priority?: boolean }) => (
   <a className="thumb" href={paths.watch(t.id)} tabIndex={-1} aria-hidden="true">
     <Image src={paths.thumb(t.id)} alt="" fill sizes={sizes} priority={priority} />
+    <span className="tplay"><PlayGlyph /></span>
     {t.duration > 0 && <span className="dur">{fmtTime(t.duration)}</span>}
   </a>
 );
@@ -53,6 +55,7 @@ export function VideoCompact({ t }: { t: Tile }) {
     <a className="vcompact" href={paths.watch(t.id)} title={t.title}>
       <span className="thumb">
         <Image src={paths.thumb(t.id)} alt="" fill sizes="168px" />
+        <span className="tplay"><PlayGlyph /></span>
         {t.duration > 0 && <span className="dur">{fmtTime(t.duration)}</span>}
       </span>
       <span className="vcompact-text">

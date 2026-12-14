@@ -4,7 +4,7 @@ import { videos, getVideo } from '@/lib/registry';
 import { relatedTo, tileOf } from '@/lib/feed';
 import { stackOf, fieldOf } from '@/lib/categories';
 import { Player } from '@/components/player/Player';
-import { WatchMeta } from '@/components/site/WatchMeta';
+import { WatchMeta, WatchDesc } from '@/components/site/WatchMeta';
 import { Related } from '@/components/site/Related';
 
 export const generateStaticParams = () => videos.map((v) => ({ id: v.id }));
@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: v ? v.title : '動画', description: v?.summary };
 }
 
-/** /watch/<id>?t=<seconds>&autoplay=1&captions=0 — the player, the description, the videos beside it.
- *  The grid of the three parts (site.css .watch) puts the list under the player on narrow screens and below the
- *  description in theater mode. */
+/** /watch/<id>?t=<seconds>&autoplay=1&captions=0 — the player with the title and the channel's row under it; on the
+ *  right the description (since 2026-12-14) over the videos beside it. The grid of the three parts (site.css .watch)
+ *  puts the right column under the title on narrow screens and under the player in theater mode. */
 export default async function WatchPage({ params }: Props) {
   const v = getVideo((await params).id);
   if (!v) redirect('/');
@@ -38,12 +38,14 @@ export default async function WatchPage({ params }: Props) {
         />
       </div>
       <div className="watch-meta">
-        <WatchMeta t={t} summary={v.summary} tags={v.tags} url={v.url && !v.blurUrl ? v.url : ''}
-          chapters={v.chapterList.map((c) => ({ t: c.t, name: c.name }))} total={videos.length} />
+        <WatchMeta t={t} url={v.url && !v.blurUrl ? v.url : ''} total={videos.length} />
       </div>
-      <aside className="watch-side" aria-label="ほかの動画">
-        <Related tiles={related} stack={{ key: s.key, label: s.label }} field={{ key: f.key, label: f.label }} />
-      </aside>
+      <div className="watch-side">
+        <WatchDesc t={t} summary={v.summary} tags={v.tags} chapters={v.chapterList.map((c) => ({ t: c.t, name: c.name }))} />
+        <aside aria-label="ほかの動画">
+          <Related tiles={related} stack={{ key: s.key, label: s.label }} field={{ key: f.key, label: f.label }} />
+        </aside>
+      </div>
     </div>
   );
 }
